@@ -1,4 +1,6 @@
 # Evidence hashes cover exact original bytes, including line endings.
 evidence/** -text whitespace=cr-at-eol
 evidence_phase2/** -text whitespace=cr-at-eol
+evidence_phase3/** -text whitespace=cr-at-eol
+complaints_analyzer/phase3*.py text eol=lf
 configs/** -text whitespace=cr-at-eol
