@@ -1,0 +1,58 @@
+PHASE 3 | 2026-11-29T09:02:29.979419+00:00
+Python 3.14.5 | Windows | PYCHARM_HOSTED=1
+python -m unittest discover -s tests -v
+test_cli_end_to_end (test_analyzer.AnalyzerTests.test_cli_end_to_end) ... ok
+test_cli_rejects_overwriting_input (test_analyzer.AnalyzerTests.test_cli_rejects_overwriting_input) ... ok
+test_duplicate_header_fails (test_analyzer.AnalyzerTests.test_duplicate_header_fails) ... ok
+test_duplicate_numeric_id_across_progress_batches (test_analyzer.AnalyzerTests.test_duplicate_numeric_id_across_progress_batches) ... ok
+test_empty_file_and_header_only_are_distinguished (test_analyzer.AnalyzerTests.test_empty_file_and_header_only_are_distinguished) ... ok
+test_empty_value_is_not_literal_na_or_zero (test_analyzer.AnalyzerTests.test_empty_value_is_not_literal_na_or_zero) ... ok
+test_export_privacy_input_integrity_and_checksums (test_analyzer.AnalyzerTests.test_export_privacy_input_integrity_and_checksums) ... ok
+test_invalid_date_is_reported_and_not_dropped (test_analyzer.AnalyzerTests.test_invalid_date_is_reported_and_not_dropped) ... ok
+test_limit_is_labeled_and_exact_eof_is_complete (test_analyzer.AnalyzerTests.test_limit_is_labeled_and_exact_eof_is_complete) ... ok
+test_manual_counts_and_reconciliation (test_analyzer.AnalyzerTests.test_manual_counts_and_reconciliation) ... ok
+test_missing_invalid_and_zero_ids (test_analyzer.AnalyzerTests.test_missing_invalid_and_zero_ids) ... ok
+test_missing_required_column_fails (test_analyzer.AnalyzerTests.test_missing_required_column_fails) ... ok
+test_negative_forwarding_and_same_day_order (test_analyzer.AnalyzerTests.test_negative_forwarding_and_same_day_order) ... ok
+test_quoted_comma_and_multiline_are_one_record (test_analyzer.AnalyzerTests.test_quoted_comma_and_multiline_are_one_record) ... ok
+test_reordered_header_is_supported (test_analyzer.AnalyzerTests.test_reordered_header_is_supported) ... ok
+test_short_record_fails_instead_of_silent_fill (test_analyzer.AnalyzerTests.test_short_record_fails_instead_of_silent_fill) ... ok
+test_timezone_uses_utc_year (test_analyzer.AnalyzerTests.test_timezone_uses_utc_year) ... ok
+test_tracker_cap_is_explicit (test_analyzer.AnalyzerTests.test_tracker_cap_is_explicit) ... ok
+test_unclosed_quoted_record_fails (test_analyzer.AnalyzerTests.test_unclosed_quoted_record_fails) ... ok
+test_unknown_timeliness_is_not_in_rate_denominator (test_analyzer.AnalyzerTests.test_unknown_timeliness_is_not_in_rate_denominator) ... ok
+test_bad_aggregate_rejected (test_phase2.Phase2Tests.test_bad_aggregate_rejected) ... ok
+test_current_month_excluded_from_baseline (test_phase2.Phase2Tests.test_current_month_excluded_from_baseline) ... ok
+test_first_scored_month_and_window (test_phase2.Phase2Tests.test_first_scored_month_and_window) ... ok
+test_future_change_cannot_change_past (test_phase2.Phase2Tests.test_future_change_cannot_change_past) ... ok
+test_hand_calculation_constant_history (test_phase2.Phase2Tests.test_hand_calculation_constant_history) ... ok
+test_injection_pairing_reproducibility_and_no_mutation (test_phase2.Phase2Tests.test_injection_pairing_reproducibility_and_no_mutation) ... ok
+test_invalid_dates_and_reverse_range (test_phase2.Phase2Tests.test_invalid_dates_and_reverse_range) ... ok
+test_missing_month_fails_no_zero_fill (test_phase2.Phase2Tests.test_missing_month_fails_no_zero_fill) ... ok
+test_phase_two_does_not_score_test_period (test_phase2.Phase2Tests.test_phase_two_does_not_score_test_period) ... ok
+test_temporal_boundary_configuration_validation (test_phase2.Phase2Tests.test_temporal_boundary_configuration_validation) ... ok
+test_ties_are_deterministic_and_nonpositive_excluded (test_phase2.Phase2Tests.test_ties_are_deterministic_and_nonpositive_excluded) ... ok
+test_zero_counts_are_distinct_from_missing (test_phase2.Phase2Tests.test_zero_counts_are_distinct_from_missing) ... ok
+test_degenerate_forest_uses_terminal_correction_and_upward_gate (test_phase3_models.Phase3ModelTests.test_degenerate_forest_uses_terminal_correction_and_upward_gate) ... ok
+test_future_edit_cannot_change_earlier_scores_or_fitted_forest (test_phase3_models.Phase3ModelTests.test_future_edit_cannot_change_earlier_scores_or_fitted_forest) ... ok
+test_mad_reproduces_phase_two (test_phase3_models.Phase3ModelTests.test_mad_reproduces_phase_two) ... ok
+test_missing_history_and_development_scoring_are_rejected (test_phase3_models.Phase3ModelTests.test_missing_history_and_development_scoring_are_rejected) ... ok
+test_seasonal_reference_is_twelve_months_ago_and_handles_zero (test_phase3_models.Phase3ModelTests.test_seasonal_reference_is_twelve_months_ago_and_handles_zero) ... ok
+test_sensitivity_changes_only_mad_and_cache_is_optional (test_phase3_models.Phase3ModelTests.test_sensitivity_changes_only_mad_and_cache_is_optional) ... ok
+test_single_injection_matches_full_scenario_including_later_windows (test_phase3_models.Phase3ModelTests.test_single_injection_matches_full_scenario_including_later_windows) ... ok
+test_two_training_points_split_and_depth_limit_correction (test_phase3_models.Phase3ModelTests.test_two_training_points_split_and_depth_limit_correction) ... ok
+test_decision_uses_validation_only_and_includes_three_point_boundary (test_phase3_protocol.PhaseThreeProtocolTests.test_decision_uses_validation_only_and_includes_three_point_boundary) ... ok
+test_position_plan_has_no_within_seed_duplicates (test_phase3_protocol.PhaseThreeProtocolTests.test_position_plan_has_no_within_seed_duplicates) ... ok
+test_rescue_only_counts_new_candidates (test_phase3_protocol.PhaseThreeProtocolTests.test_rescue_only_counts_new_candidates) ... ok
+test_ties_and_direction_are_consistent_with_phase_two (test_phase3_protocol.PhaseThreeProtocolTests.test_ties_and_direction_are_consistent_with_phase_two) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.812s
+
+OK
+Exit code: 0
+python -m complaints_analyzer.phase3 --outdir results/phase3-run-8qya5v7r/artifacts
+Validation decision saved before holdout: mad; lock f55c56c92d928b70273aedf7df9e8d8d605e362e5c046bf77e543da7605dfea9
+Completed both splits. Classifier and parameter selection used validation only.
+Exit code: 0
+PHASE 3 COMPLETE | tests and experiment exited successfully

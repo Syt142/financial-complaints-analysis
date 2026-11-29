@@ -1,0 +1,13 @@
+{
+  "cases.csv": "3990e0ff14bdf1f31e9ebed59d41e8170072d82688d56944b2617304895af187",
+  "decision.json": "f55c56c92d928b70273aedf7df9e8d8d605e362e5c046bf77e543da7605dfea9",
+  "errors.csv": "1932f6580354adca37181a7d2ddaff8f92f7541532b28102dca49491c7cec703",
+  "metrics.json": "bcf721c476b4fdc267197a65e9c1fc4d77d640b7078102fea12e7347fcc4ef66",
+  "per_product.csv": "d8ffafb35e8c75b3b3c2041510aca6b9b526b944b0e9fd93be4f33dd2062e6be",
+  "real_candidates.csv": "edb745ffbc4ae26cf4e40562ec94394610dd1709063b169687b34347518adadf",
+  "run_log.txt": "25ed00121207ce5d82b3f7ce9902787afede8df8b9b27e0bfbb6eaf23d633740",
+  "scores.csv": "0b5187d56b7091e4cae5379cd1a520a3828cc4e634b8a92ffbe5486845e35e1e",
+  "summary.csv": "d3067a9f33a871569fe10403cfe3b72b528fe38ec5f96f01cb8465f182600a73",
+  "timing.csv": "8a6c3bd7966d0fabcbad4a032ed1cc44873141027acc7cf7a0d25fffb8ab69f2",
+  "trials.csv": "1de4869986c15afd1abd57352724b060f72e9404bd7a78c2bf804ecca20c1775"
+}

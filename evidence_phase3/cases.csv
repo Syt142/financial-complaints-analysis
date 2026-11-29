@@ -1,0 +1,10 @@
+﻿split,month,product,fraction,model,original,observed,rank,score,selected
+validation,2024-06,Vehicle loan or lease,0,mad,946,946,137,0.0,False
+validation,2024-06,Vehicle loan or lease,0,seasonal,946,946,102,0.01829924650161464,False
+validation,2024-06,Vehicle loan or lease,0,iforest,946,946,137,0.0,False
+validation,2024-06,Vehicle loan or lease,0.25,mad,946,1183,46,1.467473138861241,False
+validation,2024-06,Vehicle loan or lease,0.25,seasonal,946,1183,47,0.27341227125941875,False
+validation,2024-06,Vehicle loan or lease,0.25,iforest,946,1183,67,0.41932492563808776,False
+validation,2024-06,Vehicle loan or lease,0.5,mad,946,1419,18,3.618551777192004,True
+validation,2024-06,Vehicle loan or lease,0.5,seasonal,946,1419,30,0.527448869752422,False
+validation,2024-06,Vehicle loan or lease,0.5,iforest,946,1419,23,0.5937436292419489,False

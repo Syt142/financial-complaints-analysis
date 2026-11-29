@@ -1,0 +1,793 @@
+﻿month,product,count,score,baseline,rank,selected,split,model
+2024-04,Debt collection,12912,16.75276616931419,5721.5,1,True,validation,mad
+2023-01,Checking or savings account,6395,16.20732868423471,3079.0,2,True,validation,mad
+2024-03,Debt collection,12354,15.45271144120386,5721.5,3,True,validation,mad
+2023-01,Vehicle loan or lease,1505,12.576785015118464,740.5,4,True,validation,mad
+2023-10,Student loan,2130,10.717285333994944,549.0,5,True,validation,mad
+2024-05,Debt collection,12427,10.466153544038832,5855.5,6,True,validation,mad
+2024-02,Debt collection,8772,7.880176840112089,5582.5,7,True,validation,mad
+2023-11,Student loan,1625,7.29399052459112,549.0,8,True,validation,mad
+2024-12,"Money transfer, virtual currency, or money service",1731,6.063004848921483,1322.0,9,True,validation,mad
+2023-09,Student loan,1423,5.92467260082959,549.0,10,True,validation,mad
+2023-02,Vehicle loan or lease,1170,5.607531019962281,746.0,11,True,validation,mad
+2024-06,Debt collection,11099,5.430474459867906,5990.5,12,True,validation,mad
+2024-01,Student loan,1617,3.948423434688832,575.0,13,True,validation,mad
+2024-08,"Money transfer, virtual currency, or money service",1557,3.941555375691353,1276.5,14,True,validation,mad
+2024-01,Debt collection,7176,3.9370000924027635,5582.5,15,True,validation,mad
+2024-03,"Money transfer, virtual currency, or money service",1457,3.8783218669904223,1146.5,16,True,validation,mad
+2023-03,Debt collection,6297,3.6334724817009736,4724.0,17,True,validation,mad
+2024-03,Vehicle loan or lease,1333,3.5845920201215824,1003.5,18,True,validation,mad
+2023-01,Mortgage,2837,3.5124746639072315,1808.5,19,True,validation,mad
+2023-12,Student loan,1289,3.4303997389187657,549.0,20,True,validation,mad
+2024-10,"Money transfer, virtual currency, or money service",1450,3.4056254740785463,1296.0,21,False,validation,mad
+2023-03,Checking or savings account,4299,3.3040932474360236,3211.5,22,False,validation,mad
+2023-02,Checking or savings account,3945,2.918539745735213,3144.5,23,False,validation,mad
+2024-07,Debt collection,12149,2.8486278326991155,6656.5,24,False,validation,mad
+2024-08,Checking or savings account,4682,2.762928153550019,3959.0,25,False,validation,mad
+2024-02,"Money transfer, virtual currency, or money service",1306,2.721491785329983,1132.5,26,False,validation,mad
+2023-08,Student loan,769,2.6497851265151953,549.0,27,False,validation,mad
+2023-01,Debt collection,5871,2.649455140820735,4724.0,28,False,validation,mad
+2023-05,Debt collection,5867,2.6402155413758503,4724.0,29,False,validation,mad
+2023-03,Vehicle loan or lease,1170,2.622319214413679,754.0,30,False,validation,mad
+2024-05,Checking or savings account,4539,2.538617324502525,3957.5,31,False,validation,mad
+2024-04,Checking or savings account,4327,2.4147798946146803,3858.0,32,False,validation,mad
+2024-01,"Money transfer, virtual currency, or money service",1286,2.4077751530152876,1132.5,33,False,validation,mad
+2023-10,"Money transfer, virtual currency, or money service",1267,2.2723914872842434,1125.5,34,False,validation,mad
+2024-10,Vehicle loan or lease,1187,2.140775019208324,1041.0,35,False,validation,mad
+2024-03,Checking or savings account,4257,2.0543649849706984,3858.0,36,False,validation,mad
+2024-12,Vehicle loan or lease,1245,1.9362536457388466,1078.5,37,False,validation,mad
+2023-12,"Money transfer, virtual currency, or money service",1232,1.9174808733691777,1132.5,38,False,validation,mad
+2024-11,Checking or savings account,5175,1.8829964081559465,4263.5,39,False,validation,mad
+2023-04,Debt collection,5514,1.824820890364761,4724.0,40,False,validation,mad
+2024-11,"Money transfer, virtual currency, or money service",1416,1.7065428854227107,1311.0,41,False,validation,mad
+2023-05,Checking or savings account,4084,1.6674013990250758,3309.0,42,False,validation,mad
+2024-08,Debt collection,14171,1.607622783260177,7974.0,43,False,validation,mad
+2024-08,Vehicle loan or lease,1150,1.531787425727221,1028.5,44,False,validation,mad
+2023-12,Debt collection,6137,1.5138006895019824,5540.0,45,False,validation,mad
+2024-10,Debt collection,17483,1.4639160436278464,11624.0,46,False,validation,mad
+2023-08,Vehicle loan or lease,1253,1.4383180433871765,931.0,47,False,validation,mad
+2024-07,Checking or savings account,4329,1.4139466345968283,3959.0,48,False,validation,mad
+2024-02,Student loan,1222,1.3675454848103445,669.5,49,False,validation,mad
+2024-09,Debt collection,15475,1.3027690244493024,9935.5,50,False,validation,mad
+2024-10,Checking or savings account,4692,1.295732248468196,4144.5,51,False,validation,mad
+2023-01,"Money transfer, virtual currency, or money service",1269,1.2821400923383925,1163.5,52,False,validation,mad
+2024-05,"Money transfer, virtual currency, or money service",1351,1.2672250632590576,1196.0,53,False,validation,mad
+2023-03,Mortgage,2176,1.2550650840893607,1808.5,54,False,validation,mad
+2023-02,Mortgage,2165,1.217498510143829,1808.5,55,False,validation,mad
+2023-02,Debt collection,5250,1.2150073270023598,4724.0,56,False,validation,mad
+2024-09,Checking or savings account,4270,1.1884794685394964,3959.0,57,False,validation,mad
+2023-07,Checking or savings account,4279,1.1737579408685233,3545.5,58,False,validation,mad
+2023-06,Debt collection,5599,1.164327118592473,4845.5,59,False,validation,mad
+2024-12,Debt collection,16424,1.1232693965106717,12390.5,60,False,validation,mad
+2024-11,Vehicle loan or lease,1141,1.0926750303520842,1060.0,61,False,validation,mad
+2024-04,"Money transfer, virtual currency, or money service",1285,1.0757700720765948,1159.0,62,False,validation,mad
+2024-02,Mortgage,1942,1.0740532202534914,1795.5,63,False,validation,mad
+2024-12,Checking or savings account,4798,1.0366404134109517,4298.5,64,False,validation,mad
+2024-04,Vehicle loan or lease,1094,0.9845389311714817,1003.5,65,False,validation,mad
+2023-05,Vehicle loan or lease,1034,0.943915443014078,780.0,66,False,validation,mad
+2023-08,Checking or savings account,4315,0.8824457626870467,3748.5,67,False,validation,mad
+2024-09,Student loan,1549,0.8493014379647953,1274.5,68,False,validation,mad
+2024-11,Debt collection,15454,0.8399987000675856,12251.5,69,False,validation,mad
+2023-04,Vehicle loan or lease,956,0.777952468894834,760.5,70,False,validation,mad
+2024-09,Vehicle loan or lease,1087,0.7375272790538472,1028.5,71,False,validation,mad
+2024-03,Mortgage,1893,0.7148135766192178,1795.5,72,False,validation,mad
+2023-06,Checking or savings account,3883,0.6690324527525072,3454.0,73,False,validation,mad
+2024-07,"Money transfer, virtual currency, or money service",1328,0.6689621466940002,1267.5,74,False,validation,mad
+2024-08,Mortgage,1861,0.6643480412889772,1795.5,75,False,validation,mad
+2023-08,Debt collection,5844,0.643089886130385,5332.0,76,False,validation,mad
+2023-04,Checking or savings account,3477,0.6019404929110455,3211.5,77,False,validation,mad
+2024-01,Vehicle loan or lease,1070,0.5606704438149198,1003.5,78,False,validation,mad
+2024-01,Checking or savings account,4032,0.5069420994792244,3914.0,79,False,validation,mad
+2024-10,Student loan,1459,0.4428595911865901,1274.5,80,False,validation,mad
+2024-09,"Money transfer, virtual currency, or money service",1316,0.4285826700840865,1285.5,81,False,validation,mad
+2023-05,Mortgage,1887,0.41711928546578914,1793.0,82,False,validation,mad
+2024-03,Student loan,1323,0.41443850605738264,995.5,83,False,validation,mad
+2023-07,Debt collection,5414,0.38355833972079195,5105.5,84,False,validation,mad
+2023-07,Student loan,570,0.3830441350113997,524.0,85,False,validation,mad
+2023-10,Vehicle loan or lease,1012,0.356224556953007,951.0,86,False,validation,mad
+2023-06,Vehicle loan or lease,929,0.2798907233202198,868.0,87,False,validation,mad
+2024-02,Vehicle loan or lease,1032,0.27266647723521936,1003.5,88,False,validation,mad
+2024-05,Vehicle loan or lease,1050,0.255212719801955,1022.0,89,False,validation,mad
+2023-11,Mortgage,1818,0.24260339570106781,1772.5,90,False,validation,mad
+2024-12,Student loan,1323,0.23435695880118984,1241.0,91,False,validation,mad
+2023-11,Debt collection,5566,0.19076506328630974,5482.0,92,False,validation,mad
+2024-04,Mortgage,1817,0.15762555792116084,1795.5,93,False,validation,mad
+2023-08,Mortgage,1844,0.15654370062350778,1803.5,94,False,validation,mad
+2024-10,Mortgage,1809,0.14686492343441993,1795.5,95,False,validation,mad
+2023-08,"Money transfer, virtual currency, or money service",1160,0.1422753945770943,1146.5,96,False,validation,mad
+2024-06,"Money transfer, virtual currency, or money service",1268,0.1378793265228399,1249.5,97,False,validation,mad
+2023-11,Vehicle loan or lease,995,0.11241512657943253,984.0,98,False,validation,mad
+2024-01,Mortgage,1812,0.0771663157028308,1798.5,99,False,validation,mad
+2023-06,"Money transfer, virtual currency, or money service",1158,0.03317167669557026,1155.0,100,False,validation,mad
+2024-07,Vehicle loan or lease,1025,0.02734421997878089,1022.0,101,False,validation,mad
+2024-05,Student loan,1260,0.008304263796565467,1255.5,102,False,validation,mad
+2023-09,Vehicle loan or lease,946,0.006040215756506822,944.5,103,False,validation,mad
+2023-01,Student loan,580,0.0,601.5,104,False,validation,mad
+2023-02,"Money transfer, virtual currency, or money service",1066,0.0,1176.5,105,False,validation,mad
+2023-02,Student loan,528,0.0,601.5,106,False,validation,mad
+2023-03,"Money transfer, virtual currency, or money service",1135,0.0,1176.5,107,False,validation,mad
+2023-03,Student loan,515,0.0,590.5,108,False,validation,mad
+2023-04,"Money transfer, virtual currency, or money service",1031,0.0,1176.5,109,False,validation,mad
+2023-04,Mortgage,1658,0.0,1808.5,110,False,validation,mad
+2023-04,Student loan,397,0.0,554.0,111,False,validation,mad
+2023-05,"Money transfer, virtual currency, or money service",1116,0.0,1163.5,112,False,validation,mad
+2023-05,Student loan,410,0.0,524.0,113,False,validation,mad
+2023-06,Mortgage,1703,0.0,1808.5,114,False,validation,mad
+2023-06,Student loan,397,0.0,524.0,115,False,validation,mad
+2023-07,"Money transfer, virtual currency, or money service",1074,0.0,1166.5,116,False,validation,mad
+2023-07,Mortgage,1634,0.0,1803.5,117,False,validation,mad
+2023-07,Vehicle loan or lease,907,0.0,931.0,118,False,validation,mad
+2023-09,Checking or savings account,3811,0.0,3914.0,119,False,validation,mad
+2023-09,Debt collection,5298,0.0,5464.0,120,False,validation,mad
+2023-09,"Money transfer, virtual currency, or money service",1111,0.0,1146.5,121,False,validation,mad
+2023-09,Mortgage,1632,0.0,1803.5,122,False,validation,mad
+2023-10,Checking or savings account,3795,0.0,3914.0,123,False,validation,mad
+2023-10,Debt collection,5450,0.0,5464.0,124,False,validation,mad
+2023-10,Mortgage,1721,0.0,1763.5,125,False,validation,mad
+2023-11,Checking or savings account,3770,0.0,3914.0,126,False,validation,mad
+2023-11,"Money transfer, virtual currency, or money service",1130,0.0,1146.5,127,False,validation,mad
+2023-12,Checking or savings account,3821,0.0,3914.0,128,False,validation,mad
+2023-12,Mortgage,1779,0.0,1821.0,129,False,validation,mad
+2023-12,Vehicle loan or lease,918,0.0,1003.5,130,False,validation,mad
+2024-02,Checking or savings account,3833,0.0,3914.0,131,False,validation,mad
+2024-04,Student loan,1159,0.0,1255.5,132,False,validation,mad
+2024-05,Mortgage,1713,0.0,1814.5,133,False,validation,mad
+2024-06,Checking or savings account,3886,0.0,3957.5,134,False,validation,mad
+2024-06,Mortgage,1575,0.0,1795.5,135,False,validation,mad
+2024-06,Student loan,987,0.0,1274.5,136,False,validation,mad
+2024-06,Vehicle loan or lease,946,0.0,1022.0,137,False,validation,mad
+2024-07,Mortgage,1737,0.0,1795.5,138,False,validation,mad
+2024-07,Student loan,960,0.0,1274.5,139,False,validation,mad
+2024-08,Student loan,882,0.0,1274.5,140,False,validation,mad
+2024-09,Mortgage,1779,0.0,1795.5,141,False,validation,mad
+2024-11,Mortgage,1718,0.0,1810.5,142,False,validation,mad
+2024-11,Student loan,916,0.0,1274.5,143,False,validation,mad
+2024-12,Mortgage,1784,0.0,1794.0,144,False,validation,mad
+2024-10,Debt collection,17483,2.2078899082568806,5450,1,True,validation,seasonal
+2024-05,Student loan,1260,2.073170731707317,410,2,True,validation,seasonal
+2024-09,Debt collection,15475,1.9209135522838807,5298,3,True,validation,seasonal
+2024-04,Student loan,1159,1.9193954659949621,397,4,True,validation,seasonal
+2024-01,Student loan,1617,1.7879310344827586,580,5,True,validation,seasonal
+2024-11,Debt collection,15454,1.776500179662235,5566,6,True,validation,seasonal
+2024-12,Debt collection,16424,1.6762261691380154,6137,7,True,validation,seasonal
+2023-11,Student loan,1625,1.6683087027914614,609,8,True,validation,seasonal
+2024-03,Student loan,1323,1.5689320388349515,515,9,True,validation,seasonal
+2024-06,Student loan,987,1.486146095717884,397,10,True,validation,seasonal
+2023-12,Student loan,1289,1.478846153846154,520,11,True,validation,seasonal
+2024-08,Debt collection,14171,1.424880219028063,5844,12,True,validation,seasonal
+2024-04,Debt collection,12912,1.3416757344940153,5514,13,True,validation,seasonal
+2024-02,Student loan,1222,1.3143939393939394,528,14,True,validation,seasonal
+2024-07,Debt collection,12149,1.2439970446989288,5414,15,True,validation,seasonal
+2023-01,Checking or savings account,6395,1.160472972972973,2960,16,True,validation,seasonal
+2023-01,Vehicle loan or lease,1505,1.156160458452722,698,17,True,validation,seasonal
+2024-05,Debt collection,12427,1.1181182887335948,5867,18,True,validation,seasonal
+2024-06,Debt collection,11099,0.9823182711198428,5599,19,True,validation,seasonal
+2024-03,Debt collection,12354,0.9618866126727013,6297,20,True,validation,seasonal
+2023-05,Vehicle loan or lease,1034,0.7436762225969646,593,21,False,validation,seasonal
+2024-07,Student loan,960,0.6842105263157895,570,22,False,validation,seasonal
+2024-02,Debt collection,8772,0.6708571428571428,5250,23,False,validation,seasonal
+2023-03,Vehicle loan or lease,1170,0.6690442225392297,701,24,False,validation,seasonal
+2023-08,Vehicle loan or lease,1253,0.655217965653897,757,25,False,validation,seasonal
+2023-06,Vehicle loan or lease,929,0.626970227670753,571,26,False,validation,seasonal
+2023-02,Vehicle loan or lease,1170,0.5789473684210527,741,27,False,validation,seasonal
+2023-10,Student loan,2130,0.5731166912850812,1354,28,False,validation,seasonal
+2023-07,Vehicle loan or lease,907,0.5398981324278438,589,29,False,validation,seasonal
+2023-05,Checking or savings account,4084,0.43752199929602253,2841,30,False,validation,seasonal
+2024-12,"Money transfer, virtual currency, or money service",1731,0.4050324675324675,1232,31,False,validation,seasonal
+2023-07,Checking or savings account,4279,0.400196335078534,3056,32,False,validation,seasonal
+2023-06,Checking or savings account,3883,0.38283475783475784,2808,33,False,validation,seasonal
+2024-11,Checking or savings account,5175,0.3726790450928382,3770,34,False,validation,seasonal
+2024-12,Vehicle loan or lease,1245,0.3562091503267974,918,35,False,validation,seasonal
+2023-10,Vehicle loan or lease,1012,0.34753661784287615,751,36,False,validation,seasonal
+2024-08,"Money transfer, virtual currency, or money service",1557,0.3422413793103448,1160,37,False,validation,seasonal
+2023-02,Checking or savings account,3945,0.31368631368631367,3003,38,False,validation,seasonal
+2023-12,Debt collection,6137,0.3007630351844002,4718,39,False,validation,seasonal
+2023-05,Debt collection,5867,0.28465075541931245,4567,40,False,validation,seasonal
+2024-03,"Money transfer, virtual currency, or money service",1457,0.28370044052863436,1135,41,False,validation,seasonal
+2023-11,Debt collection,5566,0.28337560525709016,4337,42,False,validation,seasonal
+2023-01,Mortgage,2837,0.2825497287522604,2212,43,False,validation,seasonal
+2023-03,Checking or savings account,4299,0.2806076854334227,3357,44,False,validation,seasonal
+2023-08,Student loan,769,0.2795341098169717,601,45,False,validation,seasonal
+2023-09,Vehicle loan or lease,946,0.27837837837837837,740,46,False,validation,seasonal
+2023-09,Student loan,1423,0.27053571428571427,1120,47,False,validation,seasonal
+2023-11,Checking or savings account,3770,0.2621359223300971,2987,48,False,validation,seasonal
+2023-08,Checking or savings account,4315,0.2576508306616147,3431,49,False,validation,seasonal
+2024-12,Checking or savings account,4798,0.2556922271656634,3821,50,False,validation,seasonal
+2024-11,"Money transfer, virtual currency, or money service",1416,0.25309734513274335,1130,51,False,validation,seasonal
+2023-04,Vehicle loan or lease,956,0.2513089005235602,764,52,False,validation,seasonal
+2024-04,"Money transfer, virtual currency, or money service",1285,0.2463627546071775,1031,53,False,validation,seasonal
+2023-01,"Money transfer, virtual currency, or money service",1269,0.24533856722276742,1019,54,False,validation,seasonal
+2024-04,Checking or savings account,4327,0.24446361806154732,3477,55,False,validation,seasonal
+2023-11,Vehicle loan or lease,995,0.23910336239103364,803,56,False,validation,seasonal
+2023-07,Debt collection,5414,0.23692026502170435,4377,57,False,validation,seasonal
+2024-07,"Money transfer, virtual currency, or money service",1328,0.23649906890130354,1074,58,False,validation,seasonal
+2024-10,Checking or savings account,4692,0.23636363636363636,3795,59,False,validation,seasonal
+2023-07,Student loan,570,0.23376623376623376,462,60,False,validation,seasonal
+2023-06,Debt collection,5599,0.23353161489314828,4539,61,False,validation,seasonal
+2024-02,"Money transfer, virtual currency, or money service",1306,0.225140712945591,1066,62,False,validation,seasonal
+2023-10,Checking or savings account,3795,0.22340425531914893,3102,63,False,validation,seasonal
+2024-01,Debt collection,7176,0.22227899846704138,5871,64,False,validation,seasonal
+2024-05,"Money transfer, virtual currency, or money service",1351,0.21057347670250895,1116,65,False,validation,seasonal
+2023-02,"Money transfer, virtual currency, or money service",1066,0.2072480181200453,883,66,False,validation,seasonal
+2023-11,Mortgage,1818,0.1976284584980237,1518,67,False,validation,seasonal
+2023-09,Checking or savings account,3811,0.19579541888923752,3187,68,False,validation,seasonal
+2024-09,"Money transfer, virtual currency, or money service",1316,0.1845184518451845,1111,69,False,validation,seasonal
+2023-08,Debt collection,5844,0.17798830880870792,4961,70,False,validation,seasonal
+2023-09,Debt collection,5298,0.17368187859991138,4514,71,False,validation,seasonal
+2024-10,Vehicle loan or lease,1187,0.17292490118577075,1012,72,False,validation,seasonal
+2023-01,Debt collection,5871,0.1575315457413249,5072,73,False,validation,seasonal
+2023-06,"Money transfer, virtual currency, or money service",1158,0.15453639082751744,1003,74,False,validation,seasonal
+2023-10,"Money transfer, virtual currency, or money service",1267,0.15286624203821655,1099,75,False,validation,seasonal
+2023-10,Debt collection,5450,0.1522198731501057,4730,76,False,validation,seasonal
+2024-09,Vehicle loan or lease,1087,0.14904862579281183,946,77,False,validation,seasonal
+2024-08,Student loan,882,0.1469440832249675,769,78,False,validation,seasonal
+2024-11,Vehicle loan or lease,1141,0.14673366834170853,995,79,False,validation,seasonal
+2024-10,"Money transfer, virtual currency, or money service",1450,0.14443567482241515,1267,80,False,validation,seasonal
+2024-04,Vehicle loan or lease,1094,0.14435146443514643,956,81,False,validation,seasonal
+2024-03,Vehicle loan or lease,1333,0.13931623931623932,1170,82,False,validation,seasonal
+2024-07,Vehicle loan or lease,1025,0.13009922822491732,907,83,False,validation,seasonal
+2024-09,Checking or savings account,4270,0.12044082917869325,3811,84,False,validation,seasonal
+2024-05,Checking or savings account,4539,0.1114103819784525,4084,85,False,validation,seasonal
+2024-04,Mortgage,1817,0.09589867310012062,1658,86,False,validation,seasonal
+2024-06,"Money transfer, virtual currency, or money service",1268,0.09499136442141623,1158,87,False,validation,seasonal
+2024-09,Mortgage,1779,0.0900735294117647,1632,88,False,validation,seasonal
+2024-09,Student loan,1549,0.08854532677442024,1423,89,False,validation,seasonal
+2024-08,Checking or savings account,4682,0.08505214368482039,4315,90,False,validation,seasonal
+2023-04,Checking or savings account,3477,0.07447466007416563,3236,91,False,validation,seasonal
+2024-07,Mortgage,1737,0.06303549571603427,1634,92,False,validation,seasonal
+2023-10,Mortgage,1721,0.05972906403940887,1624,93,False,validation,seasonal
+2023-12,Checking or savings account,3821,0.05727725511898174,3614,94,False,validation,seasonal
+2023-05,Mortgage,1887,0.05242610150585611,1793,95,False,validation,seasonal
+2024-10,Mortgage,1809,0.05113306217315514,1721,96,False,validation,seasonal
+2023-12,"Money transfer, virtual currency, or money service",1232,0.04851063829787234,1175,97,False,validation,seasonal
+2023-03,Debt collection,6297,0.03094302554027505,6108,98,False,validation,seasonal
+2024-12,Student loan,1323,0.026377036462373934,1289,99,False,validation,seasonal
+2023-03,"Money transfer, virtual currency, or money service",1135,0.02252252252252252,1110,100,False,validation,seasonal
+2023-01,Student loan,580,0.02112676056338028,568,101,False,validation,seasonal
+2024-06,Vehicle loan or lease,946,0.01829924650161464,929,102,False,validation,seasonal
+2024-05,Vehicle loan or lease,1050,0.015473887814313346,1034,103,False,validation,seasonal
+2024-01,"Money transfer, virtual currency, or money service",1286,0.013396375098502758,1269,104,False,validation,seasonal
+2024-07,Checking or savings account,4329,0.011684973124561814,4279,105,False,validation,seasonal
+2024-08,Mortgage,1861,0.009219088937093275,1844,106,False,validation,seasonal
+2024-12,Mortgage,1784,0.002810567734682406,1779,107,False,validation,seasonal
+2024-06,Checking or savings account,3886,0.0007725985063095545,3883,108,False,validation,seasonal
+2023-02,Debt collection,5250,0.0,5509,109,False,validation,seasonal
+2023-02,Mortgage,2165,0.0,2213,110,False,validation,seasonal
+2023-02,Student loan,528,0.0,602,111,False,validation,seasonal
+2023-03,Mortgage,2176,0.0,2505,112,False,validation,seasonal
+2023-03,Student loan,515,0.0,658,113,False,validation,seasonal
+2023-04,Debt collection,5514,0.0,6007,114,False,validation,seasonal
+2023-04,"Money transfer, virtual currency, or money service",1031,0.0,1178,115,False,validation,seasonal
+2023-04,Mortgage,1658,0.0,2274,116,False,validation,seasonal
+2023-04,Student loan,397,0.0,615,117,False,validation,seasonal
+2023-05,"Money transfer, virtual currency, or money service",1116,0.0,1152,118,False,validation,seasonal
+2023-05,Student loan,410,0.0,413,119,False,validation,seasonal
+2023-06,Mortgage,1703,0.0,1793,120,False,validation,seasonal
+2023-06,Student loan,397,0.0,430,121,False,validation,seasonal
+2023-07,"Money transfer, virtual currency, or money service",1074,0.0,1192,122,False,validation,seasonal
+2023-07,Mortgage,1634,0.0,1720,123,False,validation,seasonal
+2023-08,"Money transfer, virtual currency, or money service",1160,0.0,1300,124,False,validation,seasonal
+2023-08,Mortgage,1844,0.0,2019,125,False,validation,seasonal
+2023-09,"Money transfer, virtual currency, or money service",1111,0.0,1202,126,False,validation,seasonal
+2023-09,Mortgage,1632,0.0,1783,127,False,validation,seasonal
+2023-11,"Money transfer, virtual currency, or money service",1130,0.0,1221,128,False,validation,seasonal
+2023-12,Mortgage,1779,0.0,1824,129,False,validation,seasonal
+2023-12,Vehicle loan or lease,918,0.0,933,130,False,validation,seasonal
+2024-01,Checking or savings account,4032,0.0,6395,131,False,validation,seasonal
+2024-01,Mortgage,1812,0.0,2837,132,False,validation,seasonal
+2024-01,Vehicle loan or lease,1070,0.0,1505,133,False,validation,seasonal
+2024-02,Checking or savings account,3833,0.0,3945,134,False,validation,seasonal
+2024-02,Mortgage,1942,0.0,2165,135,False,validation,seasonal
+2024-02,Vehicle loan or lease,1032,0.0,1170,136,False,validation,seasonal
+2024-03,Checking or savings account,4257,0.0,4299,137,False,validation,seasonal
+2024-03,Mortgage,1893,0.0,2176,138,False,validation,seasonal
+2024-05,Mortgage,1713,0.0,1887,139,False,validation,seasonal
+2024-06,Mortgage,1575,0.0,1703,140,False,validation,seasonal
+2024-08,Vehicle loan or lease,1150,0.0,1253,141,False,validation,seasonal
+2024-10,Student loan,1459,0.0,2130,142,False,validation,seasonal
+2024-11,Mortgage,1718,0.0,1818,143,False,validation,seasonal
+2024-11,Student loan,916,0.0,1625,144,False,validation,seasonal
+2024-01,Student loan,1617,0.7236364503833621,575.0,1,True,validation,iforest
+2023-11,Student loan,1625,0.7148868895098653,549.0,2,True,validation,iforest
+2023-01,Checking or savings account,6395,0.7116649060354897,3079.0,3,True,validation,iforest
+2023-09,Student loan,1423,0.7074659472679696,549.0,4,True,validation,iforest
+2023-01,Vehicle loan or lease,1505,0.704495731400088,740.5,5,True,validation,iforest
+2023-10,Student loan,2130,0.7037238235377918,549.0,6,True,validation,iforest
+2023-12,Student loan,1289,0.703602658343363,549.0,7,True,validation,iforest
+2024-03,Debt collection,12354,0.689616883130963,5721.5,8,True,validation,iforest
+2024-02,Student loan,1222,0.6878379836021072,669.5,9,True,validation,iforest
+2024-04,Debt collection,12912,0.6784705655882971,5721.5,10,True,validation,iforest
+2024-08,Debt collection,14171,0.656202830767515,7974.0,11,True,validation,iforest
+2024-07,Debt collection,12149,0.6525086555299653,6656.5,12,True,validation,iforest
+2023-01,Mortgage,2837,0.6480404202950057,1808.5,13,True,validation,iforest
+2024-05,Debt collection,12427,0.6447002032880741,5855.5,14,True,validation,iforest
+2024-06,Debt collection,11099,0.6402984918510923,5990.5,15,True,validation,iforest
+2024-09,Debt collection,15475,0.6313064226210442,9935.5,16,True,validation,iforest
+2024-10,Debt collection,17483,0.6281358497334493,11624.0,17,True,validation,iforest
+2023-02,Vehicle loan or lease,1170,0.6164419356122937,746.0,18,True,validation,iforest
+2024-11,Debt collection,15454,0.6084570945994532,12251.5,19,True,validation,iforest
+2024-12,Debt collection,16424,0.6054867468884699,12390.5,20,True,validation,iforest
+2024-03,Student loan,1323,0.599544715434163,995.5,21,False,validation,iforest
+2023-08,Student loan,769,0.5952572513007554,549.0,22,False,validation,iforest
+2023-08,Vehicle loan or lease,1253,0.5871898608006845,931.0,23,False,validation,iforest
+2024-02,Debt collection,8772,0.5830888615958087,5582.5,24,False,validation,iforest
+2024-09,Student loan,1549,0.5792111123275121,1274.5,25,False,validation,iforest
+2023-02,Checking or savings account,3945,0.5704394376868325,3144.5,26,False,validation,iforest
+2024-05,Student loan,1260,0.5590529054989414,1255.5,27,False,validation,iforest
+2023-03,Vehicle loan or lease,1170,0.5438283326258952,754.0,28,False,validation,iforest
+2024-03,Vehicle loan or lease,1333,0.5413286956848185,1003.5,29,False,validation,iforest
+2023-07,Student loan,570,0.5408618557715287,524.0,30,False,validation,iforest
+2024-12,Student loan,1323,0.5362357039405671,1241.0,31,False,validation,iforest
+2024-01,Checking or savings account,4032,0.5306934879417504,3914.0,32,False,validation,iforest
+2024-01,Vehicle loan or lease,1070,0.5157221477596903,1003.5,33,False,validation,iforest
+2023-05,Vehicle loan or lease,1034,0.5144423496829323,780.0,34,False,validation,iforest
+2023-01,Debt collection,5871,0.5143987382307929,4724.0,35,False,validation,iforest
+2023-04,Vehicle loan or lease,956,0.5138083651274016,760.5,36,False,validation,iforest
+2023-02,Mortgage,2165,0.5125916262421377,1808.5,37,False,validation,iforest
+2024-12,"Money transfer, virtual currency, or money service",1731,0.5097177851375514,1322.0,38,False,validation,iforest
+2023-03,Debt collection,6297,0.5084861722623952,4724.0,39,False,validation,iforest
+2024-01,Mortgage,1812,0.5062632930934774,1798.5,40,False,validation,iforest
+2024-10,Student loan,1459,0.5035599634077903,1274.5,41,False,validation,iforest
+2023-09,Vehicle loan or lease,946,0.48685817551473926,944.5,42,False,validation,iforest
+2024-01,Debt collection,7176,0.47975742403661953,5582.5,43,False,validation,iforest
+2023-06,Vehicle loan or lease,929,0.47526951733693507,868.0,44,False,validation,iforest
+2023-03,Checking or savings account,4299,0.474483781253151,3211.5,45,False,validation,iforest
+2023-05,Checking or savings account,4084,0.47391913855376605,3309.0,46,False,validation,iforest
+2023-04,Debt collection,5514,0.46831264934747513,4724.0,47,False,validation,iforest
+2024-08,"Money transfer, virtual currency, or money service",1557,0.4637521039897466,1276.5,48,False,validation,iforest
+2023-04,Checking or savings account,3477,0.4593048240045649,3211.5,49,False,validation,iforest
+2024-03,"Money transfer, virtual currency, or money service",1457,0.45654081295974963,1146.5,50,False,validation,iforest
+2024-04,Vehicle loan or lease,1094,0.44891636611339436,1003.5,51,False,validation,iforest
+2023-03,Mortgage,2176,0.44784747963352944,1808.5,52,False,validation,iforest
+2024-04,"Money transfer, virtual currency, or money service",1285,0.4465842063186313,1159.0,53,False,validation,iforest
+2023-02,Debt collection,5250,0.44529500177329934,4724.0,54,False,validation,iforest
+2024-11,Checking or savings account,5175,0.44474982988528594,4263.5,55,False,validation,iforest
+2023-05,Debt collection,5867,0.44375808671162736,4724.0,56,False,validation,iforest
+2023-07,Checking or savings account,4279,0.44259849036290944,3545.5,57,False,validation,iforest
+2024-09,"Money transfer, virtual currency, or money service",1316,0.4424712411231306,1285.5,58,False,validation,iforest
+2024-08,Vehicle loan or lease,1150,0.4315385782515297,1028.5,59,False,validation,iforest
+2024-12,Vehicle loan or lease,1245,0.42694194286611126,1078.5,60,False,validation,iforest
+2023-06,Checking or savings account,3883,0.4267430078849305,3454.0,61,False,validation,iforest
+2024-03,Checking or savings account,4257,0.425114997111293,3858.0,62,False,validation,iforest
+2024-08,Checking or savings account,4682,0.42447929675500484,3959.0,63,False,validation,iforest
+2024-12,Checking or savings account,4798,0.423735688792785,4298.5,64,False,validation,iforest
+2023-05,Mortgage,1887,0.4222045458501408,1793.0,65,False,validation,iforest
+2023-10,Vehicle loan or lease,1012,0.4208383979692446,951.0,66,False,validation,iforest
+2023-08,Mortgage,1844,0.41877343519945,1803.5,67,False,validation,iforest
+2024-03,Mortgage,1893,0.41790107543821936,1795.5,68,False,validation,iforest
+2023-12,Debt collection,6137,0.41451640791662003,5540.0,69,False,validation,iforest
+2023-10,"Money transfer, virtual currency, or money service",1267,0.41422034909387623,1125.5,70,False,validation,iforest
+2024-02,Mortgage,1942,0.41365752891868385,1795.5,71,False,validation,iforest
+2023-08,"Money transfer, virtual currency, or money service",1160,0.4134955527709065,1146.5,72,False,validation,iforest
+2024-02,Vehicle loan or lease,1032,0.4111995878688862,1003.5,73,False,validation,iforest
+2024-07,Checking or savings account,4329,0.4099146416939831,3959.0,74,False,validation,iforest
+2023-06,Debt collection,5599,0.4072577804793208,4845.5,75,False,validation,iforest
+2024-07,Vehicle loan or lease,1025,0.4070123926733916,1022.0,76,False,validation,iforest
+2024-10,Vehicle loan or lease,1187,0.4052130774708739,1041.0,77,False,validation,iforest
+2023-12,"Money transfer, virtual currency, or money service",1232,0.40495541222945836,1132.5,78,False,validation,iforest
+2024-10,Checking or savings account,4692,0.40458950180913456,4144.5,79,False,validation,iforest
+2024-10,"Money transfer, virtual currency, or money service",1450,0.40446080749695523,1296.0,80,False,validation,iforest
+2023-06,"Money transfer, virtual currency, or money service",1158,0.4018128737290778,1155.0,81,False,validation,iforest
+2024-05,Checking or savings account,4539,0.39976712632517275,3957.5,82,False,validation,iforest
+2023-11,Mortgage,1818,0.3995152585846962,1772.5,83,False,validation,iforest
+2023-01,"Money transfer, virtual currency, or money service",1269,0.3993522983658497,1163.5,84,False,validation,iforest
+2023-11,Debt collection,5566,0.39931330996017905,5482.0,85,False,validation,iforest
+2023-08,Debt collection,5844,0.398886151972209,5332.0,86,False,validation,iforest
+2024-09,Checking or savings account,4270,0.3981924989087533,3959.0,87,False,validation,iforest
+2024-08,Mortgage,1861,0.3973704229841553,1795.5,88,False,validation,iforest
+2024-05,Vehicle loan or lease,1050,0.39718639143129436,1022.0,89,False,validation,iforest
+2024-01,"Money transfer, virtual currency, or money service",1286,0.39614718707082786,1132.5,90,False,validation,iforest
+2024-07,"Money transfer, virtual currency, or money service",1328,0.3956794753272403,1267.5,91,False,validation,iforest
+2024-04,Mortgage,1817,0.39508391516591185,1795.5,92,False,validation,iforest
+2024-09,Vehicle loan or lease,1087,0.39503277500566203,1028.5,93,False,validation,iforest
+2024-11,Vehicle loan or lease,1141,0.39469551976966327,1060.0,94,False,validation,iforest
+2023-08,Checking or savings account,4315,0.3941361964595841,3748.5,95,False,validation,iforest
+2023-07,Debt collection,5414,0.3930343375325718,5105.5,96,False,validation,iforest
+2024-06,"Money transfer, virtual currency, or money service",1268,0.3929517649913066,1249.5,97,False,validation,iforest
+2024-02,"Money transfer, virtual currency, or money service",1306,0.392754594305254,1132.5,98,False,validation,iforest
+2024-05,"Money transfer, virtual currency, or money service",1351,0.39187382686310884,1196.0,99,False,validation,iforest
+2024-11,"Money transfer, virtual currency, or money service",1416,0.39102933160021036,1311.0,100,False,validation,iforest
+2024-04,Checking or savings account,4327,0.3900374453903044,3858.0,101,False,validation,iforest
+2023-11,Vehicle loan or lease,995,0.3884151168323331,984.0,102,False,validation,iforest
+2024-10,Mortgage,1809,0.38637551116183244,1795.5,103,False,validation,iforest
+2023-01,Student loan,580,0.0,601.5,104,False,validation,iforest
+2023-02,"Money transfer, virtual currency, or money service",1066,0.0,1176.5,105,False,validation,iforest
+2023-02,Student loan,528,0.0,601.5,106,False,validation,iforest
+2023-03,"Money transfer, virtual currency, or money service",1135,0.0,1176.5,107,False,validation,iforest
+2023-03,Student loan,515,0.0,590.5,108,False,validation,iforest
+2023-04,"Money transfer, virtual currency, or money service",1031,0.0,1176.5,109,False,validation,iforest
+2023-04,Mortgage,1658,0.0,1808.5,110,False,validation,iforest
+2023-04,Student loan,397,0.0,554.0,111,False,validation,iforest
+2023-05,"Money transfer, virtual currency, or money service",1116,0.0,1163.5,112,False,validation,iforest
+2023-05,Student loan,410,0.0,524.0,113,False,validation,iforest
+2023-06,Mortgage,1703,0.0,1808.5,114,False,validation,iforest
+2023-06,Student loan,397,0.0,524.0,115,False,validation,iforest
+2023-07,"Money transfer, virtual currency, or money service",1074,0.0,1166.5,116,False,validation,iforest
+2023-07,Mortgage,1634,0.0,1803.5,117,False,validation,iforest
+2023-07,Vehicle loan or lease,907,0.0,931.0,118,False,validation,iforest
+2023-09,Checking or savings account,3811,0.0,3914.0,119,False,validation,iforest
+2023-09,Debt collection,5298,0.0,5464.0,120,False,validation,iforest
+2023-09,"Money transfer, virtual currency, or money service",1111,0.0,1146.5,121,False,validation,iforest
+2023-09,Mortgage,1632,0.0,1803.5,122,False,validation,iforest
+2023-10,Checking or savings account,3795,0.0,3914.0,123,False,validation,iforest
+2023-10,Debt collection,5450,0.0,5464.0,124,False,validation,iforest
+2023-10,Mortgage,1721,0.0,1763.5,125,False,validation,iforest
+2023-11,Checking or savings account,3770,0.0,3914.0,126,False,validation,iforest
+2023-11,"Money transfer, virtual currency, or money service",1130,0.0,1146.5,127,False,validation,iforest
+2023-12,Checking or savings account,3821,0.0,3914.0,128,False,validation,iforest
+2023-12,Mortgage,1779,0.0,1821.0,129,False,validation,iforest
+2023-12,Vehicle loan or lease,918,0.0,1003.5,130,False,validation,iforest
+2024-02,Checking or savings account,3833,0.0,3914.0,131,False,validation,iforest
+2024-04,Student loan,1159,0.0,1255.5,132,False,validation,iforest
+2024-05,Mortgage,1713,0.0,1814.5,133,False,validation,iforest
+2024-06,Checking or savings account,3886,0.0,3957.5,134,False,validation,iforest
+2024-06,Mortgage,1575,0.0,1795.5,135,False,validation,iforest
+2024-06,Student loan,987,0.0,1274.5,136,False,validation,iforest
+2024-06,Vehicle loan or lease,946,0.0,1022.0,137,False,validation,iforest
+2024-07,Mortgage,1737,0.0,1795.5,138,False,validation,iforest
+2024-07,Student loan,960,0.0,1274.5,139,False,validation,iforest
+2024-08,Student loan,882,0.0,1274.5,140,False,validation,iforest
+2024-09,Mortgage,1779,0.0,1795.5,141,False,validation,iforest
+2024-11,Mortgage,1718,0.0,1810.5,142,False,validation,iforest
+2024-11,Student loan,916,0.0,1274.5,143,False,validation,iforest
+2024-12,Mortgage,1784,0.0,1794.0,144,False,validation,iforest
+2023-01,Checking or savings account,6395,17.824652143729047,3144.5,1,True,validation,mad6
+2023-01,Vehicle loan or lease,1505,16.080716202124542,754.0,2,True,validation,mad6
+2024-03,Checking or savings account,4257,15.655285522588342,3816.0,3,True,validation,mad6
+2023-10,Student loan,2130,11.89424565098512,490.0,4,True,validation,mad6
+2023-09,Student loan,1423,9.890814877515568,462.5,5,True,validation,mad6
+2024-03,Debt collection,12354,9.185080970673425,5851.5,6,True,validation,mad6
+2023-02,Vehicle loan or lease,1170,7.624678150604989,780.0,7,True,validation,mad6
+2024-04,Checking or savings account,4327,7.5785478592875855,3827.0,8,True,validation,mad6
+2024-01,Debt collection,7176,7.401648597414216,5508.0,9,True,validation,mad6
+2023-01,Mortgage,2837,7.321597194118441,1751.5,10,True,validation,mad6
+2024-02,Debt collection,8772,6.249737641434192,5705.0,11,True,validation,mad6
+2024-09,Debt collection,15475,5.453385970132524,12390.5,12,True,validation,mad6
+2024-03,Vehicle loan or lease,1333,5.168481517384608,1003.5,13,True,validation,mad6
+2024-08,"Money transfer, virtual currency, or money service",1557,4.905387341647965,1317.0,14,True,validation,mad6
+2023-01,Debt collection,5871,4.795954125456809,4616.0,15,True,validation,mad6
+2023-12,Debt collection,6137,4.5865371644408475,5508.0,16,True,validation,mad6
+2024-01,Checking or savings account,4032,4.348955344684913,3816.0,17,True,validation,mad6
+2024-04,Debt collection,12912,3.673728294214925,6656.5,18,True,validation,mad6
+2024-12,"Money transfer, virtual currency, or money service",1731,3.614062427643249,1372.0,19,True,validation,mad6
+2023-03,Debt collection,6297,3.554351640390902,4724.0,20,True,validation,mad6
+2024-10,Debt collection,17483,3.2113365684872313,12669.5,21,False,validation,mad6
+2024-12,Student loan,1323,3.1642217508331547,973.5,22,False,validation,mad6
+2023-08,Student loan,769,3.156204851596587,462.5,23,False,validation,mad6
+2024-08,Debt collection,14171,3.0973325665438387,12251.5,24,False,validation,mad6
+2024-03,"Money transfer, virtual currency, or money service",1457,3.0098243568041614,1249.5,25,False,validation,mad6
+2024-05,Checking or savings account,4539,2.9859755154931023,3932.5,26,False,validation,mad6
+2024-02,Mortgage,1942,2.7834618665724284,1795.5,27,False,validation,mad6
+2024-10,"Money transfer, virtual currency, or money service",1450,2.616206582212248,1322.0,28,False,validation,mad6
+2023-10,"Money transfer, virtual currency, or money service",1267,2.4651031328489847,1113.5,29,False,validation,mad6
+2024-11,Checking or savings account,5175,2.4262021979230926,4434.0,30,False,validation,mad6
+2023-11,Student loan,1625,2.4228418070672433,669.5,31,False,validation,mad6
+2023-12,"Money transfer, virtual currency, or money service",1232,2.4226606870996075,1144.0,32,False,validation,mad6
+2024-10,Vehicle loan or lease,1187,2.3167291303761313,1068.5,33,False,validation,mad6
+2023-08,Vehicle loan or lease,1253,2.2599820252592413,995.0,34,False,validation,mad6
+2024-09,Student loan,1549,2.1403840100723954,1073.0,35,False,validation,mad6
+2024-08,Vehicle loan or lease,1150,2.1309997908101126,1041.0,36,False,validation,mad6
+2023-01,"Money transfer, virtual currency, or money service",1269,2.1114493340136895,1197.0,37,False,validation,mad6
+2024-08,Checking or savings account,4682,1.8524746210976912,4292.0,38,False,validation,mad6
+2024-10,Checking or savings account,4692,1.8253876315946518,4328.0,39,False,validation,mad6
+2024-01,"Money transfer, virtual currency, or money service",1286,1.8114894683085698,1145.0,40,False,validation,mad6
+2024-10,Student loan,1459,1.7356895543864383,1073.0,41,False,validation,mad6
+2023-03,Checking or savings account,4299,1.702331312892474,3400.5,42,False,validation,mad6
+2023-02,Checking or savings account,3945,1.6756879805746663,3309.0,43,False,validation,mad6
+2023-03,Vehicle loan or lease,1170,1.6628261988729123,868.0,44,False,validation,mad6
+2024-12,Vehicle loan or lease,1245,1.621253018191449,1114.0,45,False,validation,mad6
+2023-02,Debt collection,5250,1.5873921229740005,4724.0,46,False,validation,mad6
+2024-01,Vehicle loan or lease,1070,1.427911288679175,970.5,47,False,validation,mad6
+2024-05,Debt collection,12427,1.415080024475514,7974.0,48,False,validation,mad6
+2024-03,Mortgage,1893,1.3559350319374852,1795.5,49,False,validation,mad6
+2024-04,Vehicle loan or lease,1094,1.2950222581950628,1022.0,50,False,validation,mad6
+2023-08,"Money transfer, virtual currency, or money service",1160,1.2707796917674983,1095.0,51,False,validation,mad6
+2023-10,Vehicle loan or lease,1012,1.2467859493355244,951.0,52,False,validation,mad6
+2023-02,Mortgage,2165,1.234574225573616,1803.5,53,False,validation,mad6
+2024-05,"Money transfer, virtual currency, or money service",1351,1.194030939073432,1285.5,54,False,validation,mad6
+2023-07,Student loan,570,1.1069886510493738,462.5,55,False,validation,mad6
+2024-07,"Money transfer, virtual currency, or money service",1328,1.106856630935951,1296.0,56,False,validation,mad6
+2024-11,"Money transfer, virtual currency, or money service",1416,1.086285117893885,1339.5,57,False,validation,mad6
+2024-02,"Money transfer, virtual currency, or money service",1306,1.0831238473346785,1196.0,58,False,validation,mad6
+2023-03,Mortgage,2176,1.0806357329248675,1803.5,59,False,validation,mad6
+2023-08,Checking or savings account,4315,1.023658955670287,4014.5,60,False,validation,mad6
+2024-12,Checking or savings account,4798,0.9350168111227682,4505.5,61,False,validation,mad6
+2023-11,Mortgage,1818,0.9050129177787226,1712.0,62,False,validation,mad6
+2024-11,Debt collection,15454,0.8740394387685283,13299.0,63,False,validation,mad6
+2023-08,Debt collection,5844,0.8637687899755953,5556.5,64,False,validation,mad6
+2023-07,Checking or savings account,4279,0.8577057975074973,4014.5,65,False,validation,mad6
+2024-11,Vehicle loan or lease,1141,0.7824092809928505,1068.5,66,False,validation,mad6
+2023-04,Debt collection,5514,0.7641798010069965,4990.0,67,False,validation,mad6
+2024-10,Mortgage,1809,0.6615197833328146,1758.0,68,False,validation,mad6
+2024-12,Debt collection,16424,0.6536030420303868,14812.5,69,False,validation,mad6
+2024-08,Mortgage,1861,0.6295247088448221,1777.0,70,False,validation,mad6
+2023-10,Mortgage,1721,0.5750921212379391,1680.5,71,False,validation,mad6
+2023-12,Mortgage,1779,0.5720364668978719,1712.0,72,False,validation,mad6
+2023-05,Debt collection,5867,0.5674380196810905,5382.0,73,False,validation,mad6
+2024-07,Checking or savings account,4329,0.5643698191538857,4144.5,74,False,validation,mad6
+2024-01,Mortgage,1812,0.5162768776240605,1750.0,75,False,validation,mad6
+2023-05,Checking or savings account,4084,0.4997139568384994,3779.5,76,False,validation,mad6
+2024-01,Student loan,1617,0.4113132902415686,1356.0,77,False,validation,mad6
+2023-06,"Money transfer, virtual currency, or money service",1158,0.4022192602383366,1125.5,78,False,validation,mad6
+2024-12,Mortgage,1784,0.385423291129483,1758.0,79,False,validation,mad6
+2024-02,Checking or savings account,3833,0.34227889286871993,3816.0,80,False,validation,mad6
+2024-02,Vehicle loan or lease,1032,0.3100481716948865,1003.5,81,False,validation,mad6
+2024-07,Debt collection,12149,0.30219760962763675,11726.5,82,False,validation,mad6
+2023-12,Student loan,1289,0.24678050536300072,1096.0,83,False,validation,mad6
+2023-08,Mortgage,1844,0.2218123974117662,1795.0,84,False,validation,mad6
+2023-11,Vehicle loan or lease,995,0.20555908860239092,979.0,85,False,validation,mad6
+2024-06,Debt collection,11099,0.17162451795844055,10563.0,86,False,validation,mad6
+2023-11,Debt collection,5566,0.16612086954468072,5524.5,87,False,validation,mad6
+2024-09,Vehicle loan or lease,1087,0.16187778227438285,1072.0,88,False,validation,mad6
+2024-04,"Money transfer, virtual currency, or money service",1285,0.15495057987975835,1276.5,89,False,validation,mad6
+2024-04,Mortgage,1817,0.023666342437775267,1815.0,90,False,validation,mad6
+2024-09,Mortgage,1779,0.018229479985853926,1777.0,91,False,validation,mad6
+2023-01,Student loan,580,0.0,605.0,92,False,validation,mad6
+2023-02,"Money transfer, virtual currency, or money service",1066,0.0,1211.5,93,False,validation,mad6
+2023-02,Student loan,528,0.0,605.0,94,False,validation,mad6
+2023-03,"Money transfer, virtual currency, or money service",1135,0.0,1188.5,95,False,validation,mad6
+2023-03,Student loan,515,0.0,594.5,96,False,validation,mad6
+2023-04,Checking or savings account,3477,0.0,3779.5,97,False,validation,mad6
+2023-04,"Money transfer, virtual currency, or money service",1031,0.0,1155.0,98,False,validation,mad6
+2023-04,Mortgage,1658,0.0,1994.5,99,False,validation,mad6
+2023-04,Student loan,397,0.0,554.0,100,False,validation,mad6
+2023-04,Vehicle loan or lease,956,0.0,1051.5,101,False,validation,mad6
+2023-05,"Money transfer, virtual currency, or money service",1116,0.0,1155.0,102,False,validation,mad6
+2023-05,Mortgage,1887,0.0,1994.5,103,False,validation,mad6
+2023-05,Student loan,410,0.0,524.0,104,False,validation,mad6
+2023-05,Vehicle loan or lease,1034,0.0,1063.0,105,False,validation,mad6
+2023-06,Checking or savings account,3883,0.0,4014.5,106,False,validation,mad6
+2023-06,Debt collection,5599,0.0,5690.5,107,False,validation,mad6
+2023-06,Mortgage,1703,0.0,2026.0,108,False,validation,mad6
+2023-06,Student loan,397,0.0,517.5,109,False,validation,mad6
+2023-06,Vehicle loan or lease,929,0.0,1102.0,110,False,validation,mad6
+2023-07,Debt collection,5414,0.0,5733.0,111,False,validation,mad6
+2023-07,"Money transfer, virtual currency, or money service",1074,0.0,1125.5,112,False,validation,mad6
+2023-07,Mortgage,1634,0.0,2026.0,113,False,validation,mad6
+2023-07,Vehicle loan or lease,907,0.0,1102.0,114,False,validation,mad6
+2023-09,Checking or savings account,3811,0.0,4181.5,115,False,validation,mad6
+2023-09,Debt collection,5298,0.0,5721.5,116,False,validation,mad6
+2023-09,"Money transfer, virtual currency, or money service",1111,0.0,1125.5,117,False,validation,mad6
+2023-09,Mortgage,1632,0.0,1773.5,118,False,validation,mad6
+2023-09,Vehicle loan or lease,946,0.0,995.0,119,False,validation,mad6
+2023-10,Checking or savings account,3795,0.0,3983.5,120,False,validation,mad6
+2023-10,Debt collection,5450,0.0,5556.5,121,False,validation,mad6
+2023-11,Checking or savings account,3770,0.0,3983.5,122,False,validation,mad6
+2023-11,"Money transfer, virtual currency, or money service",1130,0.0,1137.0,123,False,validation,mad6
+2023-12,Checking or savings account,3821,0.0,3847.0,124,False,validation,mad6
+2023-12,Vehicle loan or lease,918,0.0,970.5,125,False,validation,mad6
+2024-02,Student loan,1222,0.0,1520.0,126,False,validation,mad6
+2024-03,Student loan,1323,0.0,1520.0,127,False,validation,mad6
+2024-04,Student loan,1159,0.0,1470.0,128,False,validation,mad6
+2024-05,Mortgage,1713,0.0,1817.5,129,False,validation,mad6
+2024-05,Student loan,1260,0.0,1306.0,130,False,validation,mad6
+2024-05,Vehicle loan or lease,1050,0.0,1051.0,131,False,validation,mad6
+2024-06,Checking or savings account,3886,0.0,4144.5,132,False,validation,mad6
+2024-06,"Money transfer, virtual currency, or money service",1268,0.0,1296.0,133,False,validation,mad6
+2024-06,Mortgage,1575,0.0,1814.5,134,False,validation,mad6
+2024-06,Student loan,987,0.0,1274.5,135,False,validation,mad6
+2024-06,Vehicle loan or lease,946,0.0,1060.0,136,False,validation,mad6
+2024-07,Mortgage,1737,0.0,1814.5,137,False,validation,mad6
+2024-07,Student loan,960,0.0,1241.0,138,False,validation,mad6
+2024-07,Vehicle loan or lease,1025,0.0,1060.0,139,False,validation,mad6
+2024-08,Student loan,882,0.0,1190.5,140,False,validation,mad6
+2024-09,Checking or savings account,4270,0.0,4328.0,141,False,validation,mad6
+2024-09,"Money transfer, virtual currency, or money service",1316,0.0,1339.5,142,False,validation,mad6
+2024-11,Mortgage,1718,0.0,1758.0,143,False,validation,mad6
+2024-11,Student loan,916,0.0,1123.5,144,False,validation,mad6
+2025-01,"Money transfer, virtual currency, or money service",49743,518.217674227387,1339.5,1,True,test,mad
+2025-02,"Money transfer, virtual currency, or money service",6128,42.385714017704714,1383.5,2,True,test,mad
+2025-01,Checking or savings account,18367,29.135925453205907,4328.0,3,True,test,mad
+2025-01,Vehicle loan or lease,1920,9.482882796370097,1090.5,4,True,test,mad
+2025-03,"Money transfer, virtual currency, or money service",3032,8.950296468075317,1433.0,5,True,test,mad
+2025-04,"Money transfer, virtual currency, or money service",2504,5.311614730878187,1433.0,6,True,test,mad
+2025-03,Student loan,3413,5.092285217898921,1291.5,7,True,test,mad
+2025-07,Mortgage,2173,4.49450384585806,1816.5,8,True,test,mad
+2025-01,Mortgage,2204,4.433144911076009,1796.5,9,True,test,mad
+2025-05,"Money transfer, virtual currency, or money service",2652,3.733265721729492,1503.5,10,True,test,mad
+2025-01,Debt collection,23830,3.4570168179740715,12669.5,11,False,test,mad
+2025-07,Vehicle loan or lease,1970,3.315050328491351,1277.0,12,False,test,mad
+2025-10,"Money transfer, virtual currency, or money service",4193,2.8885022047081246,2578.5,13,False,test,mad
+2025-01,Student loan,2232,2.83228958746316,1241.0,14,False,test,mad
+2025-12,Mortgage,2663,2.815998920814785,1995.0,15,False,test,mad
+2025-02,Checking or savings account,5453,2.7166248375756936,4434.0,16,False,test,mad
+2025-05,Vehicle loan or lease,1643,2.4713966437964823,1168.5,17,False,test,mad
+2025-06,Vehicle loan or lease,1708,2.449073458763726,1216.0,18,False,test,mad
+2025-12,Checking or savings account,7702,2.3604045241107587,5817.5,19,False,test,mad
+2025-05,Mortgage,1969,2.3419818037381774,1781.5,20,False,test,mad
+2025-08,Checking or savings account,6505,2.3127933147315884,5202.0,21,False,test,mad
+2025-08,Mortgage,2047,2.3063232420812607,1835.0,22,False,test,mad
+2025-07,Checking or savings account,6403,2.2698696912214986,5122.5,23,False,test,mad
+2025-02,Vehicle loan or lease,1358,2.093097131020918,1117.5,24,False,test,mad
+2025-12,Vehicle loan or lease,2292,2.0146206936597517,1723.0,25,False,test,mad
+2025-04,Vehicle loan or lease,1423,1.9197044692795402,1145.5,26,False,test,mad
+2025-04,Student loan,2159,1.8400023076916552,1291.5,27,False,test,mad
+2025-02,Student loan,1868,1.791973331321293,1241.0,28,False,test,mad
+2025-09,Mortgage,2021,1.6839635068811638,1835.0,29,False,test,mad
+2025-07,Debt collection,24873,1.6750642030960414,17257.5,30,False,test,mad
+2025-12,Debt collection,29344,1.6584552623882198,22894.5,31,False,test,mad
+2025-03,Debt collection,20369,1.6277124451820635,14812.5,32,False,test,mad
+2025-05,Debt collection,21959,1.529278332040973,15949.5,33,False,test,mad
+2025-08,Debt collection,25627,1.5058632390370204,18893.5,34,False,test,mad
+2025-09,Checking or savings account,6141,1.472342328910094,5311.5,35,False,test,mad
+2025-06,"Money transfer, virtual currency, or money service",2408,1.4639515347730647,1644.0,36,False,test,mad
+2025-08,Vehicle loan or lease,1738,1.4512314479163977,1333.5,37,False,test,mad
+2025-11,Mortgage,2218,1.44095753160909,1936.0,38,False,test,mad
+2025-04,Debt collection,20304,1.4282205340131187,15464.5,39,False,test,mad
+2025-10,Mortgage,2091,1.3583930179226313,1874.5,40,False,test,mad
+2025-06,Mortgage,1903,1.3180415758579338,1796.5,41,False,test,mad
+2025-09,Debt collection,26817,1.285977454188901,20336.5,42,False,test,mad
+2025-02,Debt collection,17032,1.224290169502369,13541.5,43,False,test,mad
+2025-10,Checking or savings account,6309,1.2201462053453016,5423.5,44,False,test,mad
+2025-03,Vehicle loan or lease,1309,1.131069119737675,1145.5,45,False,test,mad
+2025-06,Debt collection,21860,1.1288069713464493,16728.0,46,False,test,mad
+2025-06,Checking or savings account,5558,1.114919824936147,4934.0,47,False,test,mad
+2025-12,"Money transfer, virtual currency, or money service",3154,1.0641113686439467,2737.5,48,False,test,mad
+2025-05,Checking or savings account,5394,1.0348569808517973,4745.0,49,False,test,mad
+2025-04,Mortgage,1846,1.0001069881894342,1781.5,50,False,test,mad
+2025-03,Checking or savings account,5070,0.9933605896778702,4610.5,51,False,test,mad
+2025-04,Checking or savings account,5229,0.9840484297074418,4687.0,52,False,test,mad
+2025-09,Vehicle loan or lease,1743,0.9472429988665332,1390.5,53,False,test,mad
+2025-10,Debt collection,25550,0.8096627235882106,21114.5,54,False,test,mad
+2025-07,"Money transfer, virtual currency, or money service",2823,0.7984741355312089,2069.5,55,False,test,mad
+2025-11,Debt collection,25716,0.7775436329338764,21909.5,56,False,test,mad
+2025-05,Student loan,1904,0.7638272839105813,1391.0,57,False,test,mad
+2025-10,Vehicle loan or lease,1768,0.7304393017373266,1533.0,58,False,test,mad
+2025-11,Checking or savings account,6077,0.7198346760800638,5505.5,59,False,test,mad
+2025-11,Vehicle loan or lease,1907,0.6283485344822205,1675.5,60,False,test,mad
+2025-03,Mortgage,1824,0.5308492088473202,1781.5,61,False,test,mad
+2025-12,Student loan,1665,0.4644462483049669,1487.0,62,False,test,mad
+2025-08,"Money transfer, virtual currency, or money service",2879,0.35136649169778295,2456.0,63,False,test,mad
+2025-07,Student loan,1564,0.08574035078092311,1504.0,64,False,test,mad
+2025-02,Mortgage,1754,0.0,1796.5,65,False,test,mad
+2025-06,Student loan,1410,0.0,1504.0,66,False,test,mad
+2025-08,Student loan,1268,0.0,1556.5,67,False,test,mad
+2025-09,"Money transfer, virtual currency, or money service",2505,0.0,2578.0,68,False,test,mad
+2025-09,Student loan,1326,0.0,1556.5,69,False,test,mad
+2025-10,Student loan,1315,0.0,1511.5,70,False,test,mad
+2025-11,"Money transfer, virtual currency, or money service",2604,0.0,2737.5,71,False,test,mad
+2025-11,Student loan,1189,0.0,1487.0,72,False,test,mad
+2025-01,"Money transfer, virtual currency, or money service",49743,37.68040435458787,1286,1,True,test,seasonal
+2025-02,"Money transfer, virtual currency, or money service",6128,3.69218989280245,1306,2,True,test,seasonal
+2025-01,Checking or savings account,18367,3.5553075396825395,4032,3,True,test,seasonal
+2025-01,Debt collection,23830,2.3207915273132667,7176,4,True,test,seasonal
+2025-10,"Money transfer, virtual currency, or money service",4193,1.8917241379310346,1450,5,True,test,seasonal
+2025-03,Student loan,3413,1.5797430083144368,1323,6,True,test,seasonal
+2025-07,"Money transfer, virtual currency, or money service",2823,1.1257530120481927,1328,7,True,test,seasonal
+2025-03,"Money transfer, virtual currency, or money service",3032,1.0809883321894302,1457,8,True,test,seasonal
+2025-07,Debt collection,24873,1.0473289982714626,12149,9,True,test,seasonal
+2025-06,Debt collection,21860,0.9695468060185602,11099,10,True,test,seasonal
+2025-05,"Money transfer, virtual currency, or money service",2652,0.9629903774981495,1351,11,False,test,seasonal
+2025-04,"Money transfer, virtual currency, or money service",2504,0.9486381322957198,1285,12,False,test,seasonal
+2025-02,Debt collection,17032,0.9416324669402645,8772,13,False,test,seasonal
+2025-07,Vehicle loan or lease,1970,0.9219512195121952,1025,14,False,test,seasonal
+2025-09,"Money transfer, virtual currency, or money service",2505,0.9034954407294833,1316,15,False,test,seasonal
+2025-06,"Money transfer, virtual currency, or money service",2408,0.8990536277602523,1268,16,False,test,seasonal
+2025-04,Student loan,2159,0.8628127696289906,1159,17,False,test,seasonal
+2025-08,"Money transfer, virtual currency, or money service",2879,0.8490687219010918,1557,18,False,test,seasonal
+2025-12,Vehicle loan or lease,2292,0.8409638554216867,1245,19,False,test,seasonal
+2025-11,"Money transfer, virtual currency, or money service",2604,0.8389830508474576,1416,20,False,test,seasonal
+2025-12,"Money transfer, virtual currency, or money service",3154,0.8220681686886193,1731,21,False,test,seasonal
+2025-08,Debt collection,25627,0.8084115447039729,14171,22,False,test,seasonal
+2025-06,Vehicle loan or lease,1708,0.8054968287526427,946,23,False,test,seasonal
+2025-01,Vehicle loan or lease,1920,0.794392523364486,1070,24,False,test,seasonal
+2025-12,Debt collection,29344,0.786653677545056,16424,25,False,test,seasonal
+2025-05,Debt collection,21959,0.7670395107427376,12427,26,False,test,seasonal
+2025-09,Debt collection,26817,0.732924071082391,15475,27,False,test,seasonal
+2025-11,Vehicle loan or lease,1907,0.6713409290096407,1141,28,False,test,seasonal
+2025-11,Debt collection,25716,0.6640352012423968,15454,29,False,test,seasonal
+2025-03,Debt collection,20369,0.6487777238141492,12354,30,False,test,seasonal
+2025-07,Student loan,1564,0.6291666666666667,960,31,False,test,seasonal
+2025-12,Checking or savings account,7702,0.6052521884118383,4798,32,False,test,seasonal
+2025-09,Vehicle loan or lease,1743,0.6034958601655934,1087,33,False,test,seasonal
+2025-04,Debt collection,20304,0.5724907063197026,12912,34,False,test,seasonal
+2025-05,Vehicle loan or lease,1643,0.5647619047619048,1050,35,False,test,seasonal
+2025-02,Student loan,1868,0.5286415711947627,1222,36,False,test,seasonal
+2025-08,Vehicle loan or lease,1738,0.5113043478260869,1150,37,False,test,seasonal
+2025-05,Student loan,1904,0.5111111111111111,1260,38,False,test,seasonal
+2025-12,Mortgage,2663,0.49271300448430494,1784,39,False,test,seasonal
+2025-10,Vehicle loan or lease,1768,0.489469250210615,1187,40,False,test,seasonal
+2025-07,Checking or savings account,6403,0.4790944790944791,4329,41,False,test,seasonal
+2025-10,Debt collection,25550,0.46141966481725105,17483,42,False,test,seasonal
+2025-09,Checking or savings account,6141,0.4381733021077283,4270,43,False,test,seasonal
+2025-08,Student loan,1268,0.4376417233560091,882,44,False,test,seasonal
+2025-06,Checking or savings account,5558,0.43026248069994855,3886,45,False,test,seasonal
+2025-06,Student loan,1410,0.42857142857142855,987,46,False,test,seasonal
+2025-02,Checking or savings account,5453,0.4226454474302113,3833,47,False,test,seasonal
+2025-08,Checking or savings account,6505,0.3893635198633063,4682,48,False,test,seasonal
+2025-01,Student loan,2232,0.3803339517625232,1617,49,False,test,seasonal
+2025-10,Checking or savings account,6309,0.3446291560102302,4692,50,False,test,seasonal
+2025-02,Vehicle loan or lease,1358,0.31589147286821706,1032,51,False,test,seasonal
+2025-04,Vehicle loan or lease,1423,0.3007312614259598,1094,52,False,test,seasonal
+2025-11,Student loan,1189,0.2980349344978166,916,53,False,test,seasonal
+2025-11,Mortgage,2218,0.2910360884749709,1718,54,False,test,seasonal
+2025-12,Student loan,1665,0.2585034013605442,1323,55,False,test,seasonal
+2025-07,Mortgage,2173,0.2510074841681059,1737,56,False,test,seasonal
+2025-01,Mortgage,2204,0.2163355408388521,1812,57,False,test,seasonal
+2025-04,Checking or savings account,5229,0.20845851629304368,4327,58,False,test,seasonal
+2025-06,Mortgage,1903,0.20825396825396825,1575,59,False,test,seasonal
+2025-03,Checking or savings account,5070,0.19097956307258632,4257,60,False,test,seasonal
+2025-05,Checking or savings account,5394,0.18836748182419036,4539,61,False,test,seasonal
+2025-11,Checking or savings account,6077,0.17429951690821255,5175,62,False,test,seasonal
+2025-10,Mortgage,2091,0.1558872305140962,1809,63,False,test,seasonal
+2025-05,Mortgage,1969,0.14944541739638062,1713,64,False,test,seasonal
+2025-09,Mortgage,2021,0.13603147835862844,1779,65,False,test,seasonal
+2025-08,Mortgage,2047,0.0999462654486835,1861,66,False,test,seasonal
+2025-04,Mortgage,1846,0.015960374243258118,1817,67,False,test,seasonal
+2025-02,Mortgage,1754,0.0,1942,68,False,test,seasonal
+2025-03,Mortgage,1824,0.0,1893,69,False,test,seasonal
+2025-03,Vehicle loan or lease,1309,0.0,1333,70,False,test,seasonal
+2025-09,Student loan,1326,0.0,1549,71,False,test,seasonal
+2025-10,Student loan,1315,0.0,1459,72,False,test,seasonal
+2025-01,Checking or savings account,18367,0.7606262898324745,4328.0,1,True,test,iforest
+2025-01,"Money transfer, virtual currency, or money service",49743,0.7606262898324745,1339.5,2,True,test,iforest
+2025-03,Student loan,3413,0.7540537724374118,1291.5,3,True,test,iforest
+2025-02,"Money transfer, virtual currency, or money service",6128,0.7477182775391832,1383.5,4,True,test,iforest
+2025-01,Debt collection,23830,0.7209897203796689,12669.5,5,True,test,iforest
+2025-10,"Money transfer, virtual currency, or money service",4193,0.710636288769634,2578.5,6,True,test,iforest
+2025-03,"Money transfer, virtual currency, or money service",3032,0.7070478222426126,1433.0,7,True,test,iforest
+2025-01,Vehicle loan or lease,1920,0.6777505134446283,1090.5,8,True,test,iforest
+2025-01,Student loan,2232,0.6702763431915904,1241.0,9,True,test,iforest
+2025-04,Student loan,2159,0.6670582924304234,1291.5,10,True,test,iforest
+2025-04,"Money transfer, virtual currency, or money service",2504,0.6557361884353465,1433.0,11,False,test,iforest
+2025-05,"Money transfer, virtual currency, or money service",2652,0.6191897955418034,1503.5,12,False,test,iforest
+2025-02,Debt collection,17032,0.5952277894856509,13541.5,13,False,test,iforest
+2025-02,Student loan,1868,0.5857723577070669,1241.0,14,False,test,iforest
+2025-06,"Money transfer, virtual currency, or money service",2408,0.5835978875537529,1644.0,15,False,test,iforest
+2025-07,Debt collection,24873,0.5776200585336955,17257.5,16,False,test,iforest
+2025-07,"Money transfer, virtual currency, or money service",2823,0.5766639284824329,2069.5,17,False,test,iforest
+2025-02,Checking or savings account,5453,0.5761539114572938,4434.0,18,False,test,iforest
+2025-07,Vehicle loan or lease,1970,0.574486627539261,1277.0,19,False,test,iforest
+2025-12,Vehicle loan or lease,2292,0.5450691650140939,1723.0,20,False,test,iforest
+2025-12,Checking or savings account,7702,0.5441239114581313,5817.5,21,False,test,iforest
+2025-05,Student loan,1904,0.54300201480384,1391.0,22,False,test,iforest
+2025-12,Student loan,1665,0.5374758792748583,1487.0,23,False,test,iforest
+2025-06,Vehicle loan or lease,1708,0.5335758988724247,1216.0,24,False,test,iforest
+2025-02,Vehicle loan or lease,1358,0.5319084151546203,1117.5,25,False,test,iforest
+2025-03,Debt collection,20369,0.5312892871778507,14812.5,26,False,test,iforest
+2025-08,Vehicle loan or lease,1738,0.530768388252304,1333.5,27,False,test,iforest
+2025-06,Debt collection,21860,0.5300334161788357,16728.0,28,False,test,iforest
+2025-08,Debt collection,25627,0.5266786063660431,18893.5,29,False,test,iforest
+2025-12,"Money transfer, virtual currency, or money service",3154,0.5221038457711406,2737.5,30,False,test,iforest
+2025-05,Debt collection,21959,0.5211829931527643,15949.5,31,False,test,iforest
+2025-05,Vehicle loan or lease,1643,0.5143951025752117,1168.5,32,False,test,iforest
+2025-12,Debt collection,29344,0.5107299582796442,22894.5,33,False,test,iforest
+2025-12,Mortgage,2663,0.5080960914085974,1995.0,34,False,test,iforest
+2025-09,Debt collection,26817,0.5025191857724308,20336.5,35,False,test,iforest
+2025-01,Mortgage,2204,0.4921991269555641,1796.5,36,False,test,iforest
+2025-04,Debt collection,20304,0.4860031206036485,15464.5,37,False,test,iforest
+2025-07,Student loan,1564,0.4746133627091013,1504.0,38,False,test,iforest
+2025-07,Checking or savings account,6403,0.47455123259281473,5122.5,39,False,test,iforest
+2025-08,"Money transfer, virtual currency, or money service",2879,0.4739252332944717,2456.0,40,False,test,iforest
+2025-09,Vehicle loan or lease,1743,0.47072683997969766,1390.5,41,False,test,iforest
+2025-11,Vehicle loan or lease,1907,0.46580646940188536,1675.5,42,False,test,iforest
+2025-10,Debt collection,25550,0.4574195336860011,21114.5,43,False,test,iforest
+2025-11,Debt collection,25716,0.453850421147648,21909.5,44,False,test,iforest
+2025-04,Vehicle loan or lease,1423,0.4506414622855751,1145.5,45,False,test,iforest
+2025-08,Checking or savings account,6505,0.4466334517772411,5202.0,46,False,test,iforest
+2025-07,Mortgage,2173,0.43485815023023267,1816.5,47,False,test,iforest
+2025-09,Checking or savings account,6141,0.43252413881244406,5311.5,48,False,test,iforest
+2025-10,Vehicle loan or lease,1768,0.4206921555021748,1533.0,49,False,test,iforest
+2025-06,Checking or savings account,5558,0.414254153441262,4934.0,50,False,test,iforest
+2025-03,Vehicle loan or lease,1309,0.4099480268025846,1145.5,51,False,test,iforest
+2025-03,Checking or savings account,5070,0.40953267065746923,4610.5,52,False,test,iforest
+2025-10,Checking or savings account,6309,0.40933611559243394,5423.5,53,False,test,iforest
+2025-08,Mortgage,2047,0.4058583921893065,1835.0,54,False,test,iforest
+2025-11,Mortgage,2218,0.39996619148240514,1936.0,55,False,test,iforest
+2025-05,Mortgage,1969,0.39844919591252587,1781.5,56,False,test,iforest
+2025-03,Mortgage,1824,0.39640472965412815,1781.5,57,False,test,iforest
+2025-11,Checking or savings account,6077,0.39544480410589683,5505.5,58,False,test,iforest
+2025-06,Mortgage,1903,0.3915970614719534,1796.5,59,False,test,iforest
+2025-10,Mortgage,2091,0.3897881597051735,1874.5,60,False,test,iforest
+2025-04,Checking or savings account,5229,0.38970706619294987,4687.0,61,False,test,iforest
+2025-05,Checking or savings account,5394,0.38969539426092537,4745.0,62,False,test,iforest
+2025-09,Mortgage,2021,0.38236577771571073,1835.0,63,False,test,iforest
+2025-04,Mortgage,1846,0.3806425045493557,1781.5,64,False,test,iforest
+2025-02,Mortgage,1754,0.0,1796.5,65,False,test,iforest
+2025-06,Student loan,1410,0.0,1504.0,66,False,test,iforest
+2025-08,Student loan,1268,0.0,1556.5,67,False,test,iforest
+2025-09,"Money transfer, virtual currency, or money service",2505,0.0,2578.0,68,False,test,iforest
+2025-09,Student loan,1326,0.0,1556.5,69,False,test,iforest
+2025-10,Student loan,1315,0.0,1511.5,70,False,test,iforest
+2025-11,"Money transfer, virtual currency, or money service",2604,0.0,2737.5,71,False,test,iforest
+2025-11,Student loan,1189,0.0,1487.0,72,False,test,iforest

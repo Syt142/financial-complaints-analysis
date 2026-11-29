@@ -1,0 +1,25 @@
+{
+  "panel_sha256": "276f062efe9961cba10b2779bd256ab4e7bd41dd67132f277909d1e1357b6e8b",
+  "protocol_sha256": "46222803ca68c6b07d0b5e88145ced00187c53dea41ce33b80f67365a76a0d5a",
+  "phase2_config_sha256": "3b44eca4addc08d273fc19833abcda193bc2cbbfac0525935ce2f27fbb198b36",
+  "models_sha256": "64a4d7a16e49070191271753165ebe088a95ae034c98f2853397ad4a1f243139",
+  "pipeline_sha256": "cf9739c039f1b2273136d6457bef05e579db2b2d99b59d13fac6a59b16a17bb4",
+  "selected": "mad",
+  "decision_sha256": "f55c56c92d928b70273aedf7df9e8d8d605e362e5c046bf77e543da7605dfea9",
+  "forest_fit_seconds": 0.010922599999958038,
+  "forest_train_rows": 336,
+  "forest_trees": 64,
+  "forest_sample_size": 64,
+  "forest_max_depth": 6,
+  "budgets": {
+    "validation": 20,
+    "test": 10
+  },
+  "candidates": {
+    "validation": 144,
+    "test": 72
+  },
+  "python": "3.14.5",
+  "platform": "Windows-11-10.0.22621-SP0",
+  "elapsed_seconds": 2.5210334999999304
+}

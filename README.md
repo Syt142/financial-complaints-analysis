@@ -2,6 +2,27 @@
 
 本项目按同一论文逐阶段累积。阶段一的大文件分析器保留；阶段二新增可复现的产品月基线、时间划分、800次配对注入和AI协作记录。公开阶段二提交标签为`phase-2-submission`，阶段一标签保留。
 
+## 阶段三 · 三种方法的比较与模型选择
+
+用 PyCharm 打开本项目，选择共享运行配置 **阶段三：测试与模型比较**。在终端使用以下等价入口，均从项目根目录运行，Python 3.10 及以上即可。
+
+```text
+python scripts/run_phase3.py
+python scripts/audit_phase3.py --dir results/phase3
+```
+
+程序先跑全部测试，再读取已核验的624行产品月面板。三种方法使用相同的候选和注入位置。程序先把验证期选型写入 `decision.json`，然后评估2025年保留期。新运行的控制台记录、逐次明细、原始名单、分组结果和计时在 `results/phase3/`。阶段三提交时的结果位于 [evidence_phase3](evidence_phase3)，可以运行 `python scripts/audit_phase3.py --dir evidence_phase3` 逐项核对。算法与测试只依赖标准库。
+
+实验规则见[阶段三方案](docs/phase3_protocol.md)，冻结的完整提交使用 `phase-3-submission` 标签。
+
+三种主方法在+25%模拟增长下的验证期/保留期命中数分别为：12个月滚动MAD为94/96，上年同月为37/93，孤立森林为60/63，每个数字的分母均为200次。验证期选出的12个月滚动MAD进入下一阶段。6个月MAD在验证期命中117次，作为单独的窗口敏感性对照。结果记录了人工注入的增长在同一复核预算下能否进入名单，真实候选需另外核查。
+
+需要重建报告与四张矢量图时，另用装有 `requirements-report.txt` 依赖的 Python 执行以下命令。可用 `--student-ids` 指定两个署名学号，或用 `--font-regular`、`--font-bold` 指定本机可用的中文字体文件。
+
+```text
+python scripts/phase3_report/build_report.py --output-dir results/phase3_paper
+```
+
 ## 阶段二：直接运行，不需要8GB原文件
 
 在项目根目录，Python 3.10及以上：

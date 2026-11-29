@@ -1,0 +1,7 @@
+﻿split,model,median_ms,repeats,candidates
+validation,mad,2.178299999968658,5,144
+validation,seasonal,1.515400000016598,5,144
+validation,iforest,4.978100000016639,5,144
+test,mad,0.6614999999783322,5,72
+test,seasonal,0.462599999991653,5,72
+test,iforest,2.615200000036566,5,72

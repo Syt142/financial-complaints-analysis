@@ -1,0 +1,49 @@
+﻿split,month,product,count,methods_selected,selected_by,mad_rank,seasonal_rank,iforest_rank
+test,2025-01,Checking or savings account,18367,3,mad+seasonal+iforest,3,3,1
+test,2025-01,Debt collection,23830,2,seasonal+iforest,11,4,5
+test,2025-01,"Money transfer, virtual currency, or money service",49743,3,mad+seasonal+iforest,1,1,2
+test,2025-01,Mortgage,2204,1,mad,9,57,36
+test,2025-01,Student loan,2232,1,iforest,14,49,9
+test,2025-01,Vehicle loan or lease,1920,2,mad+iforest,4,24,8
+test,2025-02,"Money transfer, virtual currency, or money service",6128,3,mad+seasonal+iforest,2,2,4
+test,2025-03,"Money transfer, virtual currency, or money service",3032,3,mad+seasonal+iforest,5,8,7
+test,2025-03,Student loan,3413,3,mad+seasonal+iforest,7,6,3
+test,2025-04,"Money transfer, virtual currency, or money service",2504,1,mad,6,12,11
+test,2025-04,Student loan,2159,1,iforest,27,17,10
+test,2025-05,"Money transfer, virtual currency, or money service",2652,1,mad,10,11,12
+test,2025-06,Debt collection,21860,1,seasonal,46,10,28
+test,2025-07,Debt collection,24873,1,seasonal,30,9,16
+test,2025-07,"Money transfer, virtual currency, or money service",2823,1,seasonal,55,7,17
+test,2025-07,Mortgage,2173,1,mad,8,56,47
+test,2025-10,"Money transfer, virtual currency, or money service",4193,2,seasonal+iforest,13,5,6
+validation,2023-01,Checking or savings account,6395,3,mad+seasonal+iforest,2,16,3
+validation,2023-01,Mortgage,2837,2,mad+iforest,19,43,13
+validation,2023-01,Vehicle loan or lease,1505,3,mad+seasonal+iforest,4,17,5
+validation,2023-02,Vehicle loan or lease,1170,2,mad+iforest,11,27,18
+validation,2023-03,Debt collection,6297,1,mad,17,98,39
+validation,2023-09,Student loan,1423,2,mad+iforest,10,47,4
+validation,2023-10,Student loan,2130,2,mad+iforest,5,28,6
+validation,2023-11,Student loan,1625,3,mad+seasonal+iforest,8,8,2
+validation,2023-12,Student loan,1289,3,mad+seasonal+iforest,20,11,7
+validation,2024-01,Debt collection,7176,1,mad,15,64,43
+validation,2024-01,Student loan,1617,3,mad+seasonal+iforest,13,5,1
+validation,2024-02,Debt collection,8772,1,mad,7,23,24
+validation,2024-02,Student loan,1222,2,seasonal+iforest,49,14,9
+validation,2024-03,Debt collection,12354,3,mad+seasonal+iforest,3,20,8
+validation,2024-03,"Money transfer, virtual currency, or money service",1457,1,mad,16,41,50
+validation,2024-03,Student loan,1323,1,seasonal,83,9,21
+validation,2024-03,Vehicle loan or lease,1333,1,mad,18,82,29
+validation,2024-04,Debt collection,12912,3,mad+seasonal+iforest,1,13,10
+validation,2024-04,Student loan,1159,1,seasonal,132,4,132
+validation,2024-05,Debt collection,12427,3,mad+seasonal+iforest,6,18,14
+validation,2024-05,Student loan,1260,1,seasonal,102,2,27
+validation,2024-06,Debt collection,11099,3,mad+seasonal+iforest,12,19,15
+validation,2024-06,Student loan,987,1,seasonal,136,10,136
+validation,2024-07,Debt collection,12149,2,seasonal+iforest,24,15,12
+validation,2024-08,Debt collection,14171,2,seasonal+iforest,43,12,11
+validation,2024-08,"Money transfer, virtual currency, or money service",1557,1,mad,14,37,48
+validation,2024-09,Debt collection,15475,2,seasonal+iforest,50,3,16
+validation,2024-10,Debt collection,17483,2,seasonal+iforest,46,1,17
+validation,2024-11,Debt collection,15454,2,seasonal+iforest,69,6,19
+validation,2024-12,Debt collection,16424,2,seasonal+iforest,60,7,20
+validation,2024-12,"Money transfer, virtual currency, or money service",1731,1,mad,9,31,38
