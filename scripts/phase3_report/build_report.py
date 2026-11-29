@@ -348,11 +348,11 @@ def write_results(a,summary,times,selected,cases,decision,metrics,observed):
         p(f'真实名单的分歧还出现在测试期。{e["month"]}的{named_product(e["product"])}有{int(e["count"]):,}条投诉，三种方法依次排第{e["mad_rank"]}、{e["seasonal_rank"]}和{e["iforest_rank"]}，'
           f'只有{NAMES[e["selected_by"]]}将其列入前10。这个例子按“仅一种方法选中且该方法名次最靠前”查询得到，能说明实际复核名单会改变；真实标签缺失，无法据此认定某一方法误报。')
     h("5　模型选择与部署边界")
-    a.listing("代码4　在保留期评分前保存验证决策","complaints_analyzer/phase3.py",
-              "decision = select_model(", "lock_digest = digest(")
     eligible="、".join(NAMES[m] for m in decision["eligible"])
     p(f'三种方法在验证期的25%模拟检出率最高为{percent(best)}，按3个百分点容差进入候选范围的有{eligible}。按预先约定的次序，阶段四采用<b>{NAMES[chosen]}</b>。'
       f'这一选择在读取2025年评分前已写入选择记录；之后的保留期检出率为{percent(test["rate"])}，用于报告时间迁移后的表现。')
+    a.listing("代码4　在保留期评分前保存验证决策","complaints_analyzer/phase3.py",
+              "decision = select_model(", "lock_digest = digest(")
     specific={
         "seasonal":"同比只需当月与去年同月两项计数，复核人员可以直接重算。上年某月基数偏低、产品改名或出现长期趋势时，仅凭同比名次可能高估短期变化。",
         "mad":"滚动MAD能同时给出当月计数、历史中位数和波动尺度，复核人员可从三项数字重算得分。持续增长会逐步抬高历史基线，相邻月份也可能反复入选。",
