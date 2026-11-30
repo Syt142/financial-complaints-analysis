@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="469.67559055118113" height="109" preserveAspectRatio="xMinYMin meet" viewBox="0 0 469 109" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="469.67559055118113" height="109"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-109)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="143.66889763779528" y="94" style="font-family: CN2B; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,188) scale(1,-1)">2023年</text>
+			<text x="333.00669291338585" y="94" style="font-family: CN2B; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,188) scale(1,-1)">2024年</text>
+			<text x="448.67559055118113" y="94" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,188) scale(1,-1)">个数</text>
+			<text x="66.88907480314961" y="12" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,24) scale(1,-1)">01</text>
+			<text x="98.44537401574803" y="12" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,24) scale(1,-1)">03</text>
+			<text x="130.00167322834648" y="12" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,24) scale(1,-1)">05</text>
+			<text x="161.5579724409449" y="12" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,24) scale(1,-1)">07</text>
+			<text x="193.1142716535433" y="12" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,24) scale(1,-1)">09</text>
+			<text x="224.67057086614176" y="12" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,24) scale(1,-1)">11</text>
+			<text x="256.22687007874015" y="12" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,24) scale(1,-1)">01</text>
+			<text x="287.7831692913386" y="12" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,24) scale(1,-1)">03</text>
+			<text x="319.33946850393704" y="12" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,24) scale(1,-1)">05</text>
+			<text x="350.8957677165355" y="12" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,24) scale(1,-1)">07</text>
+			<text x="382.4520669291339" y="12" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,24) scale(1,-1)">09</text>
+			<text x="414.0083661417323" y="12" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,24) scale(1,-1)">11</text>
+			<text x="0" y="71" style="font-family: CN2B; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,142) scale(1,-1)">滚动MAD</text>
+			<rect x="64.5" y="70" width="14.778149606299209" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="80.27814960629921" y="70" width="14.778149606299209" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="96.05629921259843" y="70" width="14.778149606299209" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,33%,43%); fill-rule: evenodd;"/>
+			<rect x="111.83444881889764" y="70" width="14.778149606299209" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="127.61259842519686" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="143.39074803149606" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="159.16889763779528" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="174.9470472440945" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="190.72519685039373" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="206.50334645669292" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="222.28149606299215" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="238.05964566929137" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="253.83779527559057" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,33%,43%); fill-rule: evenodd;"/>
+			<rect x="269.6159448818898" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,33%,43%); fill-rule: evenodd;"/>
+			<rect x="285.394094488189" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,33%,43%); fill-rule: evenodd;"/>
+			<rect x="301.1722440944882" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,33%,43%); fill-rule: evenodd;"/>
+			<rect x="316.95039370078746" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,33%,43%); fill-rule: evenodd;"/>
+			<rect x="332.7285433070866" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,33%,43%); fill-rule: evenodd;"/>
+			<rect x="348.50669291338585" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="364.28484251968507" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="380.0629921259843" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="395.8411417322835" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="411.61929133858274" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="427.3974409448819" y="70" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<text x="463.67559055118113" y="71" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,142) scale(1,-1)">7</text>
+			<text x="0" y="52" style="font-family: CN2B; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,104) scale(1,-1)">上年同月</text>
+			<rect x="64.5" y="51" width="14.778149606299209" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="80.27814960629921" y="51" width="14.778149606299209" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="96.05629921259843" y="51" width="14.778149606299209" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="111.83444881889764" y="51" width="14.778149606299209" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="127.61259842519686" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="143.39074803149606" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="159.16889763779528" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="174.9470472440945" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="190.72519685039373" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="206.50334645669292" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="222.28149606299215" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="238.05964566929137" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="253.83779527559057" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="269.6159448818898" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="285.394094488189" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(59%,31%,9%); fill-rule: evenodd;"/>
+			<rect x="301.1722440944882" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(59%,31%,9%); fill-rule: evenodd;"/>
+			<rect x="316.95039370078746" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(59%,31%,9%); fill-rule: evenodd;"/>
+			<rect x="332.7285433070866" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(59%,31%,9%); fill-rule: evenodd;"/>
+			<rect x="348.50669291338585" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(59%,31%,9%); fill-rule: evenodd;"/>
+			<rect x="364.28484251968507" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(59%,31%,9%); fill-rule: evenodd;"/>
+			<rect x="380.0629921259843" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(59%,31%,9%); fill-rule: evenodd;"/>
+			<rect x="395.8411417322835" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(59%,31%,9%); fill-rule: evenodd;"/>
+			<rect x="411.61929133858274" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(59%,31%,9%); fill-rule: evenodd;"/>
+			<rect x="427.3974409448819" y="51" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(59%,31%,9%); fill-rule: evenodd;"/>
+			<text x="458.67559055118113" y="52" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,104) scale(1,-1)">10</text>
+			<text x="0" y="33" style="font-family: CN2B; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,66) scale(1,-1)">孤立森林</text>
+			<rect x="64.5" y="32" width="14.778149606299209" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="80.27814960629921" y="32" width="14.778149606299209" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="96.05629921259843" y="32" width="14.778149606299209" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="111.83444881889764" y="32" width="14.778149606299209" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="127.61259842519686" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="143.39074803149606" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="159.16889763779528" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="174.9470472440945" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="190.72519685039373" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="206.50334645669292" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="222.28149606299215" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="238.05964566929137" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="253.83779527559057" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="269.6159448818898" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(89%,91%,91%); fill-rule: evenodd;"/>
+			<rect x="285.394094488189" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,43%,35%); fill-rule: evenodd;"/>
+			<rect x="301.1722440944882" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,43%,35%); fill-rule: evenodd;"/>
+			<rect x="316.95039370078746" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,43%,35%); fill-rule: evenodd;"/>
+			<rect x="332.7285433070866" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,43%,35%); fill-rule: evenodd;"/>
+			<rect x="348.50669291338585" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,43%,35%); fill-rule: evenodd;"/>
+			<rect x="364.28484251968507" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,43%,35%); fill-rule: evenodd;"/>
+			<rect x="380.0629921259843" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,43%,35%); fill-rule: evenodd;"/>
+			<rect x="395.8411417322835" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,43%,35%); fill-rule: evenodd;"/>
+			<rect x="411.61929133858274" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,43%,35%); fill-rule: evenodd;"/>
+			<rect x="427.3974409448819" y="32" width="14.778149606299223" height="10.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(26%,43%,35%); fill-rule: evenodd;"/>
+			<text x="458.67559055118113" y="33" style="font-family: CN2; font-size: 10px;fill: rgb(11%,20%,23%); stroke:none;" transform="translate(0,66) scale(1,-1)">10</text>
+			<path d="M 253.337795,27 L 253.337795,86 Z" style="stroke: rgb(11%,20%,23%); stroke-linecap: butt; stroke-width: 0.8;"/>
+		</g>
+	</g>
+</svg>

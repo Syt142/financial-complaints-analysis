@@ -1,0 +1,5 @@
+﻿split,growth,comparator,trials,unique_product_months,both_hit,mad_only,comparator_only,neither_hit,net_pp,seed_min_pp,seed_max_pp
+validation,0.25,seasonal,200,108,21,73,16,90,28.5,5.0,45.0
+validation,0.25,iforest,200,108,41,53,19,87,17.0,-5.0,35.0
+test,0.25,seasonal,200,68,40,56,53,51,1.5,-25.0,25.0
+test,0.25,iforest,200,68,43,53,20,84,16.5,0.0,35.0

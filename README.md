@@ -4,6 +4,8 @@
 
 ## 阶段三 · 三种方法的比较与模型选择
 
+阅读[阶段三报告（PDF）](docs/phase3_report/85263225孙永滔_85263224束琪遇_phase3_report.pdf)。[可编辑稿](docs/phase3_report/报告3_可编辑稿.md)含四幅配图，[表 4 配对统计](docs/phase3_report/表4_配对命中统计.csv)列出同一次模拟中各方法的命中与漏选次数。
+
 用 PyCharm 打开本项目，选择共享运行配置 **阶段三：测试与模型比较**。在终端使用以下等价入口，均从项目根目录运行，Python 3.10 及以上即可。
 
 ```text
@@ -13,7 +15,7 @@ python scripts/audit_phase3.py --dir results/phase3
 
 程序先跑全部测试，再读取已核验的624行产品月面板。三种方法使用相同的候选和注入位置。程序先把验证期选型写入 `decision.json`，然后评估2025年保留期。新运行的控制台记录、逐次明细、原始名单、分组结果和计时在 `results/phase3/`。阶段三提交时的结果位于 [evidence_phase3](evidence_phase3)，可以运行 `python scripts/audit_phase3.py --dir evidence_phase3` 逐项核对。算法与测试只依赖标准库。
 
-实验规则见[阶段三方案](docs/phase3_protocol.md)，冻结的完整提交使用 `phase-3-submission` 标签。
+实验规则见[阶段三方案](docs/phase3_protocol.md)。`phase-3-submission` 标签用于定位报告引用的冻结实验代码和结果。
 
 三种主方法在+25%模拟增长下的验证期/保留期命中数分别为：12个月滚动MAD为94/96，上年同月为37/93，孤立森林为60/63，每个数字的分母均为200次。验证期选出的12个月滚动MAD进入下一阶段。6个月MAD在验证期命中117次，作为单独的窗口敏感性对照。结果记录了人工注入的增长在同一复核预算下能否进入名单，真实候选需另外核查。
 

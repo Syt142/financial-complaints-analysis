@@ -1,6 +1,8 @@
 """Build the cumulative, evidence-backed phase-three PDF, editable text and figures."""
 import argparse
+from collections import Counter, defaultdict
 import csv
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -40,6 +42,50 @@ def document_json(path):
 
 def percent(value):
     return f"{100*float(value):.1f}%"
+
+def paired_comparisons(a, summary):
+    """Match the same injected event across methods, and reconcile both margins."""
+    runs = defaultdict(dict)
+    for r in records(a.e/"trials.csv"):
+        if float(r["fraction"]) != .25 or r["model"] not in MODELS:
+            continue
+        key = (r["split"], int(r["seed"]), int(r["trial"]))
+        if r["model"] in runs[key] or r["hit"] not in ("True", "False"):
+            raise ValueError(f"Invalid paired record: {key}, {r['model']}")
+        runs[key][r["model"]] = (r["month"], r["product"], int(r["original"]),
+                                 int(r["added"]), r["hit"] == "True")
+    for key, methods in runs.items():
+        if set(methods) != set(MODELS) or len({r[:4] for r in methods.values()}) != 1:
+            raise ValueError(f"Unmatched injected event: {key}")
+    paired = {}
+    for split in ("validation", "test"):
+        group = [(seed, methods) for (s,seed,_), methods in runs.items() if s == split]
+        for other in ("seasonal", "iforest"):
+            cells = Counter()
+            by_seed = defaultdict(list)
+            positions = set()
+            for seed, methods in group:
+                mad_hit, other_hit = methods["mad"][-1], methods[other][-1]
+                cells[mad_hit,other_hit] += 1
+                by_seed[seed].append(int(mad_hit)-int(other_hit))
+                positions.add(methods["mad"][:2])
+            n = len(group)
+            both, mad_only, other_only, neither = (cells[x] for x in
+                ((True,True),(True,False),(False,True),(False,False)))
+            if (n != 200 or len(by_seed) != 10 or any(len(x)!=20 for x in by_seed.values())
+                    or both+mad_only != int(summary[split,"mad",.25]["hits"])
+                    or both+other_only != int(summary[split,other,.25]["hits"])):
+                raise ValueError(f"Pair counts do not match the frozen summary: {split}, {other}")
+            delta = [100*sum(x)/len(x) for x in by_seed.values()]
+            paired[split,other] = dict(split=split, growth=.25, comparator=other, trials=n,
+                unique_product_months=len(positions), both_hit=both, mad_only=mad_only,
+                comparator_only=other_only, neither_hit=neither, net_pp=100*(mad_only-other_only)/n,
+                seed_min_pp=min(delta), seed_max_pp=max(delta))
+    with (a.out/"表4_配对命中统计.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(next(iter(paired.values()))))
+        writer.writeheader()
+        writer.writerows(paired.values())
+    return paired
 
 
 def count_value(value):
@@ -220,7 +266,7 @@ def write_article(a,args):
     p(f'项目仓库　<link href="{a.repo}">{a.repo}</link><br/>提交标签　<link href="{a.repo}/tree/phase-3-submission" color="#24546B">phase-3-submission</link>　　预先冻结的实验代码　'
       f'<link href="{a.repo}/tree/{a.version}">{a.version}</link>',a.note)
     p(f"<b>摘　要　</b>为在固定复核名额下识别金融产品的月度投诉增长，我们将1,654.54万条投诉按产品原标签和收件月份汇总，选取六类产品连续104个月的624条观测。"
-      f"比较滚动中位数、上年同月增长和孤立森林三种方法，在相同位置注入四档增长，并考察原始名单中的连续月份。验证期依照事先确定的规则选择{winning}。"
+      f"我们比较{NAMES['mad']}（中位数绝对偏差）、上年同月增长和孤立森林三种方法，在相同位置注入四档增长，并考察原始名单中的连续月份。验证期依照事先确定的规则选择{winning}。"
       f"注入25%增长时，该方法在验证期和2025年保留测试期的检出率分别为{val_rate}和{test_rate}。研究衡量的是固定预算下的模拟检出能力；真实增长的成因仍需人工判断。",a.note)
     p("<b>关键词　</b>金融投诉、产品月、异常增长、时间回测、孤立森林",a.note)
     h("1　引言")
@@ -283,19 +329,36 @@ def write_results(a,summary,times,selected,cases,decision,metrics,observed):
     test=summary["test",chosen,.25]
     error_table=records(a.e/"errors.csv")
     product_table=records(a.e/"per_product.csv")
+    evidence_url=f"{a.repo}/blob/phase-3-submission/evidence_phase3"
     h("4　实验结果与分析")
     h("4.1　统一预算下的方法比较",True)
-    p("表3每行使用一段时间内相同的模拟位置。每档的分母均为200次。“种子范围”给出25%增长在各个位置种子上的最小和最大检出率，描述抽到不同位置时的波动。末列是清空评分缓存后整批评分并排序的耗时中位数。")
+    p(f'表3的检出率来自<link href="{evidence_url}/summary.csv" color="#24546B">summary.csv</link>，整批评分与排序耗时来自<link href="{evidence_url}/timing.csv" color="#24546B">timing.csv</link>。每档200次注入，各方法面对相同位置。“种子范围”给出25%档在十个种子上的最低与最高检出率。每次计时前清空缓存，单位为毫秒，森林拟合单独计时。')
     core=[]
     for split,name in (("validation","验证"),("test","测试")):
         for m in MODELS:
             r=summary[split,m,.25]
             core.append([name,NAMES[m],*[percent(summary[split,m,f]["rate"]) for f in FRACTIONS],
                          f'{percent(r["seed_min"])}–{percent(r["seed_max"])}',
-                         f'{float(times[split,m]["median_ms"]):.2f}'])
+                         f'{float(times[split,m]["median_ms"]):.2f}',
+                         ("无单独拟合" if m!="iforest" else
+                          (f'{1000*float(metrics["forest_fit_seconds"]):.2f}毫秒' if split=="validation" else "沿用森林"))])
     t("表3　三种方法的模拟检出率、抽样波动与计算成本",
-      ["区段","方法","＋25%","＋50%","＋100%","＋200%","种子范围","毫秒"],core,
-      [.52,.94,.59,.59,.68,.68,1.13,.55])
+      ["区段","方法","＋25%","＋50%","＋100%","＋200%","种子范围","评分","训练"],core,
+      [.50,.96,.59,.59,.68,.68,1.08,.56,.90])
+    paired=paired_comparisons(a,summary)
+    compare_rows=[]
+    for (split,other),r in paired.items():
+        compare_rows.append(["验证" if split=="validation" else "保留", NAMES[other],
+                             r["both_hit"],r["mad_only"],r["comparator_only"],r["neither_hit"],
+                             f'{r["net_pp"]:+.1f}',f'{r["seed_min_pp"]:+.0f} 至 {r["seed_max_pp"]:+.0f}'])
+    p("表4逐次比对注入的同一个产品月是否进入复核名单。前四个计数按行合计200次。用“仅MAD”减去“仅对方”，再除以200，得到MAD相对对方的检出率差。")
+    t("表4　25%模拟增长的配对结果与种子间差异",["区段","对比方法","共同检出","仅MAD","仅对方","共同漏选","净差¹","种子间净差¹"],
+      compare_rows,[.53,.92,.79,.68,.68,.80,.66,1.10])
+    cmp=paired["test","seasonal"]
+    p(f'¹ 净差单位为百分点，最后一列为10个种子各自净差的最小至最大值。保留期的同比比较中，{cmp["mad_only"]}次仅MAD检出，{cmp["comparator_only"]}次仅同比检出。'
+      f'两者的总命中数只差{cmp["mad_only"]-cmp["comparator_only"]}次，却在{cmp["mad_only"]+cmp["comparator_only"]}次注入上作出了不同判断。200次注入覆盖{cmp["unique_product_months"]}个不同产品月，'
+      '同一位置可被多个种子抽中。种子间范围描述抽样位置变化带来的波动，不能据此推断真实事件的检出率。'
+      f'配对原始记录见<link href="{a.repo}/blob/phase-3-submission/evidence_phase3/trials.csv" color="#24546B">逐次实验明细</link>。',a.note)
     g("图3　不同比例的单点增长进入固定复核名单的比例",curves(a.w,summary),"fig3_detection.svg")
     p(f'在验证期，{NAMES[chosen]}对25%增长检出{val["hits"]}/200次。图3的四个点依次代表四档注入强度，横向比较须保持在同一时间段。'
       f'该方法有{val["already_selected"]}次注入落在原本已入选的位置。在其余{200-int(val["already_selected"])}次中，新增进入名单{val["newly_selected"]}次，新增检出比例为{percent(val["rescue_rate"])}。这一区分可防止把本已值得复核的位置全部记为新发现。')
@@ -312,10 +375,10 @@ def write_results(a,summary,times,selected,cases,decision,metrics,observed):
         delta=(float(short["rate"])-float(base["rate"]))*100
         sensitiv.append([f"+{f*100:g}%",f'{short["hits"]}/200（{percent(short["rate"])}）',
                          f'{base["hits"]}/200（{percent(base["rate"])}）',f"{delta:+.1f}"])
-    t("表4　验证期只改变滚动MAD窗口长度的敏感性实验",
+    t("表5　验证期只改变滚动MAD窗口长度的敏感性实验",
       ["模拟增幅","6个月窗口","12个月窗口","差值（百分点，6减12）"],sensitiv,[.8,1.55,1.55,1.85])
     diff=(float(summary["validation","mad6",.25]["rate"])-float(summary["validation","mad",.25]["rate"]))*100
-    p(f"表4将同一批位置重新评分，窗口之外的抽样、尺度下限、排序和预算均固定。窗口缩为6个月，25%增长的检出率变化为{diff:+.1f}个百分点。较短窗口既会改变历史中位数，也会改变波动尺度，"
+    p(f"表5将同一批位置重新评分，窗口之外的抽样、尺度下限、排序和预算均固定。窗口缩为6个月，25%增长的检出率变化为{diff:+.1f}个百分点。较短窗口既会改变历史中位数，也会改变波动尺度，"
       "此项实验只能归因于窗口长度的整体变化。6个月结果用于解释敏感性，不参与三种方法的选型。")
     subs=[r for r in product_table if r["split"]=="test" and r["model"]==chosen and float(r["fraction"])==.25]
     assert len(subs)==6
@@ -330,29 +393,62 @@ def write_results(a,summary,times,selected,cases,decision,metrics,observed):
     for f in positions:
         rows.append([str(case["mad",f]["observed"]),f'{int(100*f)}%',
                      *[case[m,f]["rank"] for m in MODELS]])
-    t("表5　2024年6月车辆贷款或租赁在144个候选中的名次",
+    t("表6　2024年6月车辆贷款或租赁在144个候选中的名次",
       ["模拟后计数（条）","增幅","滚动MAD","上年同月","孤立森林"],rows,[1.4,.72,.9,.9,1])
     panel={(r["month"],r["product"]):int(r["count"]) for r in observed}
     prod="Vehicle loan or lease"
-    p(f'这一产品月原有946条投诉。以它为例只更改该格计数，并按同一规则重排全体144个候选。表5中，25%增长使计数达到1,183条，按MAD、同比和孤立森林分别排第{case["mad",.25]["rank"]}、'
+    p(f'这一产品月原有946条投诉。以它为例只更改该格计数，并按同一规则重排全体144个候选。表6中，25%增长使计数达到1,183条，按MAD、同比和孤立森林分别排第{case["mad",.25]["rank"]}、'
       f'{case["seasonal",.25]["rank"]}和{case["iforest",.25]["rank"]}。同比取2023年6月的{panel["2023-06",prod]:,}条作参照，'
       '而滚动MAD取过去12月的中位数1,022条，历史MAD为74条。参照的选择直接影响新计数是否突出。表中名次覆盖全部候选；只有同时满足正分和前20名条件才会入选。')
     g("图4　债务催收在验证期的入选月份（深色为入选，横轴为月份）",
       debt_months(a.w,selected,observed),"fig4_debt_candidates.svg")
     counts={m:sum(r["split"]=="validation" and r["model"]==m and r["product"]=="Debt collection" for r in selected) for m in MODELS}
-    p(f'图4中，三种方法为债务催收分配的20个名额分别有{counts["mad"]}、{counts["seasonal"]}和{counts["iforest"]}个。MAD在2024年1至6月连续入选；持续增长可能同时触发多个相邻月度检查。'
-      '将连续月份作为一条调查线索可以节省名额，但也可能合并原因不同的事件。当前快照缺少已核实的事件边界，因此同一事件的实际数量仍未知。')
+    longest={}
+    timeline=sorted({r["month"] for r in observed if r["split"]=="validation"})
+    for m in MODELS:
+        marked={r["month"] for r in selected if r["split"]=="validation" and r["model"]==m and r["product"]=="Debt collection"}
+        current=peak=0
+        for month in timeline:
+            current=current+1 if month in marked else 0
+            peak=max(peak,current)
+        longest[m]=peak
+    p(f'图4中，债务催收分别占用滚动MAD、同比和孤立森林验证期20个名额中的{counts["mad"]}、{counts["seasonal"]}和{counts["iforest"]}个。'
+      f'MAD在2024年1至6月连续入选；同比和森林的最长连续入选月数分别为{longest["seasonal"]}和{longest["iforest"]}。合并相邻月份可能节省名额，也可能合并起因不同的投诉增长。快照缺少事件边界，无法由这张图确定实际事件数。')
     dissent=[r for r in error_table if r["split"]=="test" and int(r["methods_selected"])==1]
     if dissent:
         e=min(dissent,key=lambda r:(int(r[r["selected_by"]+"_rank"]),r["month"],r["product"]))
         p(f'真实名单的分歧还出现在测试期。{e["month"]}的{named_product(e["product"])}有{int(e["count"]):,}条投诉，三种方法依次排第{e["mad_rank"]}、{e["seasonal_rank"]}和{e["iforest_rank"]}，'
           f'只有{NAMES[e["selected_by"]]}将其列入前10。这个例子按“仅一种方法选中且该方法名次最靠前”查询得到，能说明实际复核名单会改变；真实标签缺失，无法据此认定某一方法误报。')
     h("5　模型选择与部署边界")
-    eligible="、".join(NAMES[m] for m in decision["eligible"])
-    p(f'三种方法在验证期的25%模拟检出率最高为{percent(best)}，按3个百分点容差进入候选范围的有{eligible}。按预先约定的次序，阶段四采用<b>{NAMES[chosen]}</b>。'
-      f'这一选择在读取2025年评分前已写入选择记录；之后的保留期检出率为{percent(test["rate"])}，用于报告时间迁移后的表现。')
+    if decision["eligible"] != ["mad"] or chosen != "mad":
+        raise ValueError("Revisit the decision discussion: the frozen eligible set has changed.")
+    rate=lambda split,m:float(summary[split,m,.25]["rate"])
+    p(f'验证期增加25%时，滚动MAD检出{percent(best)}，比同比和孤立森林分别高{100*(best-rate("validation","seasonal")):.1f}和{100*(best-rate("validation","iforest")):.1f}个百分点。'
+      '只有滚动MAD落入距最优值3个百分点的范围，按主指标排序也会选它，本次没有触发简易性优先序。'
+      f'选型锁定后，MAD在2025年保留期检出{percent(test["rate"])}，同比为{percent(rate("test","seasonal"))}；表7用配对分歧、复核负担和计算成本说明这项选择在使用时意味着什么。')
+    decision_rows=[
+        ["选型时｜验证期25%检出率（表3）",*[percent(rate("validation",m)) for m in MODELS]],
+        ["选型后｜保留期25%检出率（表3）",*[percent(rate("test",m)) for m in MODELS]],
+        ["保留期配对｜独有命中（表4）",f'与同比比较独有{paired["test","seasonal"]["mad_only"]}次，与森林比较独有{paired["test","iforest"]["mad_only"]}次。',
+         f'与MAD比较独有{paired["test","seasonal"]["comparator_only"]}次。',f'与MAD比较独有{paired["test","iforest"]["comparator_only"]}次。'],
+        ["计算成本｜验证期144行（表3）",
+         *[f'批量评分{float(times["validation",m]["median_ms"]):.2f}毫秒。'+
+           (f'另需拟合{1000*float(metrics["forest_fit_seconds"]):.2f}毫秒。' if m=="iforest" else "无需单独拟合。") for m in MODELS]],
+        ["人工复算｜从计数到得分（表2、表6）","取此前12个月计数，可重算中位数、MAD与得分。","取本月和上年同月两个计数即可重算。","三项特征可重算；复现得分还需已拟合的64棵树。"],
+        ["漏选代价｜保留期25%档（表3）",
+         *[f'{200-int(summary["test",m,.25]["hits"])}/200次未入选。' for m in MODELS]],
+        ["名额占用｜验证期债务催收（图4）",
+         *[f'{counts[m]}/20个名额，最长连续{longest[m]}个月。' for m in MODELS]]]
+    t("表7　滚动MAD的选择依据、保留期检验与复核代价",
+      ["判断依据","滚动MAD","上年同月","孤立森林"],decision_rows,[1.40,1.32,1.21,1.29])
     a.listing("代码4　在保留期评分前保存验证决策","complaints_analyzer/phase3.py",
               "decision = select_model(", "lock_digest = digest(")
+    lock=hashlib.sha256((a.e/"decision.json").read_bytes()).hexdigest()
+    if lock != metrics["decision_sha256"]:
+        raise ValueError("Decision digest differs from the recorded holdout lock")
+    p(f'代码4依据验证集得分写入<link href="{evidence_url}/decision.json" color="#24546B">decision.json</link>。'
+      f'锁定摘要（SHA-256前12位）为{lock[:12]}，完整值见<link href="{evidence_url}/metrics.json" color="#24546B">metrics.json</link>，'
+      f'先保存决策、后完成保留期评估的顺序见<link href="{evidence_url}/run_log.txt" color="#24546B">运行日志</link>。',a.note)
     specific={
         "seasonal":"同比只需当月与去年同月两项计数，复核人员可以直接重算。上年某月基数偏低、产品改名或出现长期趋势时，仅凭同比名次可能高估短期变化。",
         "mad":"滚动MAD能同时给出当月计数、历史中位数和波动尺度，复核人员可从三项数字重算得分。持续增长会逐步抬高历史基线，相邻月份也可能反复入选。",
@@ -360,7 +456,7 @@ def write_results(a,summary,times,selected,cases,decision,metrics,observed):
     }
     p(specific[chosen]+"阶段四的原型将显示原标签、收件月份、计数、历史参照、排名和最近相邻入选月。对缺少历史、标签断点或非完整月保留人工核查状态。"
       "漏掉温和增长可能延后调查；候选重复则占用有限名额。我们会分别记录这些代价，并在新的时间段检验是否需要调整方法。")
-    p("保留期的25%档中，滚动MAD与同比法分别检出96次和93次，相差3次。因此，我们把滚动MAD作为下一阶段的起点，同时继续保留同比作参照。6个月窗口在验证期比12个月多检出23次，这为后续研究提出了一个具体问题：较短窗口能否在另一段尚未使用的时间里保持优势？")
+    p("同比在保留期把与MAD的差距缩小到1.5个百分点，计分快，且能提示MAD遗漏的增长月份，可作为人工复核的参照。短窗口在验证期多检出的23次也值得追查。下一步需要用一段尚未用于比较的数据，检验6个月窗口的优势能否延续。")
     p("复现实验时先运行 "+a.link("scripts/run_phase3.py","阶段三入口")+"，该入口先做自动化测试，再执行统一比较。"
       f'数据划分和种子见{a.link("configs/phase3.json","参数配置")}，实验结果见'
       f'<link href="{a.repo}/tree/phase-3-submission/evidence_phase3" color="#24546B">提交标签中的结果目录</link>。')
@@ -381,30 +477,31 @@ def write_contributions(a,summary,decision,metrics,prior):
     p(f'此次{execution}运行日志记录了{ntests}项自动化测试，通过耗时{run[2]}秒。测试覆盖改动未来数值能否影响过去评分、同比遇到零分母、隔离树叶节点的路径修正、'
       '单点注入后滚动历史是否更新，以及选择程序是否只接受验证段数据。实验利用逐点评分缓存节省重复计算，并以清除缓存后结果一致的检查约束这一优化。')
     h("6　成员分工与大模型协作")
-    p("阶段二修订时，我们根据老师提出的“产品月怎么构建的？”重写了研究单位说明，并加入构建实例与标签覆盖图。进入阶段三，我们沿用两图和核验过的计数，在同一份报告中扩展模型比较、失败案例和选择依据。表6说明各自承担的问题与可复核产物；程序实现、软件操作和自动化核验由AI辅助。")
-    t("表6　成员分工与成果的核对方式",["成员","我负责解决的问题","对应成果与核对方式"],[
+    p("阶段二修订时，我们根据老师提出的“产品月怎么构建的？”重写了研究单位说明，并加入构建实例与标签覆盖图。进入阶段三，我们沿用两图和核验过的计数，在同一份报告中扩展模型比较、失败案例和选择依据。表8说明各自承担的问题与可复核产物；程序实现、软件操作和自动化核验由AI辅助。")
+    t("表8　成员分工与成果的核对方式",["成员","我负责解决的问题","对应成果与核对方式"],[
       ["孙永滔","怎样沿用原题、约束比较条件并验收？","提出继续在同一篇论文上修改，确认三个方法和阶段三实施顺序。核验对象是冻结参数、统一入口、测试和选择记录。"],
-      ["孙永滔","按什么依据建议下一阶段采用一种方法？","承接研究方案和技术验收职责。对应表3的主指标、表4的窗口对照与第5节中对解释难度和复核成本的权衡。"],
+      ["孙永滔","按什么依据建议下一阶段采用一种方法？","承接研究方案和技术验收职责。对应表3的主指标、表5的窗口对照与第5节中对解释难度和复核成本的权衡。"],
       ["束琪遇","改模型后，起点、月份和名额是否仍可比？","沿用字段与样本复核职责。对应图1–2、整月边界、三种方法共享的位置、以及不同区段相同的复核比例。"],
       ["束琪遇","为什么同一个产品月在三份名单的位置不同？","对应车辆贷款配对案例、债务催收逐月名单和模型分歧记录。复核时需同时查看原始计数、参照、名次与选入资格。"]],[.64,1.51,2.85])
     p("我们在阶段二追问过“怎样检查AI写的代码有没有偷用未来数据”，也关注“某一产品多个月份重复入选怎样解释”。前者在本阶段转化为改动未来值的回归测试，后者直接形成图4。"
       f'阶段二的15组原始提示词及当时回应保存在<link href="{a.repo}/blob/910b4e4b19656ea8d703f136b4a6808d55b2c79c/docs/phase2_prompts.json" color="#24546B">固定版本协作记录</link>。')
-    p("本阶段的实际对话从“还记得阶段三的内容吗，现在到交阶段三的时间了”开始，我们用“按你的方法来”确认比较方案。表7中的具体提问按我们的表达习惯和本次实际工作整理。第三列记录AI针对每个问题实际执行的操作及核验结果。")
-    p("以检查试验明细为例，我们关心多跑几种方法后，数量变多是否意味着证据也变多。AI按注入位置核对两个区段各800次模拟：三种主方法分别对同一组改动评分，另有800条来自验证期短窗口对照，合计5,600条方法评分记录。随后将12个月MAD的验证结果逐条与阶段二保存的800条明细核对，结果一致。")
+    p("我们首先考虑的是比较是否公平。如果每种方法遇到的投诉月份不同，或者一年和两年都给20个复核名额，就很难判断检出率的差异究竟来自哪里。为此，我们沿用同一份产品月计数，让三种方法在相同位置面对相同增幅，并保持验证期和保留期的复核比例一致。模型先根据验证期的结果选定，再用2025年的数据检验这项选择。")
+    p("修订报告时，我们将这些研究判断整理成表9的任务提示词，右列给出对应的实际操作和核验结果。例如，验证期与保留期各有800次注入，三种主方法分别对同一批改动评分，再加上800条验证期短窗口对照，共得到5,600条方法评分记录。区分注入次数与评分记录数，才能解释这份明细提供了多少次比较。")
     prompts=[
-      ["1","老师上次问‘产品月怎么构建的’，这次能不能从946条原始投诉讲到一行月表？再换模型时，月份和计数会不会跟着换？","AI沿用已核验的624行面板。图1把2024年6月车辆贷款或租赁的946条记录对应到一格，配置中保存面板指纹，三种方法读取同一份输入。"],
-      ["2","验证期两年，测试期一年。如果两个阶段都挑20个，后面是不是更容易入选？你把名额和分母一块儿写出来。","AI将验证名额设为20/144、测试名额设为10/72。位置种子和四档增长在三种方法之间配对，使每次比较面对相同的一格变化。"],
-      ["3","同比看去年的这个月，滚动方法看哪几个月？孤立森林判断一条记录少见，怎么保证筛出来的是我们想查的增长？","AI把三个参照写进实现。同比取12个月前计数，森林使用近期中位数、上月、去年同月三个相对变化特征，并对超过近期中位数的计数保留异常分。"],
-      ["4","如果先看了2025年再改规则，总能找到一个分数高的。你能不能先固定选型标准，再告诉我测试结果？",f'AI先按验证期25%增长检出率和3个百分点容差选出{best}，把输入指纹与选择写入决策文件，然后才评估保留期；测试后再次校验决策文件。'],
-      ["5","还拿车辆贷款的946条举例。只给这一个月多加四分之一，三份名单为什么不一定都往前排？你把名次列给我。","AI从同一个产品月起点构造0%、25%、50%三个情形，重排验证期名单。表5保留三个方法的完整名次，正文给出同比与滚动中位数的参照。"],
-      ["6","债务催收原来连着半年都占名额。换了方法，这些月还会不会一起进？能不能画出来，让我直接看得到？","AI逐月提取真实数据的入选标记，图4对齐三种方法的24个月。深色格表示该月进入全产品前20，只反映线索集中度。"],
-      ["7","窗口从12个月改成6个月，别的条件先别动。你先在我的PyCharm里测，别跑完就说没问题：我能查哪些结果？",f'AI设置只改变MAD窗口的验证期对照。{execution}日志保留{ntests}项测试及实验退出状态；表4可与同位置、同增幅的汇总文件逐项对照。'],
-      ["8","最后别只告诉我哪个好。给我看谁漏掉了轻微增长、一个名单要查多少条。按先测、再固定仓库、最后根据数据写报告的顺序来。",f'AI把验证和测试结果分别列在表3。{best}在保留期25%档检出{st["hits"]}/200次，其余{200-int(st["hits"])}次未入选；图表由结果文件生成，并提供固定源码位置。']]
-    t("表7　按本次工作整理的提示词与AI行动",["编号","我们给AI的提示词（整理）","AI给出的建议或采取的行动"],prompts,[.35,2.35,2.3])
+      ["1","先对照作业指导第5节和阶段二修订稿，说清这次要用什么证据选模型。产品月表、时间划分和原基线都沿用，别换一批数据再比。","AI将任务落实为三种方法的受控比较。程序读取阶段二的624行面板，校验文件指纹，沿用表1的时间边界，并用原基线复核新流程。"],
+      ["2","我担心只放一张总成绩表，老师看不出哪里会出错。请对着评分项找证据：哪张表支持方法选择，哪个实际月份能说明它的局限？","表2说明三个方法的适用条件，表3比较检出率、波动和耗时。AI另从逐月排名中提取表6的车辆贷款案例，用图4展示相邻月份重复占用名额的情形。"],
+      ["3","我想固定复核比例和注入位置。两个方法的总数差不多时，也请逐次对上，看看哪些增长只有一个方法检出，换一批位置差多少。","AI按20/144和10/72设置两期名额，用相同种子和增幅比较。表4按同次注入配对，列出双方各自独有的命中次数及十个种子的净差范围。"],
+      ["4","同比看去年同月，滚动方法看过去一年。请把各自的参照写清楚。孤立森林也可能挑出突然下降的月份，程序怎样保证只给我增长线索？","AI在代码1–3中展示历史窗口、同比增幅与森林评分。同比以去年同月为参照。森林综合三个变化量，对当月计数超过近12月中位数的记录保留异常分。"],
+      ["5","先按验证期25%增长和3个百分点容差选模型，再看2025年。把两步分开写。若只按成绩排序也选同一个，为什么还要看复核代价？",f'代码4在保留期评分前将{best}写入decision.json。只有它进入容差范围。AI在表7对照三种方法的漏选、名额占用、得分复算与计算成本。'],
+      ["6","还用车辆贷款的946条举例。只改这一个月，分别增加25%和50%。请把三种方法的名次并排列出来，我想知道哪一步会改变复核决定。","AI在cases.csv保留原值和两档注入后的名次。增加50%至1,419条时，MAD、同比、孤立森林分别排第18、30、23，只有MAD进入前20。表6给出完整对照。"],
+      ["7","我想把窗口缩到6个月，看轻微增长会不会更容易被发现。只改窗口长度，其他条件照旧。请把表5的百分比还原成命中次数。","AI在相同验证位置重算。对25%增长，6个月窗口检出117/200次，12个月窗口检出94/200次，相差23次。短窗口作为敏感性对照单列。"],
+      ["8","把结果写回上次那篇论文。老师问过产品月怎么来的，请留住946条汇成一行的例子。债务催收连续入选也要画出来，让读者看清是哪几个月。","图1对应原始记录与月计数，图2解释六类样本的筛选。AI按真实名单绘制图4，可逐月读出滚动MAD在2024年1至6月连续选中债务催收。"],
+      ["9","提交前，我想自己能从表里的数找到对应文件。请把PyCharm日志、逐次结果和固定仓库版本列清楚，尤其核对旧基线换进新程序后还对不对。",f'{execution}的run_log.txt记录{ntests}项测试通过。AI将验证期MAD的800条注入记录与阶段二逐条对账，全部一致。表3的各档结果可在summary.csv查到，首页标签定位提交版本。']]
+    t("表9　研究任务、提示词与核验结果",["编号","我们给AI的提示词（依据实际工作整理）","AI的行动与可核验结果"],prompts,[.35,2.35,2.3])
     h("7　结论与阶段四计划")
-    p(f'在六类金融产品和固定复核预算下，{best}按预先设定的验证规则进入阶段四，对25%单点增长在验证期检出{sv["hits"]}/200次、保留期检出{st["hits"]}/200次。'
-      '六类样本、单点注入和有限时间段决定了这些数字的适用范围。公开投诉缺少未投诉者、客户规模及真实事件标签；报告中的排名适合提示进一步查看的月份，不能由此认定企业责任或消费者风险。')
-    p("下一阶段，孙永滔负责把冻结评分规则与名单导出接入应用；束琪遇负责核对输入字段、缺失提示和候选解释。我们将用正常计数、缺月、改名标签和连续入选四类情形验收，并比较按月呈现与合并相邻线索对复核名额的影响。")
+    p(f'我们按预先设定的验证规则选用{best}。向单个产品月注入25%增长时，{best}在验证期检出{sv["hits"]}/200次，在2025年保留期检出{st["hits"]}/200次。')
+    p('这些结果衡量的是六类产品在上述时段和复核名额下的模拟增长检出能力。实际应用中，排名可供复核人员选择优先查看的产品和月份。公开投诉数据缺少客户总数和真实事件标签，无法据此认定企业责任或判断消费者风险。')
+    p('阶段四，孙永滔负责将评分和名单导出功能接入应用，束琪遇负责核对输入字段、缺失提示及入选原因。我们将用正常计数、缺月、标签改名和连续入选四种情形验收。对连续入选的月份，我们将比较逐月复核与合并复核各占用多少名额。')
 
 
 def write_references(a):

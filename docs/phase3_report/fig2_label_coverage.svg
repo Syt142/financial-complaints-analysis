@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="469.67559055118113" height="106" preserveAspectRatio="xMinYMin meet" viewBox="0 0 469 106" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="469.67559055118113" height="106"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-106)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="94" width="12" height="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,38%,46%); fill-rule: evenodd;"/>
+			<text x="16" y="93" style="font-family: CN2; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,186) scale(1,-1)">月表有记录</text>
+			<rect x="103" y="94" width="12" height="8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,92%,93%); fill-rule: evenodd;"/>
+			<text x="119" y="93" style="font-family: CN2; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,186) scale(1,-1)">月表无该标签</text>
+			<text x="428.67559055118113" y="93" style="font-family: CN2B; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,186) scale(1,-1)">覆盖月数</text>
+			<text x="97.53209418534222" y="77" style="font-family: CN2; font-size: 10px;fill: rgb(16%,24%,28%); stroke:none;" transform="translate(0,154) scale(1,-1)">2017-05</text>
+			<path d="M 97.532094,75 L 97.532094,72 Z" style="stroke: rgb(67%,72%,74%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="178.0861220472441" y="77" style="font-family: CN2; font-size: 10px;fill: rgb(16%,24%,28%); stroke:none;" transform="translate(0,154) scale(1,-1)">2020-01</text>
+			<path d="M 195.586122,75 L 195.586122,72 Z" style="stroke: rgb(67%,72%,74%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="288.3969033918837" y="77" style="font-family: CN2; font-size: 10px;fill: rgb(16%,24%,28%); stroke:none;" transform="translate(0,154) scale(1,-1)">2023-01</text>
+			<path d="M 305.896903,75 L 305.896903,72 Z" style="stroke: rgb(67%,72%,74%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="378.1434963658389" y="77" style="font-family: CN2; font-size: 10px;fill: rgb(16%,24%,28%); stroke:none;" transform="translate(0,154) scale(1,-1)">2025-12</text>
+			<path d="M 413.143496,75 L 413.143496,72 Z" style="stroke: rgb(67%,72%,74%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="0" y="62" style="font-family: CN2; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,124) scale(1,-1)">六类产品（各类）</text>
+			<rect x="96.0" y="62" width="318.67559055118113" height="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,38%,46%); fill-rule: evenodd;"/>
+			<text x="433.67559055118113" y="62" style="font-family: CN2B; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,124) scale(1,-1)">104/104</text>
+			<text x="0" y="45" style="font-family: CN2; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,90) scale(1,-1)">征信旧标签</text>
+			<rect x="96.0" y="45" width="232.87831617201698" height="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,38%,46%); fill-rule: evenodd;"/>
+			<rect x="328.878316172017" y="45" width="85.79727437916415" height="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,92%,93%); fill-rule: evenodd;"/>
+			<text x="438.67559055118113" y="45" style="font-family: CN2B; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,90) scale(1,-1)">76/104</text>
+			<text x="0" y="28" style="font-family: CN2; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,56) scale(1,-1)">征信新标签</text>
+			<rect x="96.0" y="28" width="229.81412780133257" height="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,92%,93%); fill-rule: evenodd;"/>
+			<rect x="325.8141278013326" y="28" width="88.86146274984856" height="9" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,38%,46%); fill-rule: evenodd;"/>
+			<text x="438.67559055118113" y="28" style="font-family: CN2B; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,56) scale(1,-1)">29/104</text>
+			<rect x="325.51412780133256" y="27" width="3.6641883706844283" height="28" style="stroke: rgb(55%,28%,12%); stroke-linecap: butt; stroke-width: 0.9; fill: none; fill-rule: evenodd;"/>
+			<path d="M 327.346222,27 L 327.346222,21 Z" style="stroke: rgb(55%,28%,12%); stroke-linecap: butt; stroke-width: 0.75;"/>
+			<text x="96" y="7" style="font-family: CN2; font-size: 10px;fill: rgb(55%,28%,12%); stroke:none;" transform="translate(0,14) scale(1,-1)">2023年8月两标签并存，旧标签 77,311 条，新标签 20,736 条。</text>
+		</g>
+	</g>
+</svg>

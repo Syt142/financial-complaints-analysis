@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="469.67559055118113" height="93" preserveAspectRatio="xMinYMin meet" viewBox="0 0 469 93" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="469.67559055118113" height="93"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-93)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="4.696755905511812" y="80" style="font-family: CN2B; font-size: 10px;fill: rgb(17%,38%,46%); stroke:none;" transform="translate(0,160) scale(1,-1)">读取每条投诉记录</text>
+			<text x="154.99294488188977" y="80" style="font-family: CN2B; font-size: 10px;fill: rgb(17%,38%,46%); stroke:none;" transform="translate(0,160) scale(1,-1)">取 UTC 收件年月与产品原标签</text>
+			<text x="366.3469606299213" y="80" style="font-family: CN2B; font-size: 10px;fill: rgb(17%,38%,46%); stroke:none;" transform="translate(0,160) scale(1,-1)">按两列分组计数</text>
+			<path d="M 119.160787,84 L 134.160787,84 Z" style="stroke: rgb(17%,38%,46%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="136.1608 84, 131.6608 86.5, 131.6608 81.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,38%,46%); fill-rule: evenodd;"/>
+			<path d="M 328.166425,84 L 343.166425,84 Z" style="stroke: rgb(17%,38%,46%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="345.1664 84, 340.6664 86.5, 340.6664 81.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,38%,46%); fill-rule: evenodd;"/>
+			<path d="M 0,72 L 469.675591,72 Z" style="stroke: rgb(9%,18%,22%); stroke-linecap: butt; stroke-width: 0.85;"/>
+			<text x="4" y="57" style="font-family: CN2B; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,114) scale(1,-1)">产品（单位：条投诉记录）</text>
+			<text x="231.428062992126" y="57" style="font-family: CN2B; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,114) scale(1,-1)">2024-05</text>
+			<text x="320.6664251968504" y="57" style="font-family: CN2B; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,114) scale(1,-1)">2024-06</text>
+			<text x="409.9047874015748" y="57" style="font-family: CN2B; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,114) scale(1,-1)">2024-07</text>
+			<path d="M 0,52 L 469.675591,52 Z" style="stroke: rgb(67%,72%,74%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="4" y="36" style="font-family: CN2; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,72) scale(1,-1)">车辆贷款或租赁</text>
+			<text x="236.428062992126" y="36" style="font-family: CN2; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,72) scale(1,-1)">1,050</text>
+			<rect x="318.1664251968504" y="33" width="40.0" height="15" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,92%,93%); fill-rule: evenodd;"/>
+			<text x="330.6664251968504" y="36" style="font-family: CN2B; font-size: 10px;fill: rgb(17%,38%,46%); stroke:none;" transform="translate(0,72) scale(1,-1)">946</text>
+			<text x="414.9047874015748" y="36" style="font-family: CN2; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,72) scale(1,-1)">1,025</text>
+			<text x="4" y="18" style="font-family: CN2; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,36) scale(1,-1)">房贷</text>
+			<text x="236.428062992126" y="18" style="font-family: CN2; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,36) scale(1,-1)">1,713</text>
+			<text x="325.6664251968504" y="18" style="font-family: CN2; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,36) scale(1,-1)">1,575</text>
+			<text x="414.9047874015748" y="18" style="font-family: CN2; font-size: 10px;fill: rgb(9%,18%,22%); stroke:none;" transform="translate(0,36) scale(1,-1)">1,737</text>
+			<path d="M 0,11 L 469.675591,11 Z" style="stroke: rgb(9%,18%,22%); stroke-linecap: butt; stroke-width: 0.85;"/>
+		</g>
+	</g>
+</svg>
