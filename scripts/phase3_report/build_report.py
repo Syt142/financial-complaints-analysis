@@ -263,8 +263,10 @@ def write_article(a,args):
     p("　　".join(f"{name}（{n}）" for name,n in zip(authors,args.student_ids)) if args.student_ids
       else "　　".join(authors),a.by)
     p("阶段三　比较建模研究　　"+args.date,a.by)
-    p(f'项目仓库　<link href="{a.repo}">{a.repo}</link><br/>提交标签　<link href="{a.repo}/tree/phase-3-submission" color="#24546B">phase-3-submission</link>　　预先冻结的实验代码　'
-      f'<link href="{a.repo}/tree/{a.version}">{a.version}</link>',a.note)
+    p(f'项目仓库　<link href="{a.repo}">{a.repo}</link><br/>'
+      f'方法与选型规则冻结于 <link href="{a.repo}/tree/{a.version}" color="#24546B">{a.version[:7]}</link>。'
+      f'实验结果与核验文件见标签 <link href="{a.repo}/tree/phase-3-submission" color="#24546B">phase-3-submission</link>'
+      f'（<link href="{a.repo}/tree/ab3a92762236ed4527860c3855ad31bf338e8f00/evidence_phase3" color="#24546B">ab3a927</link>）。',a.note)
     p(f"<b>摘　要　</b>为在固定复核名额下识别金融产品的月度投诉增长，我们将1,654.54万条投诉按产品原标签和收件月份汇总，选取六类产品连续104个月的624条观测。"
       f"我们比较{NAMES['mad']}（中位数绝对偏差）、上年同月增长和孤立森林三种方法，在相同位置注入四档增长，并考察原始名单中的连续月份。验证期依照事先确定的规则选择{winning}。"
       f"注入25%增长时，该方法在验证期和2025年保留测试期的检出率分别为{val_rate}和{test_rate}。研究衡量的是固定预算下的模拟检出能力；真实增长的成因仍需人工判断。",a.note)
