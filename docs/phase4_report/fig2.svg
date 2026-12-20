@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="477.27559055118115" height="123" preserveAspectRatio="xMinYMin meet" viewBox="0 0 477 123" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="477.27559055118115" height="123"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-123)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0.0" y="54" width="107.31889763779529" height="63" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="26.159448818897644" y="100" style="font-family: CN2B; font-size: 11px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,200) scale(1,-1)">输入与校验</text>
+			<text x="7.159448818897637" y="82" style="font-family: CN2; font-size: 9.3px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,164) scale(1,-1)">汇总 CSV、月份、名额</text>
+			<text x="7.159448818897637" y="67" style="font-family: CN2; font-size: 9.3px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,134) scale(1,-1)">检查列、类型与重复键</text>
+			<path d="M 107.318898,86 L 119.318898,86 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="122.3189 86, 117.3189 89, 117.3189 83" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,40%,37%); fill-rule: evenodd;"/>
+			<rect x="123.31889763779529" y="54" width="107.31889763779529" height="63" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="143.97834645669292" y="100" style="font-family: CN2B; font-size: 11px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,200) scale(1,-1)">按标签建月历</text>
+			<text x="139.77834645669293" y="82" style="font-family: CN2; font-size: 9.3px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,164) scale(1,-1)">回看连续 12 个月</text>
+			<text x="135.12834645669292" y="67" style="font-family: CN2; font-size: 9.3px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,134) scale(1,-1)">核对缺口与完结标记</text>
+			<path d="M 230.637795,86 L 242.637795,86 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="245.6378 86, 240.6378 89, 240.6378 83" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,40%,37%); fill-rule: evenodd;"/>
+			<rect x="246.63779527559058" y="54" width="107.31889763779526" height="63" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(92%,96%,95%); fill-rule: evenodd;"/>
+			<text x="272.79724409448824" y="100" style="font-family: CN2B; font-size: 11px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,200) scale(1,-1)">评分与排序</text>
+			<text x="258.4472440944882" y="82" style="font-family: CN2; font-size: 9.3px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,164) scale(1,-1)">载入配置，滚动 MAD</text>
+			<text x="256.1222440944882" y="67" style="font-family: CN2; font-size: 9.3px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,134) scale(1,-1)">取正分前 K 名并归组</text>
+			<path d="M 353.956693,86 L 365.956693,86 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="368.9567 86, 363.9567 89, 363.9567 83" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,40%,37%); fill-rule: evenodd;"/>
+			<rect x="369.95669291338584" y="54" width="107.31889763779532" height="63" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="401.6161417322835" y="100" style="font-family: CN2B; font-size: 11px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,200) scale(1,-1)">人工复核</text>
+			<text x="381.7661417322835" y="82" style="font-family: CN2; font-size: 9.3px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,164) scale(1,-1)">浏览器展示月度依据</text>
+			<text x="377.1161417322835" y="67" style="font-family: CN2; font-size: 9.3px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,134) scale(1,-1)">CSV 导出原名单与组号</text>
+			<path d="M 53.659449,54 L 53.659449,43 Z" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="1.4094488188976442" y="32" style="font-family: CN2; font-size: 9.5px;fill: rgb(64%,29%,14%); stroke:none;" transform="translate(0,64) scale(1,-1)">无效文件 → 拒绝并定位</text>
+			<path d="M 176.978346,54 L 176.978346,43 Z" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="134.22834645669292" y="32" style="font-family: CN2; font-size: 9.5px;fill: rgb(64%,29%,14%); stroke:none;" transform="translate(0,64) scale(1,-1)">历史不全 → 待核查</text>
+			<path d="M 300.297244,54 L 300.297244,43 Z" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="252.79724409448824" y="32" style="font-family: CN2; font-size: 9.5px;fill: rgb(25%,35%,39%); stroke:none;" transform="translate(0,64) scale(1,-1)">内存计算 → 记录耗时</text>
+			<path d="M 423.616142,54 L 423.616142,43 Z" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="376.1161417322835" y="32" style="font-family: CN2; font-size: 9.5px;fill: rgb(25%,35%,39%); stroke:none;" transform="translate(0,64) scale(1,-1)">逐月追溯 → 人工判断</text>
+			<path d="M 0,24 L 477.275591,24 Z" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<text x="33.63779527559058" y="8" style="font-family: CN2; font-size: 10px;fill: rgb(25%,35%,39%); stroke:none;" transform="translate(0,16) scale(1,-1)">本机 HTTP 接口　　输入文件按次处理　　输出含输入指纹　　日志记录接口、状态码与耗时</text>
+		</g>
+	</g>
+</svg>

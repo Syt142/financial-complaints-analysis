@@ -4,6 +4,8 @@
 
 ## 阶段四 · 投诉复核台
 
+[阶段四论文（PDF）](docs/phase4_report/85263225孙永滔_85263224束琪遇_phase4_report.pdf) · [可编辑稿与配图](docs/phase4_report/报告4_可编辑稿.md) · [完整提交版本](https://github.com/Syt142/financial-complaints-analysis/tree/phase-4-submission)
+
 使用 Python 3.10 或以上版本。在 PyCharm 打开整个项目，选中 **阶段四：启动投诉复核台**，点击运行，浏览器会打开本机页面。也可以在项目根目录运行下列命令。应用和系统评估只使用标准库，压缩包内含演示所需的聚合数据。
 
 ```text
@@ -21,6 +23,8 @@ python scripts/run_phase4.py
 ```
 
 [接口、边界和复现说明](docs/phase4_protocol.md) · [运行日志](evidence_phase4/run_log.txt) · [逐项验收](evidence_phase4/tasks.csv) · [缺月对照](evidence_phase4/gaps.csv) · [运行配置](configs/phase4.json)
+
+重建论文可在装有 `requirements-report.txt` 依赖的 Windows Python 环境执行 `python scripts/build_phase4_report.py --output-dir results/phase4_paper`。默认读取已入库的实测记录和浏览器截图，使用 Windows 字体 SimSun、SimHei 和 Consolas。系统及原始运行记录的固定版本为 [609f8a9](https://github.com/Syt142/financial-complaints-analysis/tree/609f8a9493bf322eb4ed025616afdc1b9618a4e7)。
 
 ## 阶段三 · 三种方法的比较与模型选择
 
