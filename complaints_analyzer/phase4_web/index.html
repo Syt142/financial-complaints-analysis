@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>产品月复核 · 投诉复核台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="surface masthead">
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>投诉复核台</div>
+    <div class="utilities">
+      <span class="local">本机运行</span>
+      <button type="button" id="help"><span aria-hidden="true">?</span>使用说明</button>
+    </div>
+  </header>
+  <main>
+    <section class="overview" aria-label="复核概况">
+      <div>
+        <h1>产品月复核</h1>
+        <p id="summary" role="status">正在加载验证期样例…</p>
+      </div>
+      <div class="actions">
+        <input type="file" id="file" accept=".csv,text/csv" hidden>
+        <button id="import" type="button">导入 CSV</button>
+        <button id="export" type="button" class="primary" disabled>
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+          </svg>导出名单
+        </button>
+      </div>
+    </section>
+    <form id="filters" class="surface">
+      <label class="filter source">数据集
+        <select id="dataset">
+          <option value="validation">验证期样例</option>
+          <option value="test">保留期样例</option>
+          <optgroup label="构造案例">
+            <option value="normal">历史零波动</option>
+            <option value="missing">历史缺月</option>
+            <option value="renamed">产品改名</option>
+            <option value="incomplete">月份未完结</option>
+            <option value="duplicate">产品月重复</option>
+          </optgroup>
+        </select>
+      </label>
+      <div class="filter dates">
+        <span>起止月份</span>
+        <input id="start" type="month" aria-label="起始月份" required min="1901-01" max="9999-12" value="2023-01">
+        <span class="dash" aria-hidden="true">—</span>
+        <input id="end" type="month" aria-label="结束月份" required min="1901-01" max="9999-12" value="2024-12">
+      </div>
+      <label class="filter budget">复核名额
+        <input id="budget" type="number" required min="1" max="100" value="20" step="1">
+      </label>
+      <button class="primary" id="run" type="submit">重新分析</button>
+    </form>
+    <div id="message" role="alert" hidden></div>
+    <div id="workspace">
+      <section class="surface queue" aria-label="复核名单">
+        <h2>复核名单</h2>
+        <div class="tabs" role="group" aria-label="查看方式">
+          <button id="monthly" type="button" aria-pressed="true">按月</button>
+          <button id="grouped" type="button" aria-pressed="false">连续归组</button>
+          <button id="skipped" type="button" aria-pressed="false">待核查</button>
+        </div>
+        <div class="table-scroll">
+          <table aria-label="产品月列表">
+            <thead id="columns"></thead>
+            <tbody id="records"></tbody>
+          </table>
+          <p class="empty" id="empty" hidden></p>
+        </div>
+      </section>
+      <section class="surface detail" id="detail" aria-label="复核详情">
+        <button id="back" type="button">返回名单 ↑</button>
+        <p id="placeholder" class="empty">选择一条记录查看详情。</p>
+        <div id="inspector" hidden>
+          <div class="detail-title">
+            <h2 id="product"></h2>
+            <strong id="rank"></strong>
+          </div>
+          <p id="subtitle"></p>
+          <p id="reason" hidden></p>
+          <div id="evidence">
+            <svg id="chart" role="img" aria-label="近十三个月投诉量"></svg>
+            <dl class="stats">
+              <div><dt>本月投诉量</dt><dd id="count"></dd></div>
+              <div><dt>历史中位数</dt><dd id="baseline"></dd></div>
+              <div><dt>波动尺度</dt><dd id="scale"></dd></div>
+            </dl>
+            <div id="formula"></div>
+            <p id="zero" hidden>历史 MAD 为零，波动尺度取下限 1。请结合新增数量复核。</p>
+            <div class="sequence" id="sequence">
+              <span>连续入选月份</span>
+              <div id="months"></div>
+            </div>
+            <details id="history">
+              <summary>查看月度计数与得分依据</summary>
+              <p id="explanation"></p>
+              <dl id="values"></dl>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="manual" aria-labelledby="manual-title">
+    <form method="dialog"><h2 id="manual-title">使用说明</h2><button aria-label="关闭说明">×</button></form>
+    <h3>准备产品月数据</h3>
+    <p>导入 UTF-8 CSV，每个产品每月一行，最多 2 MiB、50,000 行、100 类产品。只需汇总计数，请勿添加投诉原文或个人信息。数据由本机处理。</p>
+    <p><code>month</code> 填 YYYY-MM，<code>product</code> 保留产品原标签，<code>count</code> 填最多九位的非负整数。缺月请核查原始记录，确实为零时填 0。可选列 <code>split</code> 仅作来源标记。</p>
+    <p>只导入已完结月份，或在 <code>complete</code> 列中标注完整月为 1、未完结月为 0。省略该列时默认所有月份均已完结。</p>
+    <div class="examples"><a href="/samples/normal.csv" download>下载示例 CSV</a><a href="/samples/panel.csv" download>下载六类产品月表</a></div>
+    <h3>复核与导出</h3>
+    <p>选择不超过 36 个月的复核区间和 1 至 100 个名额，点“重新分析”。导入文件沿用当前设置。每个产品需提供起始月之前连续 12 个月的记录。新标签独立累计历史；缺月、未完结或历史不足的记录请在“待核查”中查看原因。</p>
+    <p>同一产品按历史中位数计算偏差。波动尺度取 1 与 1.4826 × MAD 中的较大值，MAD 为历史计数与中位数之差的绝对值的中位数。正向偏差除以波动尺度得到得分，持平或下降计 0 分。</p>
+    <p>在整个区间内按正分从高到低选取，平分时按月份、产品原名排序。连续归组只合并同一产品相邻的入选月份，组内可切换月份。导出始终保留全部入选月和组号。</p>
+    <p>排名仅用于分配人工核查顺序。连续月份可能有不同成因，不能据此推断企业责任或消费者风险。</p>
+  </dialog>
+</body>
+</html>

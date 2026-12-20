@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "model": "mad",
+  "window": 12,
+  "scale_floor": 1.0,
+  "mad_multiplier": 1.4826,
+  "max_bytes": 2097152,
+  "max_records": 50000,
+  "max_products": 100,
+  "max_months": 36,
+  "max_budget": 100
+}

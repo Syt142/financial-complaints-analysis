@@ -1,0 +1,19 @@
+{
+  "browser": "159.0.4402.72",
+  "viewports": [
+    "1360x850",
+    "390x844"
+  ],
+  "cases": [
+    "Validation: 20 rows, 13 points, six adjacent months",
+    "Grouped: 10 groups, February detail, export retains 20 months",
+    "Changed budget invalidates prior output and returns 5",
+    "Holdout: 10 selected months and 6 groups",
+    "Gap identifies 2023-06, export disabled",
+    "Rename and incomplete months abstain",
+    "Duplicate rejected, corrected sample gives 30",
+    "Fresh uploaded CSV changes last count to 137 and score to 37",
+    "Help opens, mobile detail has no page overflow"
+  ],
+  "faults": []
+}

@@ -1,0 +1,17 @@
+﻿split,product,start,end,group_id,months
+validation,Checking or savings account,2023-01,2023-01,1,1
+validation,Debt collection,2023-03,2023-03,2,1
+validation,Debt collection,2024-01,2024-06,3,6
+validation,"Money transfer, virtual currency, or money service",2024-03,2024-03,4,1
+validation,"Money transfer, virtual currency, or money service",2024-08,2024-08,5,1
+validation,"Money transfer, virtual currency, or money service",2024-12,2024-12,6,1
+validation,Mortgage,2023-01,2023-01,7,1
+validation,Student loan,2023-09,2024-01,8,5
+validation,Vehicle loan or lease,2023-01,2023-02,9,2
+validation,Vehicle loan or lease,2024-03,2024-03,10,1
+test,Checking or savings account,2025-01,2025-01,1,1
+test,"Money transfer, virtual currency, or money service",2025-01,2025-05,2,5
+test,Mortgage,2025-01,2025-01,3,1
+test,Mortgage,2025-07,2025-07,4,1
+test,Student loan,2025-03,2025-03,5,1
+test,Vehicle loan or lease,2025-01,2025-01,6,1

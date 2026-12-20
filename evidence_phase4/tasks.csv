@@ -1,0 +1,17 @@
+﻿case,category,expected,observed,passed
+validation,valid,export=20,export=20,True
+test,valid,export=10,export=10,True
+zero_mad,valid,score=30,score=30,True
+changed_count,valid,score=37,score=37,True
+reordered,valid,score=30,score=30,True
+no_increase,valid,score=0,score=0,True
+missing,abstain,missing_history,missing_history,True
+incomplete,abstain,incomplete_month,incomplete_month,True
+renamed,abstain,insufficient_history|missing_month,insufficient_history|missing_month,True
+negative,reject,400/400,400/400,True
+month_13,reject,400/400,400/400,True
+unexpected_column,reject,400/400,400/400,True
+reversed_period,reject,400/400,400/400,True
+zero_budget,reject,400/400,400/400,True
+duplicate,reject,400/400,400/400,True
+corrected_duplicate,recovery,score=30,score=30,True

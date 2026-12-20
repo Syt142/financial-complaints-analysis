@@ -1,0 +1,60 @@
+{
+  "python": "3.14.5",
+  "platform": "Windows-11-10.0.22621-SP0",
+  "panel_sha256": "276f062efe9961cba10b2779bd256ab4e7bd41dd67132f277909d1e1357b6e8b",
+  "config_sha256": "cd413d7de4861c7389bac19d13b8bff6041ef782dcbf012c3d75db3e0ca01c35",
+  "checks": {
+    "valid": {
+      "passed": 6,
+      "total": 6
+    },
+    "abstain": {
+      "passed": 3,
+      "total": 3
+    },
+    "reject": {
+      "passed": 6,
+      "total": 6
+    },
+    "recovery": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "comparison": {
+    "validation": {
+      "scored": 144,
+      "selected": 20,
+      "groups": 10,
+      "reduction": 10,
+      "score_matches": 144,
+      "phase2_matches": 20,
+      "exported": 20
+    },
+    "test": {
+      "scored": 72,
+      "selected": 10,
+      "groups": 6,
+      "reduction": 4,
+      "score_matches": 72,
+      "phase2_matches": null,
+      "exported": 10
+    }
+  },
+  "latency": {
+    "validation": {
+      "repeats": 30,
+      "p50_ms": 7.0332,
+      "p95_ms": 43.2358,
+      "peak_kib": 772.9541015625
+    },
+    "test": {
+      "repeats": 30,
+      "p50_ms": 5.9489,
+      "p95_ms": 31.8994,
+      "peak_kib": 634.509765625
+    }
+  },
+  "timing_scope": "Loopback HTTP analyze + export including JSON/CSV parsing, warm, serial; nearest rank",
+  "memory_scope": "One separate workflow per split, Python traced allocations in client + server, not process RSS"
+}

@@ -1,0 +1,385 @@
+"use strict";
+
+const $ = id => document.getElementById(id);
+const formatter = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 4 });
+const format = n => formatter.format(n);
+const products = new Map([
+  ["Debt collection", "债务催收"],
+  ["Checking or savings account", "支票或储蓄账户"],
+  ["Student loan", "学生贷款"],
+  ["Mortgage", "房贷"],
+  ["Vehicle loan or lease", "车辆贷款或租赁"],
+  ["Money transfer, virtual currency, or money service", "汇款与货币服务"],
+]);
+const label = name => products.get(name) || name;
+const reasonLabels = {
+  missing_month: "缺少当月记录", incomplete_month: "当月未完结",
+  insufficient_history: "历史不足", missing_history: "历史缺月",
+  incomplete_history: "历史月未完结",
+};
+const columns = {
+  monthly: ["排名", "产品", "月份", "投诉量", "得分"],
+  grouped: ["首位", "产品", "入选区间", "月数", "最高分"],
+  skipped: ["产品", "月份", "核查原因"],
+};
+let upload;
+let current;
+let controller;
+let view = "monthly";
+let selectedRow;
+
+function element(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+
+function populateOptions() {
+  const key = $("dataset").value;
+  if (key === "upload") return;
+  const defaults = {
+    validation: ["2023-01", "2024-12", 20],
+    test: ["2025-01", "2025-12", 10],
+  };
+  const [start, end, budget] = defaults[key] || ["2024-01", "2024-01", 1];
+  $("start").value = start;
+  $("end").value = end;
+  $("budget").value = budget;
+}
+
+function invalidate(note) {
+  controller?.abort();
+  current = null;
+  selectedRow = null;
+  $("summary").textContent = note;
+  $("export").disabled = true;
+  $("run").disabled = false;
+  $("message").hidden = true;
+  $("columns").replaceChildren();
+  $("records").replaceChildren();
+  $("empty").textContent = note;
+  $("empty").hidden = false;
+  $("inspector").hidden = true;
+  $("chart").replaceChildren();
+  $("months").replaceChildren();
+  $("values").replaceChildren();
+  for (const id of ["product", "rank", "subtitle", "reason", "count", "baseline", "scale", "formula", "explanation"]) {
+    $(id).textContent = "";
+  }
+  $("placeholder").hidden = false;
+  $("placeholder").textContent = "分析完成后，可在这里查看入选原因。";
+  $("monthly").textContent = "按月";
+  $("grouped").textContent = "连续归组";
+  $("skipped").textContent = "待核查";
+  for (const id of Object.keys(columns)) $(id).disabled = true;
+}
+
+function showError(message) {
+  $("message").textContent = message;
+  $("message").hidden = false;
+}
+
+async function readSource(signal) {
+  const key = $("dataset").value;
+  if (key === "upload") {
+    if (upload.size > 2 * 1024 * 1024) throw new Error("文件超过 2 MiB，请导入汇总后的产品月 CSV。");
+    return upload.arrayBuffer();
+  }
+  const sample = ["validation", "test"].includes(key) ? "panel" : key;
+  const response = await fetch("/samples/" + sample + ".csv", { signal });
+  if (!response.ok) throw new Error("样例读取失败，请检查本地样例文件。");
+  return response.arrayBuffer();
+}
+
+async function request(action, body, params, signal) {
+  const response = await fetch("/api/" + action + "?" + params, {
+    method: "POST", headers: { "Content-Type": "text/csv" }, body, signal,
+  });
+  if (!response.ok) {
+    const error = await response.json();
+    throw new Error(error.error || "请求失败，请核对文件及复核区间。");
+  }
+  return response;
+}
+
+async function analyze() {
+  invalidate("正在计算各产品月得分…");
+  const params = new URLSearchParams({
+    start: $("start").value, end: $("end").value, budget: $("budget").value,
+  });
+  controller = new AbortController();
+  const { signal } = controller;
+  $("run").disabled = true;
+  try {
+    const body = await readSource(signal);
+    const response = await request("analyze", body, params, signal);
+    const report = await response.json();
+    if (signal.aborted) return;
+    const selected = report.rows.filter(r => r.selected);
+    const groups = new Map();
+    for (const row of selected) {
+      if (!groups.has(row.group_id)) groups.set(row.group_id, []);
+      groups.get(row.group_id).push(row);
+    }
+    for (const members of groups.values()) {
+      members.sort((a, b) => a.month.localeCompare(b.month));
+    }
+    current = { body, params, report, selected, groups };
+    const { summary, start, end } = report;
+    const range = start === end ? start : start + " — " + end;
+    $("summary").replaceChildren(
+      element("span", range.replaceAll("-", ".")),
+      element("span", summary.products + " 类产品"),
+      element("span", summary.scored + " 个产品月已评分"),
+    );
+    $("export").disabled = !selected.length;
+    $("monthly").textContent = "按月 " + selected.length;
+    $("grouped").textContent = "连续归组 " + groups.size;
+    $("skipped").textContent = "待核查 " + report.skipped.length;
+    for (const id of Object.keys(columns)) $(id).disabled = false;
+    showList(!selected.length && report.skipped.length ? "skipped" : "monthly");
+  } catch (error) {
+    if (signal.aborted) return;
+    invalidate("本次分析未完成");
+    showError(error instanceof TypeError ? "连接失败，请检查本机服务后重新分析。" : error.message);
+    $("empty").textContent = "请修正输入或选择其他样例。";
+  } finally {
+    if (!signal.aborted) $("run").disabled = false;
+  }
+}
+
+async function exportRows() {
+  const snapshot = current;
+  if (!snapshot?.selected.length) return;
+  const { signal } = controller;
+  $("export").disabled = true;
+  $("message").hidden = true;
+  try {
+    const response = await request("export", snapshot.body, snapshot.params, signal);
+    const blob = await response.blob();
+    if (signal.aborted) return;
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "复核名单_" + snapshot.report.start + "_" + snapshot.report.end + ".csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  } catch (error) {
+    if (!signal.aborted) showError("名单导出失败，请检查本机服务后重试。");
+  } finally {
+    if (!signal.aborted) $("export").disabled = false;
+  }
+}
+
+function summaryCells(row) {
+  if (view === "skipped") return [label(row.product), row.month, reasonLabels[row.code] || row.reason];
+  if (view === "grouped") {
+    const group = current.groups.get(row.group_id);
+    const span = group.length === 1 ? row.month : group[0].month + " 至 " + group.at(-1).month;
+    return [row.rank, label(row.product), span, group.length, row.score.toFixed(2)];
+  }
+  return [row.rank, label(row.product), row.month, format(row.count), row.score.toFixed(2)];
+}
+
+function showList(nextView) {
+  if (!current) return;
+  view = nextView;
+  for (const id of Object.keys(columns)) $(id).setAttribute("aria-pressed", String(view === id));
+  const header = document.createElement("tr");
+  for (const title of columns[view]) header.append(element("th", title));
+  $("columns").replaceChildren(header);
+  $("records").closest("table").className = view;
+  let entries = current.selected;
+  if (view === "skipped") entries = current.report.skipped;
+  if (view === "grouped") {
+    const seen = new Set();
+    entries = current.selected.filter(row => {
+      if (seen.has(row.group_id)) return false;
+      seen.add(row.group_id);
+      return true;
+    });
+  }
+  const rows = document.createDocumentFragment();
+  for (const row of entries) {
+    const tr = document.createElement("tr");
+    const values = summaryCells(row);
+    const productIndex = view === "skipped" ? 0 : 1;
+    values.forEach((value, index) => {
+      const cell = element("td", value);
+      if (index === productIndex) {
+        const choose = element("button", value);
+        choose.type = "button";
+        choose.title = row.product;
+        choose.setAttribute("aria-label", value + " " + row.month + " 查看详情");
+        cell.replaceChildren(choose);
+      }
+      tr.append(cell);
+    });
+    tr.addEventListener("click", () => {
+      showDetail(row, tr);
+      if (window.matchMedia("(max-width: 950px)").matches) $("detail").scrollIntoView();
+    });
+    rows.append(tr);
+  }
+  $("records").replaceChildren(rows);
+  $("records").closest(".table-scroll").scrollTop = 0;
+  $("empty").hidden = Boolean(entries.length);
+  $("placeholder").hidden = Boolean(entries.length);
+  $("inspector").hidden = !entries.length;
+  if (entries.length) {
+    const same = entries.findIndex(r => r === selectedRow || (view === "grouped" && r.group_id === selectedRow?.group_id));
+    const index = Math.max(0, same);
+    const target = $("records").children[index];
+    showDetail(same >= 0 ? selectedRow : entries[index], target);
+    if (index > 0) revealRow(target);
+  } else {
+    selectedRow = null;
+    $("empty").textContent = view === "skipped" ? "本次没有需要补查的产品月。" : "本次没有入选的产品月。";
+    $("placeholder").textContent = view === "skipped"
+      ? "可切换至按月或连续归组视图查看复核名单。"
+      : "仅得分大于零的产品月可入选。历史不全的记录请在待核查中查看。";
+  }
+}
+
+function revealRow(target) {
+  const box = target.closest(".table-scroll");
+  box.scrollTop += target.getBoundingClientRect().top - box.getBoundingClientRect().top - 50;
+}
+
+function datedCounts(row) {
+  const [year, month] = row.month.split("-").map(Number);
+  return [...row.history, row.count].map((value, index) => {
+    const ordinal = year * 12 + month - 13 + index;
+    const date = Math.floor(ordinal / 12) + "-" + String(ordinal % 12 + 1).padStart(2, "0");
+    return { date, value };
+  });
+}
+
+function drawChart() {
+  const row = selectedRow;
+  if (!row?.history || $("inspector").hidden) return;
+  const chart = $("chart");
+  const width = chart.clientWidth;
+  const height = chart.clientHeight;
+  if (!width || !height) return;
+  const values = datedCounts(row);
+  const peak = Math.max(...values.map(item => item.value));
+  const target = peak / 5;
+  const unit = 10 ** Math.floor(Math.log10(target));
+  const step = Math.max(1, Math.ceil(target / unit) * unit);
+  const top = Math.ceil(peak / step) * step;
+  const left = format(top).length * 7 + 15;
+  const right = width - 26;
+  const bottom = height - 27;
+  const x = i => left + (right - left) * i / 12;
+  const y = v => bottom - (bottom - 12) * v / top;
+  const svg = (tag, attributes, parent = chart) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    parent.append(node);
+    return node;
+  };
+  chart.replaceChildren();
+  chart.setAttribute("aria-label", "近十三个月投诉量，虚线为历史中位数 " + format(row.baseline) + "。各月数值见下方明细。");
+  const gradient = svg("linearGradient", { id: "wash", x1: 0, y1: 0, x2: 0, y2: 1 }, svg("defs", {}));
+  svg("stop", { offset: "0%", "stop-color": "#a4e3d2", "stop-opacity": .78 }, gradient);
+  svg("stop", { offset: "100%", "stop-color": "#dcf6ef", "stop-opacity": .32 }, gradient);
+  const points = values.map((item, i) => x(i) + "," + y(item.value)).join(" ");
+  svg("polygon", { points: left + "," + bottom + " " + points + " " + right + "," + bottom, fill: "url(#wash)" });
+  svg("polyline", { points: left + ",12 " + left + "," + bottom + " " + right + "," + bottom, fill: "none", stroke: "#84909b" });
+  for (let value = 0; value <= top; value += step) {
+    svg("line", { x1: left - 4, x2: left, y1: y(value), y2: y(value), stroke: "#84909b" });
+    svg("text", { x: left - 9, y: y(value) + 4, "text-anchor": "end" }).textContent = format(value);
+  }
+  const ticks = width >= 510 ? 2 : width >= 360 ? 3 : 6;
+  values.forEach((item, i) => {
+    if (i % ticks === 0) {
+      svg("line", { x1: x(i), x2: x(i), y1: bottom, y2: bottom + 4, stroke: "#84909b" });
+      svg("text", { x: x(i), y: bottom + 20, "text-anchor": "middle" }).textContent = item.date;
+    }
+  });
+  svg("line", { x1: left, x2: right, y1: y(row.baseline), y2: y(row.baseline),
+    stroke: "#788691", "stroke-dasharray": "5 4" });
+  svg("polyline", { points, stroke: "#006d60", "stroke-width": 2.2, fill: "none" });
+  values.forEach((item, i) => {
+    const point = svg("circle", { cx: x(i), cy: y(item.value), r: i === 12 ? 5 : 3.6,
+      fill: i === 12 ? "#006d60" : "#fff", stroke: "#006d60", "stroke-width": 1.6 });
+    svg("title", {}, point).textContent = item.date + " · " + format(item.value) + " 条";
+  });
+}
+
+function showDetail(row, tr) {
+  selectedRow = row;
+  $("records").querySelector(".active")?.classList.remove("active");
+  tr.classList.add("active");
+  const [year, month] = row.month.split("-");
+  $("product").textContent = label(row.product);
+  $("subtitle").textContent = year + " 年 " + Number(month) + " 月" +
+    (products.has(row.product) ? "　·　" + row.product : "");
+  $("rank").textContent = row.reason ? "待核查" : "排名 " + row.rank;
+  $("reason").hidden = !row.reason;
+  $("evidence").hidden = Boolean(row.reason);
+  $("detail").scrollTop = 0;
+  if (row.reason) {
+    $("reason").textContent = row.reason;
+    return;
+  }
+  for (const key of ["count", "baseline", "scale"]) $(key).textContent = format(row[key]);
+  $("formula").textContent = "（" + format(row.count) + " − " + format(row.baseline) +
+    "）÷ " + format(row.scale) + " ≈ " + row.score.toFixed(2);
+  $("zero").hidden = !row.zero_mad;
+  $("history").open = false;
+  $("explanation").textContent = "虚线为前 12 个月的中位数。MAD 为 " + format(row.mad) +
+    "，波动尺度取 1 与 1.4826 × MAD 中的较大值。得分按完整精度排序。";
+  const values = datedCounts(row).map(item => {
+    const pair = document.createElement("div");
+    pair.append(element("dt", item.date), element("dd", format(item.value)));
+    return pair;
+  });
+  $("values").replaceChildren(...values);
+  const group = current.groups.get(row.group_id);
+  $("sequence").hidden = group.length < 2;
+  const sameYear = group.every(item => item.month.startsWith(year));
+  const chips = group.map(item => {
+    const button = element("button", sameYear ? Number(item.month.slice(5)) + "月" : item.month);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(item === row));
+    button.addEventListener("click", () => {
+      const target = view === "grouped" ? tr : $("records").children[current.selected.indexOf(item)];
+      showDetail(item, target);
+      revealRow(target);
+    });
+    return button;
+  });
+  $("months").replaceChildren(...chips);
+  drawChart();
+}
+
+$("filters").addEventListener("submit", event => {
+  event.preventDefault();
+  analyze();
+});
+for (const id of ["start", "end", "budget"]) {
+  $(id).addEventListener("input", () => invalidate("参数已修改，请重新分析。"));
+}
+$("dataset").addEventListener("change", () => {
+  populateOptions();
+  analyze();
+});
+$("import").addEventListener("click", () => $("file").click());
+$("file").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  upload = file;
+  $("file").value = "";
+  $("dataset").querySelector('[value="upload"]')?.remove();
+  $("dataset").add(new Option(file.name, "upload"));
+  $("dataset").value = "upload";
+  analyze();
+});
+$("export").addEventListener("click", exportRows);
+$("help").addEventListener("click", () => $("manual").showModal());
+$("back").addEventListener("click", () => $("workspace").scrollIntoView());
+for (const id of Object.keys(columns)) $(id).addEventListener("click", () => showList(id));
+new ResizeObserver(drawChart).observe($("chart"));
+populateOptions();
+analyze();
