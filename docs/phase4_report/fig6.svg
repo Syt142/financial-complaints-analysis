@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="477.27559055118115" height="86" preserveAspectRatio="xMinYMin meet" viewBox="0 0 477 86" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="477.27559055118115" height="86"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-86)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="37" width="85.17475940507437" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(25%,35%,39%); fill-rule: evenodd;"/>
+			<text x="18.087379702537184" y="69" style="font-family: CN2B; font-size: 10px;fill: rgb(25%,35%,39%); stroke:none;" transform="translate(0,138) scale(1,-1)">两者均不变</text>
+			<text x="32.087379702537184" y="44" style="font-family: CN2B; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,88) scale(1,-1)">13轮</text>
+			<text x="29.962379702537184" y="20" style="font-family: CN2; font-size: 10.5px;fill: rgb(25%,35%,39%); stroke:none;" transform="translate(0,40) scale(1,-1)">18.1%</text>
+			<text x="21.03737970253718" y="5" style="font-family: CN2; font-size: 9.8px;fill: rgb(25%,35%,39%); stroke:none;" transform="translate(0,10) scale(1,-1)">改动0项次</text>
+			<rect x="86.17475940507437" y="37" width="264.1531058617673" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,40%,37%); fill-rule: evenodd;"/>
+			<text x="173.751312335958" y="69" style="font-family: CN2B; font-size: 10px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,138) scale(1,-1)">得分改变，名单不变</text>
+			<text x="207.751312335958" y="44" style="font-family: CN2B; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,88) scale(1,-1)">40轮</text>
+			<text x="205.626312335958" y="20" style="font-family: CN2; font-size: 10.5px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,40) scale(1,-1)">55.6%</text>
+			<text x="191.80131233595802" y="5" style="font-family: CN2; font-size: 9.8px;fill: rgb(25%,35%,39%); stroke:none;" transform="translate(0,10) scale(1,-1)">改动150项次</text>
+			<rect x="351.3278652668417" y="37" width="124.94772528433947" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,29%,14%); fill-rule: evenodd;"/>
+			<text x="389.30172790901145" y="69" style="font-family: CN2B; font-size: 10px;fill: rgb(64%,29%,14%); stroke:none;" transform="translate(0,138) scale(1,-1)">两者均改变</text>
+			<text x="403.30172790901145" y="44" style="font-family: CN2B; font-size: 11px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,88) scale(1,-1)">19轮</text>
+			<text x="401.17672790901145" y="20" style="font-family: CN2; font-size: 10.5px;fill: rgb(64%,29%,14%); stroke:none;" transform="translate(0,40) scale(1,-1)">26.4%</text>
+			<text x="387.35172790901146" y="5" style="font-family: CN2; font-size: 9.8px;fill: rgb(25%,35%,39%); stroke:none;" transform="translate(0,10) scale(1,-1)">改动103项次</text>
+		</g>
+	</g>
+</svg>

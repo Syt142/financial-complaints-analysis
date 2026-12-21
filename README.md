@@ -4,7 +4,9 @@
 
 ## 阶段四 · 投诉复核台
 
-[阶段四论文（PDF）](docs/phase4_report/85263225孙永滔_85263224束琪遇_phase4_report.pdf) · [可编辑稿与配图](docs/phase4_report/报告4_可编辑稿.md) · [初版存档](https://github.com/Syt142/financial-complaints-analysis/tree/phase-4-submission)
+[阶段四论文（PDF）](docs/phase4_report/85263225孙永滔_85263224束琪遇_phase4_report.pdf) · [可编辑稿与配图](docs/phase4_report/报告4_可编辑稿.md) · [修订版提交](https://github.com/Syt142/financial-complaints-analysis/tree/phase-4-submission-v2) · [初版存档](https://github.com/Syt142/financial-complaints-analysis/tree/phase-4-submission)
+
+本次修订在[规模实验方案](https://github.com/Syt142/financial-complaints-analysis/tree/cd00adca695827ed310800b7bbefdbccbb1d09c5)确定后实测。论文内代码和数据链接指向[系统与实测记录](https://github.com/Syt142/financial-complaints-analysis/tree/d42378a90fbe05fc92203049ba1a2143ce8e0e5b)，完整版标签另含本次修订的论文及生成脚本。
 
 使用 Python 3.10 或以上版本。在 PyCharm 打开整个项目，选中 **阶段四：启动投诉复核台**，点击运行，浏览器会打开本机页面。也可以在项目根目录运行下列命令。应用和系统评估只使用标准库，压缩包内含演示所需的聚合数据。
 
