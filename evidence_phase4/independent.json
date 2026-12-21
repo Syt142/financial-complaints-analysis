@@ -1,0 +1,27 @@
+{
+  "validation": {
+    "matches": 144,
+    "selected": 20,
+    "groups": 10
+  },
+  "test": {
+    "matches": 72,
+    "selected": 10,
+    "groups": 6
+  },
+  "gaps": {
+    "trials": 72,
+    "verified_perturbed_rankings": 144,
+    "abstained": 468,
+    "zero_changed_scores": 253
+  },
+  "mixed": {
+    "product": "Vehicle loan or lease",
+    "gap": "2022-02",
+    "original": "741",
+    "abstained": 2,
+    "guarded_replacements": 2,
+    "zero_replacements": 1,
+    "zero_changed_scores": 2
+  }
+}

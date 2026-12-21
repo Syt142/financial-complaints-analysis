@@ -21,21 +21,36 @@ ASSETS = {
     "/app.js": (WEB / "app.js", "text/javascript"),
     "/samples/panel.csv": (ROOT / "evidence_phase2/panel.csv", "text/csv"),
 }
-for sample in ("normal", "missing", "duplicate", "renamed", "incomplete"):
+for sample in ("normal", "missing", "duplicate", "renamed", "incomplete", "mixed"):
     ASSETS[f"/samples/{sample}.csv"] = (ROOT / f"data/phase4/{sample}.csv", "text/csv")
 
+CONTEXT_FIELDS = ("input_sha256", "review_start", "review_end", "budget", "scored",
+                  "selected", "skipped", "model_version")
 EXPORT_FIELDS = ("rank", "product", "month", "count", "baseline", "mad", "scale",
-                 "score", "group_id", "zero_mad", "input_sha256")
+                 "score", "group_id", "zero_mad", "history_start", "history_end") + CONTEXT_FIELDS
+PENDING_FIELDS = ("product", "month", "code", "reason") + CONTEXT_FIELDS
+
+
+def _download(result, fields, rows):
+    """Both lists carry the same scope, so a recipient can detect an incomplete handoff."""
+    summary = result["summary"]
+    context = dict(input_sha256=result["input_sha256"], model_version=result["model_version"],
+                   review_start=result["start"], review_end=result["end"], budget=result["budget"],
+                   scored=summary["scored"], selected=summary["selected"], skipped=summary["skipped"])
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=fields, extrasaction="ignore")
+    writer.writeheader()
+    for row in rows:
+        writer.writerow({**row, **context})
+    return buffer.getvalue().encode("utf-8-sig")
 
 
 def export_csv(result):
-    buffer = io.StringIO(newline="")
-    writer = csv.DictWriter(buffer, fieldnames=EXPORT_FIELDS, extrasaction="ignore")
-    writer.writeheader()
-    for row in result["rows"]:
-        if row["selected"]:
-            writer.writerow(dict(row, input_sha256=result["input_sha256"]))
-    return buffer.getvalue().encode("utf-8-sig")
+    return _download(result, EXPORT_FIELDS, (row for row in result["rows"] if row["selected"]))
+
+
+def pending_csv(result):
+    return _download(result, PENDING_FIELDS, result["skipped"])
 
 
 def parse_options(query):
@@ -67,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
                          "default-src 'self'; style-src 'self' 'unsafe-inline'; "
                          "img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'")
         if download:
-            self.send_header("Content-Disposition", 'attachment; filename="review.csv"')
+            self.send_header("Content-Disposition", f'attachment; filename="{download}"')
         self.end_headers()
         self.wfile.write(body)
 
@@ -103,7 +118,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.local_request():
             return
         target = urlsplit(self.path)
-        if target.path not in ("/api/analyze", "/api/export"):
+        if target.path not in ("/api/analyze", "/api/export", "/api/pending"):
             self.send_json(404, {"error": "找不到该接口。"})
             return
         started = time.perf_counter()
@@ -126,7 +141,9 @@ class Handler(BaseHTTPRequestHandler):
             result = analyze_csv(data, *options)
             status = 200
             if target.path == "/api/export":
-                self.send_bytes(200, export_csv(result), "text/csv", download=True)
+                self.send_bytes(200, export_csv(result), "text/csv", download="review.csv")
+            elif target.path == "/api/pending":
+                self.send_bytes(200, pending_csv(result), "text/csv", download="pending.csv")
             else:
                 self.send_json(200, result)
         except ValueError as exc:

@@ -38,6 +38,7 @@
           <option value="validation">验证期样例</option>
           <option value="test">保留期样例</option>
           <optgroup label="构造案例">
+            <option value="mixed">入选与待查并存</option>
             <option value="normal">历史零波动</option>
             <option value="missing">历史缺月</option>
             <option value="renamed">产品改名</option>
@@ -58,6 +59,17 @@
       <button class="primary" id="run" type="submit">重新分析</button>
     </form>
     <div id="message" role="alert" hidden></div>
+    <aside id="handoff" aria-label="待核查交接" hidden>
+      <div role="status">
+        <strong id="handoff-title"></strong>
+        <p id="handoff-note"></p>
+      </div>
+      <button id="pending" type="button" disabled>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+        </svg>导出待核查表
+      </button>
+    </aside>
     <div id="workspace">
       <section class="surface queue" aria-label="复核名单">
         <h2>复核名单</h2>
@@ -84,6 +96,11 @@
           </div>
           <p id="subtitle"></p>
           <p id="reason" hidden></p>
+          <div id="follow-up" hidden>
+            <h3>补查与交接</h3>
+            <p>核实原始月表，补正后重新导入。按产品和月份核对处理结果，再导出新名单。</p>
+            <p id="batch"></p>
+          </div>
           <div id="evidence">
             <svg id="chart" role="img" aria-label="近十三个月投诉量"></svg>
             <dl class="stats">
@@ -118,6 +135,7 @@
     <p>选择不超过 36 个月的复核区间和 1 至 100 个名额，点“重新分析”。导入文件沿用当前设置。每个产品需提供起始月之前连续 12 个月的记录。新标签独立累计历史；缺月、未完结或历史不足的记录请在“待核查”中查看原因。</p>
     <p>同一产品按历史中位数计算偏差。波动尺度取 1 与 1.4826 × MAD 中的较大值，MAD 为历史计数与中位数之差的绝对值的中位数。正向偏差除以波动尺度得到得分，持平或下降计 0 分。</p>
     <p>在整个区间内按正分从高到低选取，平分时按月份、产品原名排序。连续归组只合并同一产品相邻的入选月份，组内可切换月份。导出始终保留全部入选月和组号。</p>
+    <p>有待核查记录时，请单独导出待核查表。交接时比对两表的输入指纹、区间、名额和模型版本，确认名单中的 <code>skipped</code> 等于待核查表的行数。补正后用最新导出替换旧表。</p>
     <p>排名仅用于分配人工核查顺序。连续月份可能有不同成因，不能据此推断企业责任或消费者风险。</p>
   </dialog>
 </body>

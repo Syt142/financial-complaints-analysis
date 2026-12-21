@@ -1,0 +1,7 @@
+task,records,phase2_direct,phase4_direct
+count,20,20,20
+score,20,20,20
+history_start+history_end,20,20,20
+group_id,20,0,20
+skipped,20,0,20
+input_sha256,20,0,20

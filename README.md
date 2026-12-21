@@ -4,7 +4,7 @@
 
 ## 阶段四 · 投诉复核台
 
-[阶段四论文（PDF）](docs/phase4_report/85263225孙永滔_85263224束琪遇_phase4_report.pdf) · [可编辑稿与配图](docs/phase4_report/报告4_可编辑稿.md) · [完整提交版本](https://github.com/Syt142/financial-complaints-analysis/tree/phase-4-submission)
+[阶段四论文（PDF）](docs/phase4_report/85263225孙永滔_85263224束琪遇_phase4_report.pdf) · [可编辑稿与配图](docs/phase4_report/报告4_可编辑稿.md) · [初版存档](https://github.com/Syt142/financial-complaints-analysis/tree/phase-4-submission)
 
 使用 Python 3.10 或以上版本。在 PyCharm 打开整个项目，选中 **阶段四：启动投诉复核台**，点击运行，浏览器会打开本机页面。也可以在项目根目录运行下列命令。应用和系统评估只使用标准库，压缩包内含演示所需的聚合数据。
 
@@ -14,17 +14,23 @@ python -m complaints_analyzer.phase4_server
 
 1. 默认载入 2023–2024 年验证期，首行是 2024 年 4 月债务催收。点击“连续归组”，从 4 月切到 2 月，查看 8,772 条的计算依据。导出保留 20 行月度明细。
 2. 选择“历史零波动”，查看 100 增至 130 的得分。把 [normal.csv](data/phase4/normal.csv) 另存一份，把末行改成 137，导入后应得到 37 分。上传沿用当前起止月与名额，本例均用 2024-01，名额 1。
-3. 选择“历史缺月”查看缺失日期。选择“产品月重复”查看错误行，再切回正常样例恢复。按 Ctrl+C 或 PyCharm 停止按钮关闭服务。
+3. 选择“入选与待查并存”。去掉车辆贷款或租赁在 2022 年 2 月的一行后，142 个产品月可评分，仍有 20 条入选，另有 2 条待查。下载主名单及待核查表，检查两表的输入指纹、区间、名额和模型版本。补回该行的 741 条后重新导入，或直接上传[完整面板](evidence_phase2/panel.csv)。核对恢复的 144 个评分和原名单，待查应归零。
+4. 选择“产品月重复”查看错误行。用[重复样例](data/phase4/duplicate.csv)的副本上传，确认两项导出均停用，删除副本末行后以同名文件重传，核对下载分数 30。按 Ctrl+C 或 PyCharm 停止按钮关闭服务。
 
-**阶段四：系统测试与评估** 对应以下一键入口。它依次运行单元和集成测试、16 个 HTTP 场景、两期各 30 轮计时及 72 个缺月对照。成功结果写入 `results/phase4/`。实测时间随设备和系统负载变化。
+**阶段四：系统测试与评估** 对应以下一键入口。它依次运行全项目 75 项回归测试（阶段四 31 项）、18 个 HTTP 场景、两期各 30 轮计时、72 个缺月对照、独立复算及分规模实验。成功结果写入 `results/phase4/`。实测时间随设备和系统负载变化。浏览器走查单独运行，不与上述测试累加。
 
 ```text
 python scripts/run_phase4.py
+python scripts/verify_phase4.py results/phase4
 ```
+
+直接核查提交版记录可用 `python scripts/verify_phase4.py`，会从逐轮记录重算分位数，并核对缺月对照、交接清单和配置指纹。命令不会启动新实验。
 
 [接口、边界和复现说明](docs/phase4_protocol.md) · [运行日志](evidence_phase4/run_log.txt) · [逐项验收](evidence_phase4/tasks.csv) · [缺月对照](evidence_phase4/gaps.csv) · [运行配置](configs/phase4.json)
 
-重建论文可在装有 `requirements-report.txt` 依赖的 Windows Python 环境执行 `python scripts/build_phase4_report.py --output-dir results/phase4_paper`。默认读取已入库的实测记录和浏览器截图，使用 Windows 字体 SimSun、SimHei 和 Consolas。系统及原始运行记录的固定版本为 [609f8a9](https://github.com/Syt142/financial-complaints-analysis/tree/609f8a9493bf322eb4ed025616afdc1b9618a4e7)。
+[独立复算方法](docs/phase4_independent.md) · [交叉统计](evidence_phase4/gap_cross.csv) · [逐项对照](evidence_phase4/artifact_tasks.csv) · [规模实验方案](configs/phase4_scale.json) · [规模结果](evidence_phase4/scale.csv) · [浏览器记录](evidence_phase4/browser.json)
+
+可选的 12 项浏览器走查需 Node.js、可加载的 Playwright 和 Edge，执行 `python scripts/run_phase4_browser.py`。重建论文可在装有 `requirements-report.txt` 依赖的 Windows Python 环境执行 `python scripts/build_phase4_report.py --output-dir results/phase4_paper`。默认读取已入库的实测记录和浏览器截图，使用 Windows 字体 SimSun、SimHei 和 Consolas。
 
 ## 阶段三 · 三种方法的比较与模型选择
 

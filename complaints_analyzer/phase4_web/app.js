@@ -39,6 +39,7 @@ function populateOptions() {
   if (key === "upload") return;
   const defaults = {
     validation: ["2023-01", "2024-12", 20],
+    mixed: ["2023-01", "2024-12", 20],
     test: ["2025-01", "2025-12", 10],
   };
   const [start, end, budget] = defaults[key] || ["2024-01", "2024-01", 1];
@@ -53,6 +54,10 @@ function invalidate(note) {
   selectedRow = null;
   $("summary").textContent = note;
   $("export").disabled = true;
+  $("export").removeAttribute("aria-describedby");
+  $("pending").disabled = true;
+  $("handoff").hidden = true;
+  $("workspace").classList.remove("review-pending");
   $("run").disabled = false;
   $("message").hidden = true;
   $("columns").replaceChildren();
@@ -63,7 +68,8 @@ function invalidate(note) {
   $("chart").replaceChildren();
   $("months").replaceChildren();
   $("values").replaceChildren();
-  for (const id of ["product", "rank", "subtitle", "reason", "count", "baseline", "scale", "formula", "explanation"]) {
+  for (const id of ["product", "rank", "subtitle", "reason", "count", "baseline", "scale", "formula", "explanation",
+                    "batch", "handoff-title", "handoff-note"]) {
     $(id).textContent = "";
   }
   $("placeholder").hidden = false;
@@ -133,6 +139,15 @@ async function analyze() {
       element("span", summary.scored + " 个产品月已评分"),
     );
     $("export").disabled = !selected.length;
+    if (report.skipped.length) {
+      $("pending").disabled = false;
+      $("handoff").hidden = false;
+      $("handoff-title").textContent = selected.length + " 条入选，" + report.skipped.length + " 个产品月待核查";
+      $("handoff-note").textContent = selected.length
+        ? "复核名单不含待核查明细。交接时请一并导出待核查表，补正后重新分析。"
+        : "请导出待核查表，核实数据并补正后重新分析。";
+      $("export").setAttribute("aria-describedby", "handoff-note");
+    }
     $("monthly").textContent = "按月 " + selected.length;
     $("grouped").textContent = "连续归组 " + groups.size;
     $("skipped").textContent = "待核查 " + report.skipped.length;
@@ -148,25 +163,32 @@ async function analyze() {
   }
 }
 
-async function exportRows() {
+async function exportRows(action) {
   const snapshot = current;
-  if (!snapshot?.selected.length) return;
+  const pending = action === "pending";
+  if (!snapshot || !(pending ? snapshot.report.skipped : snapshot.selected).length) return;
   const { signal } = controller;
-  $("export").disabled = true;
+  const button = $(action);
+  button.disabled = true;
   $("message").hidden = true;
   try {
-    const response = await request("export", snapshot.body, snapshot.params, signal);
+    const response = await request(action, snapshot.body, snapshot.params, signal);
     const blob = await response.blob();
     if (signal.aborted) return;
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = "复核名单_" + snapshot.report.start + "_" + snapshot.report.end + ".csv";
+    const { start, end, budget, input_sha256 } = snapshot.report;
+    const prefix = pending ? "待核查表" : "复核名单";
+    link.download = [prefix, start, end, budget, input_sha256.slice(0, 12)].join("_") + ".csv";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    if (!pending && snapshot.report.skipped.length) {
+      $("handoff-note").textContent = "本次导出仅含入选记录，未含待核查明细。交接时请附上同批待核查表。";
+    }
   } catch (error) {
     if (!signal.aborted) showError("名单导出失败，请检查本机服务后重试。");
   } finally {
-    if (!signal.aborted) $("export").disabled = false;
+    if (!signal.aborted) button.disabled = false;
   }
 }
 
@@ -183,6 +205,7 @@ function summaryCells(row) {
 function showList(nextView) {
   if (!current) return;
   view = nextView;
+  $("workspace").classList.toggle("review-pending", view === "skipped");
   for (const id of Object.keys(columns)) $(id).setAttribute("aria-pressed", String(view === id));
   const header = document.createElement("tr");
   for (const title of columns[view]) header.append(element("th", title));
@@ -317,10 +340,13 @@ function showDetail(row, tr) {
     (products.has(row.product) ? "　·　" + row.product : "");
   $("rank").textContent = row.reason ? "待核查" : "排名 " + row.rank;
   $("reason").hidden = !row.reason;
+  $("follow-up").hidden = !row.reason;
   $("evidence").hidden = Boolean(row.reason);
   $("detail").scrollTop = 0;
   if (row.reason) {
     $("reason").textContent = row.reason;
+    const { model_version, input_sha256 } = current.report;
+    $("batch").textContent = "模型版本 " + model_version + "　·　输入指纹前 12 位 " + input_sha256.slice(0, 12);
     return;
   }
   for (const key of ["count", "baseline", "scale"]) $(key).textContent = format(row[key]);
@@ -376,7 +402,7 @@ $("file").addEventListener("change", event => {
   $("dataset").value = "upload";
   analyze();
 });
-$("export").addEventListener("click", exportRows);
+for (const action of ["export", "pending"]) $(action).addEventListener("click", () => exportRows(action));
 $("help").addEventListener("click", () => $("manual").showModal());
 $("back").addEventListener("click", () => $("workspace").scrollIntoView());
 for (const id of Object.keys(columns)) $(id).addEventListener("click", () => showList(id));

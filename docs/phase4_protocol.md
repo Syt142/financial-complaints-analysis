@@ -14,15 +14,22 @@
 
 文件用 UTF-8，可带 BOM。上限为 2 MiB、50,000 行数据、100 类产品。起始月最早 1901-01，一次可复核 1–36 个月，名额 1–100。上传文件时沿用当前参数。所选区间的每个月与文件中每个产品配对，包括所选月全无记录的情形。每个评分均需同一标签连续 12 个完整历史月。
 
-两个 POST 接口共用查询参数 `?start=2023-01&end=2024-12&budget=20`，请求体是原始 CSV 字节，Content-Type 为 text/csv。用终端可复查默认面板。
+三个 POST 接口共用查询参数 `?start=2023-01&end=2024-12&budget=20`，请求体是原始 CSV 字节，Content-Type 为 text/csv。用终端可复查默认面板。
 
 ```text
 curl.exe -H "Content-Type: text/csv" --data-binary "@evidence_phase2/panel.csv" "http://127.0.0.1:8765/api/analyze?start=2023-01&end=2024-12&budget=20"
 ```
 
 - `/api/analyze` 成功返回 HTTP 200 和 JSON。rows 含计数、12 月历史、中位数、MAD、实际尺度、分数、排名、入选标志和组号。skipped 列出暂缓的产品月与原因。summary 报告计数，input_sha256 用于核对原始输入字节。
-- `/api/export` 使用同一输入重新计算，输出带 BOM 的 CSV。每条入选记录保留原标签、月份、分数、组号和输入指纹。无入选行时接口只给表头，界面禁用导出。
+- `/api/export` 使用同一输入重新计算，输出带 BOM 的 CSV。每条入选记录保留原标签、月份、分数、参照起止月和组号。无入选行时接口只给表头，界面禁用该项导出。
+- `/api/pending` 也重算同一输入。只包含暂缓项，每行列出产品、目标月、首个阻塞原因代码与说明。补正后仍应检查是否有其他缺口。无待查行时接口只给表头，界面不提供该下载。
 - 无效文件或参数返回 HTTP 400 和 error 消息。历史不全的单元进入待核查队列，其余单元正常排序。新标签独立积累历史。区间内只选正分，平分依次按月份和原标签排序。先排名，再按原标签合并相邻入选月份，归组不补位。组号仅在一次请求内有效。
+
+## 缺月后的交接
+
+两张表的每一行都带有 input_sha256、review_start、review_end、budget、model_version、scored、selected 和 skipped。指纹只识别输入字节，不能替代对时间范围、名额和版本的核对。分析者核对 selected 与主表行数。skipped 大于零时还需随附等量待查行，接手者核对两表批次和数量，再请数据提供者核实源月。补正后以原区间和名额重新分析，逐项核对待查状态和名单变化，另存新版本并标明替代关系。系统不持久保存原始上传或自动分派任务，双方仍需确认交接。
+
+在 [混合样例](../data/phase4/mixed.csv) 中，选择 2023-01 至 2024-12 和 20 个名额。比较[主名单](../evidence_phase4/mixed_selected.csv)、[待核查表](../evidence_phase4/mixed_pending.csv)与[补正名单](../evidence_phase4/corrected_selected.csv)。重点看车辆贷款 2023 年 1 月与 2 月、汇款及货币服务 2024 年 10 月、支票或储蓄账户 2023 年 3 月。完整名次见[逐月变化](../evidence_phase4/mixed_case.csv)。
 
 ## 评估与演示
 
@@ -32,4 +39,8 @@ curl.exe -H "Content-Type: text/csv" --data-binary "@evidence_phase2/panel.csv" 
 
 在 [缺月实验](../scripts/phase4_gap_study.py) 中，每次只移除 2022 年某产品的一行，以完整表的验证期前 20 名为参照。两种干预分别是保留缺口和模拟误填零。输出中 replacements 表示原名单退出数，abstained 表示依赖该行的窗口数。同一产品月可跨轮重复出现。输出属于数据扰动敏感性，无法代替真实风险标签。
 
-浏览器自动走查是独立的可选步骤，需要 Node.js、Playwright（实测 1.62.1）和 Microsoft Edge。在能解析 playwright 包的环境运行 `node scripts/check_phase4_ui.cjs 8765`，端口与已启动的服务一致。输出写入 results/phase4_browser。手动演示路线见 [README](../README.md)。[走查记录](../evidence_phase4/browser.json) 覆盖两个视口下的典型操作，未开展真人计时研究。
+[独立复算](phase4_independent.md)使用有理数计算和另一种分组算法。故意在内存中改错尺度下限，即使首名不变也应触发报错。独立性限于实现，不排除两者对需求作出相同误读。
+
+[规模试验](../configs/phase4_scale.json)另行预热和计时，与前面的两期计时分开报告。合成表固定 100 个标签和相同的 24 个评分月，增加更早的历史，构造可手算的周期性计数。每轮将五档输入的顺序循环移一位，每档 30 次。超限表只多一条有效记录，分析、主名单和待查接口均需拒绝，随后要求真实输入恢复。1 秒是单用户筛选时暂定的接口 P95 目标。该目标允许未达标结果进入记录，避免仅公布快的轮次。分别查看[逐轮计时](../evidence_phase4/scale_latency.csv)与[方案和配置指纹](../evidence_phase4/scale_protocol.json)。
+
+浏览器自动走查是独立的可选步骤，需要 Node.js、Playwright（实测 1.62.1）和 Microsoft Edge。在能解析 playwright 包的环境运行 `python scripts/run_phase4_browser.py`，脚本自行启动和关闭本机服务。输出写入 results/phase4_browser。手动演示路线见 [README](../README.md)。[走查记录](../evidence_phase4/browser.json) 覆盖两个视口下的典型操作，未开展真人计时研究。

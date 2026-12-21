@@ -1,4 +1,4 @@
-PHASE 4 | 2026-12-20T14:09:50.895570+00:00
+PHASE 4 | 2026-12-21T00:08:58.931892+00:00
 Python 3.14.5 | Windows | PYCHARM_HOSTED=1
 python -m unittest discover -s tests -v
 test_cli_end_to_end (test_analyzer.AnalyzerTests.test_cli_end_to_end) ... ok
@@ -61,18 +61,33 @@ test_rejects_invalid_csv_without_echoing_untrusted_fields (test_phase4.Phase4Tes
 test_rejects_malformed_or_oversize_count (test_phase4.Phase4Tests.test_rejects_malformed_or_oversize_count) ... ok
 test_dropped_download_row_prevents_publication (test_phase4_eval.SystemEvaluationTests.test_dropped_download_row_prevents_publication) ... ok
 test_group_audit_detects_link_across_missing_month (test_phase4_eval.SystemEvaluationTests.test_group_audit_detects_link_across_missing_month) ... ok
+test_changed_scope_rejected_even_with_identical_row_count (test_phase4_handoff.HandoffTests.test_changed_scope_rejected_even_with_identical_row_count) ... ok
+test_header_only_with_no_pending_data (test_phase4_handoff.HandoffTests.test_header_only_with_no_pending_data) ... ok
+test_one_missing_pending_row_is_detected (test_phase4_handoff.HandoffTests.test_one_missing_pending_row_is_detected) ... ok
+test_same_input_different_budget_cannot_be_joined (test_phase4_handoff.HandoffTests.test_same_input_different_budget_cannot_be_joined) ... ok
+test_cross_table_distinguishes_trials_and_affected_scores (test_phase4_independent.IndependentAuditTests.test_cross_table_distinguishes_trials_and_affected_scores) ... ok
+test_direct_lookup_rejects_bad_values_and_unpaired_cohorts (test_phase4_independent.IndependentAuditTests.test_direct_lookup_rejects_bad_values_and_unpaired_cohorts) ... ok
+test_groups_use_calendar_order_not_rank_and_reset_at_gap (test_phase4_independent.IndependentAuditTests.test_groups_use_calendar_order_not_rank_and_reset_at_gap) ... ok
+test_rational_median_mad_floor_and_direction (test_phase4_independent.IndependentAuditTests.test_rational_median_mad_floor_and_direction) ... ok
+test_tie_and_local_missing_history (test_phase4_independent.IndependentAuditTests.test_tie_and_local_missing_history) ... ok
+test_wrong_scale_is_detected_even_when_the_same_month_is_selected (test_phase4_independent.IndependentAuditTests.test_wrong_scale_is_detected_even_when_the_same_month_is_selected) ... ok
+test_balanced_order_and_changed_response_detection (test_phase4_scale.ScaleStudyTests.test_balanced_order_and_changed_response_detection) ... ok
+test_larger_fixtures_only_prepend_old_months (test_phase4_scale.ScaleStudyTests.test_larger_fixtures_only_prepend_old_months) ... ok
+test_nearest_ranks_and_preservation_of_target_misses (test_phase4_scale.ScaleStudyTests.test_nearest_ranks_and_preservation_of_target_misses) ... ok
+test_oracle_catches_changed_unselected_score (test_phase4_scale.ScaleStudyTests.test_oracle_catches_changed_unselected_score) ... ok
+test_row_limit_rejected_on_all_routes_and_reason_matters (test_phase4_scale.ScaleStudyTests.test_row_limit_rejected_on_all_routes_and_reason_matters) ... ok
 
 ----------------------------------------------------------------------
-Ran 60 tests in 0.765s
+Ran 75 tests in 1.754s
 
 OK
 Exit code: 0
-python scripts/evaluate_phase4.py --outdir results/phase4-run-io6w3nso/artifacts
+python scripts/evaluate_phase4.py --outdir results/phase4-run-dsm29_ff/artifacts
 {
   "python": "3.14.5",
   "platform": "Windows-11-10.0.22621-SP0",
   "panel_sha256": "276f062efe9961cba10b2779bd256ab4e7bd41dd67132f277909d1e1357b6e8b",
-  "config_sha256": "cd413d7de4861c7389bac19d13b8bff6041ef782dcbf012c3d75db3e0ca01c35",
+  "config_sha256": "15638a15914aa4cf9cd95ef42a77d1ffe5b0393884dd82f97f41bee08ec29eef",
   "checks": {
     "valid": {
       "passed": 6,
@@ -87,6 +102,10 @@ python scripts/evaluate_phase4.py --outdir results/phase4-run-io6w3nso/artifacts
       "total": 6
     },
     "recovery": {
+      "passed": 2,
+      "total": 2
+    },
+    "mixed": {
       "passed": 1,
       "total": 1
     }
@@ -114,25 +133,62 @@ python scripts/evaluate_phase4.py --outdir results/phase4-run-io6w3nso/artifacts
   "latency": {
     "validation": {
       "repeats": 30,
-      "p50_ms": 7.0332,
-      "p95_ms": 43.2358,
-      "peak_kib": 772.9541015625
+      "p50_ms": 7.0425,
+      "p95_ms": 36.882,
+      "peak_kib": 800.60546875
     },
     "test": {
       "repeats": 30,
-      "p50_ms": 5.9489,
-      "p95_ms": 31.8994,
-      "peak_kib": 634.509765625
+      "p50_ms": 15.6926,
+      "p95_ms": 31.8609,
+      "peak_kib": 645.4609375
     }
   },
   "timing_scope": "Loopback HTTP analyze + export including JSON/CSV parsing, warm, serial; nearest rank",
   "memory_scope": "One separate workflow per split, Python traced allocations in client + server, not process RSS"
 }
 Exit code: 0
-python scripts/phase4_gap_study.py results/phase4-run-io6w3nso/artifacts/gaps.csv
+python scripts/phase4_gap_study.py results/phase4-run-dsm29_ff/artifacts/gaps.csv
 Gap study: 72 removals, 468 affected windows.
 guarded_replacements total 67 runs affected 50
 zero_replacements total 19 runs affected 19
 zero_changed_scores total 253 runs affected 59
 Exit code: 0
-PHASE 4 COMPLETE | tests, HTTP evaluation and gap study passed
+python scripts/phase4_independent.py --outdir results/phase4-run-dsm29_ff/artifacts
+{
+  "validation": {
+    "matches": 144,
+    "selected": 20,
+    "groups": 10
+  },
+  "test": {
+    "matches": 72,
+    "selected": 10,
+    "groups": 6
+  },
+  "gaps": {
+    "trials": 72,
+    "verified_perturbed_rankings": 144,
+    "abstained": 468,
+    "zero_changed_scores": 253
+  },
+  "mixed": {
+    "product": "Vehicle loan or lease",
+    "gap": "2022-02",
+    "original": "741",
+    "abstained": 2,
+    "guarded_replacements": 2,
+    "zero_replacements": 1,
+    "zero_changed_scores": 2
+  }
+}
+Exit code: 0
+python scripts/phase4_scale.py --outdir results/phase4-run-dsm29_ff/artifacts
+Scale 624: 200/200 P95_ms=33.4382 target_met=True
+Scale 5000: 200/200 P95_ms=94.7892 target_met=True
+Scale 10000: 200/200 P95_ms=121.5155 target_met=True
+Scale 30000: 200/200 P95_ms=214.8955 target_met=True
+Scale 50000: 200/200 P95_ms=299.48 target_met=True
+Scale 50001: 400/400 P95_ms= target_met=
+Exit code: 0
+PHASE 4 COMPLETE | tests, HTTP, gaps, independent audit and size study completed

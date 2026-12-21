@@ -2,7 +2,7 @@
   "python": "3.14.5",
   "platform": "Windows-11-10.0.22621-SP0",
   "panel_sha256": "276f062efe9961cba10b2779bd256ab4e7bd41dd67132f277909d1e1357b6e8b",
-  "config_sha256": "cd413d7de4861c7389bac19d13b8bff6041ef782dcbf012c3d75db3e0ca01c35",
+  "config_sha256": "15638a15914aa4cf9cd95ef42a77d1ffe5b0393884dd82f97f41bee08ec29eef",
   "checks": {
     "valid": {
       "passed": 6,
@@ -17,6 +17,10 @@
       "total": 6
     },
     "recovery": {
+      "passed": 2,
+      "total": 2
+    },
+    "mixed": {
       "passed": 1,
       "total": 1
     }
@@ -44,15 +48,15 @@
   "latency": {
     "validation": {
       "repeats": 30,
-      "p50_ms": 7.0332,
-      "p95_ms": 43.2358,
-      "peak_kib": 772.9541015625
+      "p50_ms": 7.0425,
+      "p95_ms": 36.882,
+      "peak_kib": 800.60546875
     },
     "test": {
       "repeats": 30,
-      "p50_ms": 5.9489,
-      "p95_ms": 31.8994,
-      "peak_kib": 634.509765625
+      "p50_ms": 15.6926,
+      "p95_ms": 31.8609,
+      "peak_kib": 645.4609375
     }
   },
   "timing_scope": "Loopback HTTP analyze + export including JSON/CSV parsing, warm, serial; nearest rank",

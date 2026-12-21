@@ -147,6 +147,7 @@ def analyze_csv(data: bytes, start: str, end: str, budget: int) -> dict:
             count = series[month]
             point = score_point(count, history, CONFIG["scale_floor"], CONFIG["mad_multiplier"])
             rows.append(dict(month=month, product=product, count=count, history=history,
+                             history_start=past[0], history_end=past[-1],
                              group_id=None, **point))
 
     ranked = ranked_rows(rows, budget)
@@ -155,4 +156,5 @@ def analyze_csv(data: bytes, start: str, end: str, budget: int) -> dict:
     summary = dict(scored=len(result), selected=sum(r["selected"] for r in result),
                    groups=groups, skipped=len(skipped), products=len(products))
     return dict(start=start, end=end, budget=budget, summary=summary, rows=result,
-                skipped=skipped, input_sha256=hashlib.sha256(data).hexdigest())
+                skipped=skipped, input_sha256=hashlib.sha256(data).hexdigest(),
+                model_version=CONFIG["model_version"])

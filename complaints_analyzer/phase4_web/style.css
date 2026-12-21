@@ -102,6 +102,24 @@ tbody tr.active { background: var(--mint); color: #073831; }
 #formula { background: var(--mint); color: var(--deep); font-weight: 600; font-size: clamp(16px,1.36vw,21px); }
 #reason,#zero { background: #fff4dc; color: #75450c; margin-top: 15px; }
 #message { margin: 0 0 var(--gap); background: #fff2ef; color: #9f3528; border: 1px solid #ecc7c0; }
+#handoff {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--gap);
+  margin-bottom: var(--gap); padding: 12px var(--pad); border: 1px solid #efd69e;
+  border-radius: 12px; background: #fff8e9; color: #764806;
+}
+#handoff-title { font-size: 1.08rem; }
+#handoff-note { margin-top: 2px; }
+#pending { flex: none; color: #75450c; border-color: #c88d36; background: #fffdf7; padding-inline: 17px; }
+#pending:hover { border-color: #885417; background: #fff0cd; }
+#follow-up { margin-top: 17px; }
+#follow-up h3 { font-size: 1.03rem; }
+#follow-up p { margin-top: 6px; line-height: 1.65; }
+#follow-up #batch { color: var(--muted); font-size: .92rem; margin-top: 13px; overflow-wrap: anywhere; }
+.review-pending #rank { background: #fff4dc; color: #75450c; }
+@media (min-width: 951px) {
+  #workspace.review-pending { align-items: stretch; }
+  .review-pending .queue,.review-pending .detail { height: auto; max-height: max(410px,calc(100dvh - 208px - 12.3vw)); }
+}
 .sequence { gap: 16px; flex-wrap: wrap; margin-top: 16px; }
 .sequence span { font-weight: 550; }
 #months { flex-wrap: wrap; gap: 7px; }
@@ -163,6 +181,7 @@ a { color: var(--brand); text-underline-offset: 4px; }
   .overview { flex-direction: column; align-items: stretch; padding: 15px 3px; gap: 12px; }
   .actions { gap: 9px; }
   .actions button,#run { flex: 1; padding: 7px 10px; font-size: 14px; }
+  #handoff { flex-direction: column; align-items: stretch; }
   #filters { grid-template-columns: minmax(0,1fr) 110px; gap: 10px; }
   .filter { gap: 6px; min-width: 0; }
   .filter input,.filter select { padding: 5px 3px; font-size: 13px; }

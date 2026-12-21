@@ -65,7 +65,7 @@ def post(address, route, data, period):
     with closing(HTTPConnection(*address, timeout=10)) as client:
         client.request("POST", f"/api/{route}?{query}", data, {"Content-Type": "text/csv"})
         response = client.getresponse()
-        expected_type = "text/csv" if route == "export" and response.status == 200 else "application/json"
+        expected_type = "text/csv" if route in {"export", "pending"} and response.status == 200 else "application/json"
         check(response.headers.get_content_type() == expected_type, f"Incorrect response type: {route}")
         return response.status, response.read()
 
@@ -83,15 +83,68 @@ def workflow(address, data, period):
     return result, list(reader)
 
 
+def check_context(result, row):
+    expected = dict(input_sha256=result["input_sha256"], model_version=result["model_version"],
+                    review_start=result["start"], review_end=result["end"], budget=result["budget"])
+    expected.update({k: result["summary"][k] for k in ("scored", "selected", "skipped")})
+    check(all(str(value) == row.get(k) for k, value in expected.items()), "Download scope differs")
+
+
 def check_export(result, exported):
     selected = [r for r in result["rows"] if r["selected"]]
     check(len(exported) == len(selected) == result["summary"]["selected"], "Export size differs")
     for candidate, row in zip(selected, exported):
-        check(all(str(candidate[k]) == row[k] for k in ("month", "product", "rank", "count", "group_id")),
+        check(all(str(candidate[k]) == row[k] for k in ("month", "product", "rank", "count", "group_id",
+                                                        "history_start", "history_end")),
               "Exported row differs from analysis")
         check(float(row["score"]) == candidate["score"], "Exported score differs")
-        check(row["input_sha256"] == result["input_sha256"], "Exported input digest differs")
+        check_context(result, row)
     return selected
+
+
+def pending_rows(address, data, period, result):
+    status, body = post(address, "pending", data, period)
+    check(status == 200, "Pending download failed")
+    rows = list(csv.DictReader(StringIO(body.decode("utf-8-sig"), newline="")))
+    check(len(rows) == len(result["skipped"]) == result["summary"]["skipped"], "Missing pending rows")
+    for item, row in zip(result["skipped"], rows):
+        check(all(item[k] == row[k] for k in ("product", "month", "code", "reason")), "Pending detail differs")
+        check_context(result, row)
+    return rows
+
+
+def handoff(address, panel, tasks, outdir):
+    """Reconcile an incomplete handoff, then restore the exact missing input record."""
+    period = PERIODS["validation"]
+    mixed = (SAMPLES / "mixed.csv").read_bytes()
+    original = panel.splitlines(keepends=True)
+    reduced = b"".join(r for r in original if not r.startswith(b"2022-02,Vehicle loan or lease,741,"))
+    check(mixed == reduced and reduced != panel, "Mixed input is not the intended one-row removal")
+    result, main = workflow(address, mixed, period)
+    check_export(result, main)
+    pending = pending_rows(address, mixed, period, result)
+    check(result["summary"]["scored"] == 142 and len(main) == 20 and len(pending) == 2, "Wrong mixed counts")
+    check(all(r["product"] == "Vehicle loan or lease" and r["code"] == "missing_history"
+              and "2022-02" in r["reason"] for r in pending), "Missing source not identified")
+    def keys(rows):
+        return {(r["product"], r["month"]) for r in rows}
+    check({r["month"] for r in pending} == {"2023-01", "2023-02"}, "Wrong months awaiting review")
+    check(not keys(main) & keys(pending), "Pending cells included in ranking")
+    tasks.append(task("mixed_handoff", "mixed", "142/20/2", f'{len(result["rows"])}/{len(main)}/{len(pending)}'))
+    restored, revised = workflow(address, panel, period)
+    check_export(restored, revised)
+    check(not pending_rows(address, panel, period, restored), "Pending data survived correction")
+    check(restored["input_sha256"] != result["input_sha256"], "Missing change of input")
+    check(keys(revised) - keys(main) == keys(pending), "Correction did not restore missing entries")
+    check(keys(main) - keys(revised) == {("Checking or savings account", "2023-03"),
+                                         ("Money transfer, virtual currency, or money service", "2024-10")},
+          "Unexpected promotions after the omission")
+    check([(r["product"], r["month"]) for r in revised] ==
+          [(r["product"], r["month"]) for r in frozen_rows(2, "top20.csv")], "Correction changed original order")
+    tasks.append(task("corrected_handoff", "recovery", "144/20/0",
+                      f'{len(restored["rows"])}/{len(revised)}/{len(restored["skipped"])}'))
+    for stem, records in [("mixed_selected", main), ("mixed_pending", pending), ("corrected_selected", revised)]:
+        write_csv(outdir / (stem + ".csv"), records)
 
 
 def audit_groups(split, selected, group_count):
@@ -161,6 +214,7 @@ def sample_checks(address, tasks):
                         ("renamed", ["insufficient_history", "missing_month"])]:
         result, exported = workflow(address, (SAMPLES / f"{name}.csv").read_bytes(), SINGLE)
         check_export(result, exported)
+        pending_rows(address, (SAMPLES / f"{name}.csv").read_bytes(), SINGLE, result)
         actual = sorted(r["code"] for r in result["skipped"])
         check(not result["rows"] and actual == codes and all(r["reason"] for r in result["skipped"]), name)
         tasks.append(task(name, "abstain", "|".join(codes), "|".join(actual)))
@@ -175,11 +229,11 @@ def sample_checks(address, tasks):
     ]
     for name, data, period in invalid:
         statuses = []
-        for route in ("analyze", "export"):
+        for route in ("analyze", "export", "pending"):
             status, body = post(address, route, data, period)
             check(status == 400 and json.loads(body).get("error"), f"Missing rejection: {name}/{route}")
             statuses.append(str(status))
-        tasks.append(task(name, "reject", "400/400", "/".join(statuses)))
+        tasks.append(task(name, "reject", "400/400/400", "/".join(statuses)))
 
     # Reuse the same server immediately after the duplicate rejection.
     result, exported = workflow(address, normal, SINGLE)
@@ -232,6 +286,7 @@ def run_evaluation(outdir: Path):
             tasks.append(task(split, "valid", f"export={period[2]}", f"export={len(reference[1])}"))
             latency[split] = benchmark(address, panel, split, reference, timings)
         sample_checks(address, tasks)
+        handoff(address, panel, tasks, outdir)
     checks = {}
     for row in tasks:
         category = checks.setdefault(row["category"], {"passed": 0, "total": 0})

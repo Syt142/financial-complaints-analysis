@@ -9,10 +9,13 @@
     "Grouped: 10 groups, February detail, export retains 20 months",
     "Changed budget invalidates prior output and returns 5",
     "Holdout: 10 selected months and 6 groups",
-    "Gap identifies 2023-06, export disabled",
+    "Gap identifies 2023-06, selection export disabled and one pending row downloaded",
     "Rename and incomplete months abstain",
-    "Duplicate rejected, corrected sample gives 30",
+    "Duplicate upload rejected; remove final row, re-upload under same name and download one row scoring 30",
     "Fresh uploaded CSV changes last count to 137 and score to 37",
+    "Mixed upload: 142 scored, 20 selected and 2 pending; both files share scope and hash, two replacements verified",
+    "Parameter edit disables both exports; same-name corrected upload restores all original rows and clears pending state",
+    "Mobile mixed case shows the pending action and missing month without page overflow",
     "Help opens, mobile detail has no page overflow"
   ],
   "faults": []

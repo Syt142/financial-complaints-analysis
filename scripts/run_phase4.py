@@ -1,4 +1,4 @@
-"""Run all tests, HTTP workflows and controlled history omissions in PyCharm."""
+"""Run the phase-four checks, independent reference and size study in PyCharm."""
 from datetime import datetime, timezone
 import os
 from pathlib import Path
@@ -26,11 +26,13 @@ def main():
             ["-m", "unittest", "discover", "-s", "tests", "-v"],
             ["scripts/evaluate_phase4.py", "--outdir", relative.as_posix()],
             ["scripts/phase4_gap_study.py", (relative / "gaps.csv").as_posix()],
+            ["scripts/phase4_independent.py", "--outdir", relative.as_posix()],
+            ["scripts/phase4_scale.py", "--outdir", relative.as_posix()],
         ):
             code = run_command(arguments, log)
             if code:
                 return code
-        record(log, "PHASE 4 COMPLETE | tests, HTTP evaluation and gap study passed")
+        record(log, "PHASE 4 COMPLETE | tests, HTTP, gaps, independent audit and size study completed")
     log_path.rename(stage / "run_log.txt")
     publish(run_dir, RESULTS / "phase4")
     if not any(run_dir.iterdir()):
