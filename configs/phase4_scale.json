@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "period": ["2023-01", "2024-12", 20],
+  "real_rows": 624,
+  "synthetic_rows": [5000, 10000, 30000, 50000],
+  "rejection_rows": 50001,
+  "synthetic_products": 100,
+  "warmups_per_size": 1,
+  "repeats": 30,
+  "p95_target_ms": 1000,
+  "purpose": "Evaluate local single-user filter changes. A one-second budget for analysis plus export is a provisional engineering goal, not an observed user requirement or a deployment promise.",
+  "hypothesis": "With identical synthetic scoring windows, parsing more rows increases latency and allocated memory but should not change scores, ranks or groups.",
+  "design": "Use the real panel as a separate reference. Synthetic levels prepend older months to the same 100 series. Each timed round rotates their order and the real reference by one position.",
+  "acceptance": "Require correct and repeatable outputs at every valid size. All three routes must reject 50001 rows for row count alone. Report latency target misses without dropping any observations.",
+  "timing": "Warm loopback HTTP analysis plus export and response parsing, serial, excluding UI, startup, data generation and human review. P50 and P95 use nearest ranks.",
+  "memory": "One additional untimed analysis and export per valid size. Peak Python allocations traced across client and server in the same process, excluding the existing request fixture and warm-up results. Not process RSS."
+}
