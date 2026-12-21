@@ -12,20 +12,20 @@
 		<g transform="">
 			<rect x="0.0" y="64" width="109.56889763779529" height="60" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
 			<text x="27.284448818897644" y="108" style="font-family: CN2B; font-size: 11px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,216) scale(1,-1)">本机浏览器</text>
-			<text x="12.921948818897647" y="90" style="font-family: CN2; font-size: 9.85px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,180) scale(1,-1)">CSV、起止月与名额</text>
-			<text x="10.684448818897636" y="74" style="font-family: CN2; font-size: 9.8px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,148) scale(1,-1)">变更参数即清空结果</text>
+			<text x="15.384448818897646" y="90" style="font-family: CN2; font-size: 9.85px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,180) scale(1,-1)">月表、区间与名额</text>
+			<text x="15.584448818897641" y="74" style="font-family: CN2; font-size: 9.8px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,148) scale(1,-1)">可选预期产品清单</text>
 			<path d="M 109.568898,94 L 120.568898,94 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 0.9;"/>
 			<polygon points="121.5689 94, 117.5689 97, 117.5689 91" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,40%,37%); fill-rule: evenodd;"/>
 			<rect x="122.56889763779529" y="64" width="109.56889763779529" height="60" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
 			<text x="155.35334645669292" y="108" style="font-family: CN2B; font-size: 11px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,216) scale(1,-1)">请求校验</text>
-			<text x="133.02834645669293" y="90" style="font-family: CN2; font-size: 9.85px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,180) scale(1,-1)">字段、计数、重复键</text>
+			<text x="133.02834645669293" y="90" style="font-family: CN2; font-size: 9.85px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,180) scale(1,-1)">字段、月结、重复键</text>
 			<text x="135.7033464566929" y="74" style="font-family: CN2; font-size: 9.8px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,148) scale(1,-1)">格式不合格返回400</text>
 			<path d="M 232.137795,94 L 243.137795,94 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 0.9;"/>
 			<polygon points="244.1378 94, 240.1378 97, 240.1378 91" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,40%,37%); fill-rule: evenodd;"/>
 			<rect x="245.13779527559058" y="64" width="109.56889763779526" height="60" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
 			<text x="266.92224409448824" y="108" style="font-family: CN2B; font-size: 11px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,216) scale(1,-1)">内存中的月历</text>
 			<text x="260.52224409448826" y="90" style="font-family: CN2; font-size: 9.85px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,180) scale(1,-1)">向前取12个完整月</text>
-			<text x="270.5222440944882" y="74" style="font-family: CN2; font-size: 9.8px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,148) scale(1,-1)">缺月转待核查</text>
+			<text x="260.72224409448825" y="74" style="font-family: CN2; font-size: 9.8px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,148) scale(1,-1)">缺月或缺类转待查</text>
 			<path d="M 354.706693,94 L 365.706693,94 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 0.9;"/>
 			<polygon points="366.7067 94, 362.7067 97, 362.7067 91" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,40%,37%); fill-rule: evenodd;"/>
 			<rect x="367.70669291338584" y="64" width="109.56889763779532" height="60" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,96%,95%); fill-rule: evenodd;"/>

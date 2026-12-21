@@ -24,33 +24,33 @@
 			<path d="M 245,17 L 245,118 Z" style="stroke: rgb(73%,79%,81%); stroke-linecap: butt; stroke-width: 0.4;"/>
 			<text x="238.25" y="4" style="font-family: CN2; font-size: 9px;fill: rgb(25%,35%,39%); stroke:none;" transform="translate(0,8) scale(1,-1)">300</text>
 			<text x="32.75" y="103" style="font-family: CN2; font-size: 10.5px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,206) scale(1,-1)">5,000</text>
-			<path d="M 83,106 L 125.193602,106 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 3.0;"/>
-			<path d="M 125.193602,106 L 134.186168,106 Z" style="stroke: rgb(64%,29%,14%); stroke-linecap: butt; stroke-width: 1.4;"/>
-			<circle cx="134.186168" cy="106" r="2.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,29%,14%); fill-rule: evenodd;"/>
-			<text x="274.0" y="103" style="font-family: CN2; font-size: 10.4px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,206) scale(1,-1)">78.14</text>
-			<text x="331.0" y="103" style="font-family: CN2; font-size: 10.4px;fill: rgb(64%,29%,14%); stroke:none;" transform="translate(0,206) scale(1,-1)">94.79</text>
-			<text x="435.47559055118114" y="103" style="font-family: CN2; font-size: 10.4px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,206) scale(1,-1)">7.74</text>
+			<path d="M 83,106 L 116.656742,106 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 3.0;"/>
+			<path d="M 116.656742,106 L 123.741002,106 Z" style="stroke: rgb(64%,29%,14%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<circle cx="123.74100200000001" cy="106" r="2.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,29%,14%); fill-rule: evenodd;"/>
+			<text x="274.0" y="103" style="font-family: CN2; font-size: 10.4px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,206) scale(1,-1)">62.33</text>
+			<text x="331.0" y="103" style="font-family: CN2; font-size: 10.4px;fill: rgb(64%,29%,14%); stroke:none;" transform="translate(0,206) scale(1,-1)">75.45</text>
+			<text x="435.47559055118114" y="103" style="font-family: CN2; font-size: 10.4px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,206) scale(1,-1)">7.75</text>
 			<text x="27.499999999999996" y="78" style="font-family: CN2; font-size: 10.5px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,156) scale(1,-1)">10,000</text>
-			<path d="M 83,81 L 140.047004,81 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 3.0;"/>
-			<path d="M 140.047004,81 L 148.61837,81 Z" style="stroke: rgb(64%,29%,14%); stroke-linecap: butt; stroke-width: 1.4;"/>
-			<circle cx="148.61837000000003" cy="81" r="2.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,29%,14%); fill-rule: evenodd;"/>
-			<text x="268.8" y="78" style="font-family: CN2; font-size: 10.4px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,156) scale(1,-1)">105.64</text>
-			<text x="325.8" y="78" style="font-family: CN2; font-size: 10.4px;fill: rgb(64%,29%,14%); stroke:none;" transform="translate(0,156) scale(1,-1)">121.52</text>
-			<text x="435.47559055118114" y="78" style="font-family: CN2; font-size: 10.4px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,156) scale(1,-1)">8.37</text>
+			<path d="M 83,81 L 129.777284,81 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 3.0;"/>
+			<path d="M 129.777284,81 L 138.501092,81 Z" style="stroke: rgb(64%,29%,14%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<circle cx="138.501092" cy="81" r="2.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,29%,14%); fill-rule: evenodd;"/>
+			<text x="274.0" y="78" style="font-family: CN2; font-size: 10.4px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,156) scale(1,-1)">86.62</text>
+			<text x="325.8" y="78" style="font-family: CN2; font-size: 10.4px;fill: rgb(64%,29%,14%); stroke:none;" transform="translate(0,156) scale(1,-1)">102.78</text>
+			<text x="435.47559055118114" y="78" style="font-family: CN2; font-size: 10.4px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,156) scale(1,-1)">8.38</text>
 			<text x="27.499999999999996" y="53" style="font-family: CN2; font-size: 10.5px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,106) scale(1,-1)">30,000</text>
-			<path d="M 83,56 L 185.049146,56 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 3.0;"/>
-			<path d="M 185.049146,56 L 199.04357,56 Z" style="stroke: rgb(64%,29%,14%); stroke-linecap: butt; stroke-width: 1.4;"/>
-			<circle cx="199.04357" cy="56" r="2.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,29%,14%); fill-rule: evenodd;"/>
-			<text x="268.8" y="53" style="font-family: CN2; font-size: 10.4px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,106) scale(1,-1)">188.98</text>
-			<text x="325.8" y="53" style="font-family: CN2; font-size: 10.4px;fill: rgb(64%,29%,14%); stroke:none;" transform="translate(0,106) scale(1,-1)">214.90</text>
-			<text x="430.27559055118115" y="53" style="font-family: CN2; font-size: 10.4px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,106) scale(1,-1)">10.55</text>
+			<path d="M 83,56 L 182.076986,56 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 3.0;"/>
+			<path d="M 182.076986,56 L 190.906904,56 Z" style="stroke: rgb(64%,29%,14%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<circle cx="190.906904" cy="56" r="2.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,29%,14%); fill-rule: evenodd;"/>
+			<text x="268.8" y="53" style="font-family: CN2; font-size: 10.4px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,106) scale(1,-1)">183.48</text>
+			<text x="325.8" y="53" style="font-family: CN2; font-size: 10.4px;fill: rgb(64%,29%,14%); stroke:none;" transform="translate(0,106) scale(1,-1)">199.83</text>
+			<text x="430.27559055118115" y="53" style="font-family: CN2; font-size: 10.4px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,106) scale(1,-1)">10.56</text>
 			<text x="27.499999999999996" y="28" style="font-family: CN2; font-size: 10.5px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,56) scale(1,-1)">50,000</text>
-			<path d="M 83,31 L 232.975442,31 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 3.0;"/>
-			<path d="M 232.975442,31 L 244.7192,31 Z" style="stroke: rgb(64%,29%,14%); stroke-linecap: butt; stroke-width: 1.4;"/>
-			<circle cx="244.71920000000003" cy="31" r="2.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,29%,14%); fill-rule: evenodd;"/>
-			<text x="268.8" y="28" style="font-family: CN2; font-size: 10.4px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,56) scale(1,-1)">277.73</text>
-			<text x="325.8" y="28" style="font-family: CN2; font-size: 10.4px;fill: rgb(64%,29%,14%); stroke:none;" transform="translate(0,56) scale(1,-1)">299.48</text>
-			<text x="430.27559055118115" y="28" style="font-family: CN2; font-size: 10.4px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,56) scale(1,-1)">14.39</text>
+			<path d="M 83,31 L 232.568012,31 Z" style="stroke: rgb(0%,40%,37%); stroke-linecap: butt; stroke-width: 3.0;"/>
+			<path d="M 232.568012,31 L 241.143374,31 Z" style="stroke: rgb(64%,29%,14%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<circle cx="241.143374" cy="31" r="2.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(64%,29%,14%); fill-rule: evenodd;"/>
+			<text x="268.8" y="28" style="font-family: CN2; font-size: 10.4px;fill: rgb(0%,40%,37%); stroke:none;" transform="translate(0,56) scale(1,-1)">276.98</text>
+			<text x="325.8" y="28" style="font-family: CN2; font-size: 10.4px;fill: rgb(64%,29%,14%); stroke:none;" transform="translate(0,56) scale(1,-1)">292.86</text>
+			<text x="430.27559055118115" y="28" style="font-family: CN2; font-size: 10.4px;fill: rgb(7%,16%,20%); stroke:none;" transform="translate(0,56) scale(1,-1)">14.40</text>
 		</g>
 	</g>
 </svg>
