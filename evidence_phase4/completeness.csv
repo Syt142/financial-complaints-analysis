@@ -1,0 +1,6 @@
+case,http_status,scored,selected,pending,matches_frozen,same_main,error_line
+validation,200,144,20,0,144,20,
+test,200,72,10,0,72,10,
+explicit_zero,200,132,20,12,,,
+blank,400,,,,,,3
+illegal,400,,,,,,3

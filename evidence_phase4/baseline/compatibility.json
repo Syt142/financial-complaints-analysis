@@ -1,0 +1,126 @@
+{
+  "commit": "45b54cc92d2b5a8932464c092aa24dc9fe86ef7d",
+  "cases": {
+    "normal": {
+      "input_sha256": "41dea8259ba28bf79bee039103793b5b8ab38070d704c1939e0bd2322c89c84f",
+      "args": [
+        "2024-01",
+        "2024-01",
+        1
+      ],
+      "summary": {
+        "scored": 1,
+        "selected": 1,
+        "groups": 1,
+        "skipped": 0,
+        "products": 1
+      },
+      "result_digest": "ae56611d391e31f75fa7fbe26b98152ba2b170b5f0ac1167b7341ebb193383f6"
+    },
+    "duplicate": {
+      "input_sha256": "5a883d2353e3ecaaca2fca3e9702b9351fadc16648598993e7b02095a9553f13",
+      "args": [
+        "2024-01",
+        "2024-01",
+        1
+      ],
+      "error": "第 15 行存在重复产品月，请核对同一产品、同一月份的计数。"
+    },
+    "mixed": {
+      "input_sha256": "7c8f3184f2f9a7fca36022670145c39f4c424b02e88fb08f5d675780f0795dc9",
+      "args": [
+        "2023-01",
+        "2024-12",
+        20
+      ],
+      "summary": {
+        "scored": 142,
+        "selected": 20,
+        "groups": 11,
+        "skipped": 2,
+        "products": 6
+      },
+      "result_digest": "3183db92199f797f00695609838d8536cb2ba01f1c4410dfec3b478c81afde09"
+    },
+    "renamed": {
+      "input_sha256": "ae233810b2fe4de287ba47a3beca943235aee5ac1e7aa84ea303216fa391af72",
+      "args": [
+        "2024-01",
+        "2024-01",
+        1
+      ],
+      "summary": {
+        "scored": 0,
+        "selected": 0,
+        "groups": 0,
+        "skipped": 2,
+        "products": 2
+      },
+      "result_digest": "e93c608867ecfa0f62260f6d898683c1ba1040b061455c2ed423c2d37bb6b52a"
+    },
+    "incomplete": {
+      "input_sha256": "207c280551fa1f43b68df495bea9e78e7843aa3c28686af14a96300024c5dd06",
+      "args": [
+        "2024-01",
+        "2024-01",
+        1
+      ],
+      "summary": {
+        "scored": 0,
+        "selected": 0,
+        "groups": 0,
+        "skipped": 1,
+        "products": 1
+      },
+      "result_digest": "d2650c01713b00274d517b52f3a61a72c327baa4f4ec9a4e7bed8e83dfd0ddf9"
+    },
+    "missing": {
+      "input_sha256": "0dea2c04dadb8f0ac07c9e9f18ffe923df1dec57cf3b4f586bee29080c97e55b",
+      "args": [
+        "2024-01",
+        "2024-01",
+        1
+      ],
+      "summary": {
+        "scored": 0,
+        "selected": 0,
+        "groups": 0,
+        "skipped": 1,
+        "products": 1
+      },
+      "result_digest": "bc8d106cf744a1d50dac84d33e24540e86a553605053503dc05e6a790eeffa3d"
+    },
+    "validation": {
+      "input_sha256": "276f062efe9961cba10b2779bd256ab4e7bd41dd67132f277909d1e1357b6e8b",
+      "args": [
+        "2023-01",
+        "2024-12",
+        20
+      ],
+      "summary": {
+        "scored": 144,
+        "selected": 20,
+        "groups": 10,
+        "skipped": 0,
+        "products": 6
+      },
+      "result_digest": "f0be5f283324d3c5704575638912fca6ffd325d6904bd0f2acbdd920c47200b3"
+    },
+    "test": {
+      "input_sha256": "276f062efe9961cba10b2779bd256ab4e7bd41dd67132f277909d1e1357b6e8b",
+      "args": [
+        "2025-01",
+        "2025-12",
+        10
+      ],
+      "summary": {
+        "scored": 72,
+        "selected": 10,
+        "groups": 6,
+        "skipped": 0,
+        "products": 6
+      },
+      "result_digest": "eb07a6ea193411c9cadc328ba5f1b6bb0923e71f638cc66db2f624edaa453001"
+    }
+  }
+}

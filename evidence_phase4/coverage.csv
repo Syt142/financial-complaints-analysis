@@ -1,0 +1,7 @@
+omitted_product,removed_rows,remaining_rows,scored,selected,unchecked_missing,checked_missing,unchecked_pending,checked_pending,original_top20_exits,same_rankings,same_selected,declared_ones_detected
+Checking or savings account,104,520,120,20,0,1,0,24,1,True,True,True
+Debt collection,104,520,120,20,0,1,0,24,7,True,True,True
+"Money transfer, virtual currency, or money service",104,520,120,20,0,1,0,24,3,True,True,True
+Mortgage,104,520,120,20,0,1,0,24,1,True,True,True
+Student loan,104,520,120,20,0,1,0,24,5,True,True,True
+Vehicle loan or lease,104,520,120,20,0,1,0,24,3,True,True,True

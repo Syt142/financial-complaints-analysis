@@ -21,11 +21,13 @@ ASSETS = {
     "/app.js": (WEB / "app.js", "text/javascript"),
     "/samples/panel.csv": (ROOT / "evidence_phase2/panel.csv", "text/csv"),
 }
-for sample in ("normal", "missing", "duplicate", "renamed", "incomplete", "mixed"):
+for sample in ("normal", "missing", "duplicate", "renamed", "incomplete", "mixed", "omitted"):
     ASSETS[f"/samples/{sample}.csv"] = (ROOT / f"data/phase4/{sample}.csv", "text/csv")
 
 CONTEXT_FIELDS = ("input_sha256", "review_start", "review_end", "budget", "scored",
-                  "selected", "skipped", "model_version")
+                  "selected", "skipped", "model_version", "completeness", "completeness_note",
+                  "coverage_status", "coverage_note", "missing_products", "unexpected_products",
+                  "scope_sha256")
 EXPORT_FIELDS = ("rank", "product", "month", "count", "baseline", "mad", "scale",
                  "score", "group_id", "zero_mad", "history_start", "history_end") + CONTEXT_FIELDS
 PENDING_FIELDS = ("product", "month", "code", "reason") + CONTEXT_FIELDS
@@ -34,7 +36,15 @@ PENDING_FIELDS = ("product", "month", "code", "reason") + CONTEXT_FIELDS
 def _download(result, fields, rows):
     """Both lists carry the same scope, so a recipient can detect an incomplete handoff."""
     summary = result["summary"]
+    coverage = result["coverage"]
+    states = {"unchecked": "产品覆盖未核对", "matched": "产品清单一致", "mismatch": "产品清单不一致"}
+    declared = result["completeness"] == "declared"
     context = dict(input_sha256=result["input_sha256"], model_version=result["model_version"],
+                   completeness=result["completeness"], scope_sha256=result["scope_sha256"],
+                   completeness_note="已提供完整性标记" if declared else "完整性未声明",
+                   coverage_status=coverage["status"], coverage_note=states[coverage["status"]],
+                   missing_products=json.dumps(coverage["missing"], ensure_ascii=False),
+                   unexpected_products=json.dumps(coverage["unexpected"], ensure_ascii=False),
                    review_start=result["start"], review_end=result["end"], budget=result["budget"],
                    scored=summary["scored"], selected=summary["selected"], skipped=summary["skipped"])
     buffer = io.StringIO(newline="")
@@ -54,13 +64,24 @@ def pending_csv(result):
 
 
 def parse_options(query):
-    options = parse_qs(query, keep_blank_values=True, max_num_fields=10)
+    options = parse_qs(query, keep_blank_values=True, max_num_fields=10, errors="strict")
+    raw = options.pop("expected", None)
+    expected = None
+    if raw is not None:
+        if len(raw) != 1:
+            raise ValueError("预期产品清单只能提交一次。")
+        try:
+            expected = json.loads(raw[0])
+        except (ValueError, RecursionError):
+            raise ValueError("预期产品清单应为产品原名组成的 JSON 数组。") from None
+        if not isinstance(expected, list):
+            raise ValueError("预期产品清单须为非空数组。")
     if set(options) != {"start", "end", "budget"} or any(len(v) != 1 for v in options.values()):
         raise ValueError("请分别提供一次起始月、结束月与复核名额。")
     value = options["budget"][0]
     if not re.fullmatch(r"[0-9]{1,3}", value):
         raise ValueError("复核名额须为 1 至 100 的整数。")
-    return options["start"][0], options["end"][0], int(value)
+    return options["start"][0], options["end"][0], int(value), expected
 
 
 class Handler(BaseHTTPRequestHandler):

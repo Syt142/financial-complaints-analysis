@@ -27,12 +27,13 @@ def main():
             ["scripts/evaluate_phase4.py", "--outdir", relative.as_posix()],
             ["scripts/phase4_gap_study.py", (relative / "gaps.csv").as_posix()],
             ["scripts/phase4_independent.py", "--outdir", relative.as_posix()],
+            ["scripts/phase4_coverage.py", "--outdir", relative.as_posix()],
             ["scripts/phase4_scale.py", "--outdir", relative.as_posix()],
         ):
             code = run_command(arguments, log)
             if code:
                 return code
-        record(log, "PHASE 4 COMPLETE | tests, HTTP, gaps, independent audit and size study completed")
+        record(log, "PHASE 4 COMPLETE | tests, HTTP, gaps, independent audit, coverage and size study completed")
     log_path.rename(stage / "run_log.txt")
     publish(run_dir, RESULTS / "phase4")
     if not any(run_dir.iterdir()):

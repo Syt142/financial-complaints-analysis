@@ -39,6 +39,7 @@
           <option value="test">保留期样例</option>
           <optgroup label="构造案例">
             <option value="mixed">入选与待查并存</option>
+            <option value="omitted">整类产品缺失</option>
             <option value="normal">历史零波动</option>
             <option value="missing">历史缺月</option>
             <option value="renamed">产品改名</option>
@@ -57,6 +58,23 @@
         <input id="budget" type="number" required min="1" max="100" value="20" step="1">
       </label>
       <button class="primary" id="run" type="submit">重新分析</button>
+      <div class="checks">
+        <label class="filter">预期产品
+          <select id="scope">
+            <option value="reference">参考六类</option>
+            <option value="none">无清单</option>
+            <option value="custom">自定义清单</option>
+          </select>
+        </label>
+        <div id="checks-result" role="status" hidden>
+          <strong id="declaration"></strong>
+          <strong id="coverage"></strong>
+          <span id="differences"></span>
+        </div>
+        <label id="custom-list" hidden>每行填写一个产品原名，保留名称中的逗号
+          <textarea id="expected" rows="3" spellcheck="false" placeholder="Debt collection&#10;Vehicle loan or lease"></textarea>
+        </label>
+      </div>
     </form>
     <div id="message" role="alert" hidden></div>
     <aside id="handoff" aria-label="待核查交接" hidden>
@@ -128,14 +146,16 @@
     <form method="dialog"><h2 id="manual-title">使用说明</h2><button aria-label="关闭说明">×</button></form>
     <h3>准备产品月数据</h3>
     <p>导入 UTF-8 CSV，每个产品每月一行，最多 2 MiB、50,000 行、100 类产品。只需汇总计数，请勿添加投诉原文或个人信息。数据由本机处理。</p>
-    <p><code>month</code> 填 YYYY-MM，<code>product</code> 保留产品原标签，<code>count</code> 填最多九位的非负整数。缺月请核查原始记录，确实为零时填 0。可选列 <code>split</code> 仅作来源标记。</p>
-    <p>只导入已完结月份，或在 <code>complete</code> 列中标注完整月为 1、未完结月为 0。省略该列时默认所有月份均已完结。</p>
+    <p><code>month</code> 填 YYYY-MM，<code>product</code> 保留产品原标签，<code>count</code> 填最多九位的非负整数。缺月请核查原始记录，确实为零时填 0。可选列 <code>split</code> 是旧表的时间分区标记，保留它可直接导入旧表。实际复核区间由起止月份决定。</p>
+    <p><code>complete</code> 列中，完整月填 1，未完结月填 0，空白或其他值会报错。旧表缺少整列时仍可计算，界面与导出表标注“完整性未声明”。请自行确认月份均已完结。</p>
     <div class="examples"><a href="/samples/normal.csv" download>下载示例 CSV</a><a href="/samples/panel.csv" download>下载六类产品月表</a></div>
+    <h3>核对产品范围</h3>
+    <p>“参考六类”按示例月表中的六个原名核对。“自定义清单”支持每行一个产品原名。若某项在整份文件中缺失，区间内每个月均列入待核查。文件中多出的产品仍参与分析。选择“无清单”时仅分析文件中出现的产品，无法判断是否缺少整类产品。</p>
     <h3>复核与导出</h3>
     <p>选择不超过 36 个月的复核区间和 1 至 100 个名额，点“重新分析”。导入文件沿用当前设置。每个产品需提供起始月之前连续 12 个月的记录。新标签独立累计历史；缺月、未完结或历史不足的记录请在“待核查”中查看原因。</p>
     <p>同一产品按历史中位数计算偏差。波动尺度取 1 与 1.4826 × MAD 中的较大值，MAD 为历史计数与中位数之差的绝对值的中位数。正向偏差除以波动尺度得到得分，持平或下降计 0 分。</p>
     <p>在整个区间内按正分从高到低选取，平分时按月份、产品原名排序。连续归组只合并同一产品相邻的入选月份，组内可切换月份。导出始终保留全部入选月和组号。</p>
-    <p>有待核查记录时，请单独导出待核查表。交接时比对两表的输入指纹、区间、名额和模型版本，确认名单中的 <code>skipped</code> 等于待核查表的行数。补正后用最新导出替换旧表。</p>
+    <p>有待核查记录时，请单独导出待核查表。交接时比对两表的输入指纹、范围指纹 <code>scope_sha256</code>、区间、名额与模型设置，确认名单中的 <code>skipped</code> 等于待核查表的行数。补正后用最新导出替换旧表。</p>
     <p>排名仅用于分配人工核查顺序。连续月份可能有不同成因，不能据此推断企业责任或消费者风险。</p>
   </dialog>
 </body>

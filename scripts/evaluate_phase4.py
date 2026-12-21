@@ -59,9 +59,12 @@ def local_service():
             worker.join()
 
 
-def post(address, route, data, period):
+def post(address, route, data, period, expected=None):
     start, end, budget = period
-    query = urlencode({"start": start, "end": end, "budget": budget})
+    options = dict(start=start, end=end, budget=budget)
+    if expected is not None:
+        options["expected"] = json.dumps(expected, ensure_ascii=False)
+    query = urlencode(options)
     with closing(HTTPConnection(*address, timeout=10)) as client:
         client.request("POST", f"/api/{route}?{query}", data, {"Content-Type": "text/csv"})
         response = client.getresponse()
@@ -70,12 +73,12 @@ def post(address, route, data, period):
         return response.status, response.read()
 
 
-def workflow(address, data, period):
-    status, body = post(address, "analyze", data, period)
+def workflow(address, data, period, expected=None):
+    status, body = post(address, "analyze", data, period, expected)
     check(status == 200, f"Analysis failed with HTTP {status}")
     result = json.loads(body)
     check(result["input_sha256"] == hashlib.sha256(data).hexdigest(), "Input digest differs")
-    status, body = post(address, "export", data, period)
+    status, body = post(address, "export", data, period, expected)
     check(status == 200, f"Export failed with HTTP {status}")
     reader = csv.DictReader(StringIO(body.decode("utf-8-sig"), newline=""))
     check({"month", "product", "rank", "score", "count", "group_id", "input_sha256"} <= set(reader.fieldnames or ()),
@@ -85,9 +88,13 @@ def workflow(address, data, period):
 
 def check_context(result, row):
     expected = dict(input_sha256=result["input_sha256"], model_version=result["model_version"],
-                    review_start=result["start"], review_end=result["end"], budget=result["budget"])
+                    review_start=result["start"], review_end=result["end"], budget=result["budget"],
+                    scope_sha256=result["scope_sha256"], completeness=result["completeness"],
+                    coverage_status=result["coverage"]["status"])
     expected.update({k: result["summary"][k] for k in ("scored", "selected", "skipped")})
     check(all(str(value) == row.get(k) for k, value in expected.items()), "Download scope differs")
+    for key in ("missing", "unexpected"):
+        check(json.loads(row[key + "_products"]) == result["coverage"][key], "Coverage list differs")
 
 
 def check_export(result, exported):
@@ -102,8 +109,8 @@ def check_export(result, exported):
     return selected
 
 
-def pending_rows(address, data, period, result):
-    status, body = post(address, "pending", data, period)
+def pending_rows(address, data, period, result, expected=None):
+    status, body = post(address, "pending", data, period, expected)
     check(status == 200, "Pending download failed")
     rows = list(csv.DictReader(StringIO(body.decode("utf-8-sig"), newline="")))
     check(len(rows) == len(result["skipped"]) == result["summary"]["skipped"], "Missing pending rows")
@@ -120,9 +127,10 @@ def handoff(address, panel, tasks, outdir):
     original = panel.splitlines(keepends=True)
     reduced = b"".join(r for r in original if not r.startswith(b"2022-02,Vehicle loan or lease,741,"))
     check(mixed == reduced and reduced != panel, "Mixed input is not the intended one-row removal")
-    result, main = workflow(address, mixed, period)
+    roster = sorted({row["product"] for row in frozen_rows(2, "panel.csv")})
+    result, main = workflow(address, mixed, period, roster)
     check_export(result, main)
-    pending = pending_rows(address, mixed, period, result)
+    pending = pending_rows(address, mixed, period, result, roster)
     check(result["summary"]["scored"] == 142 and len(main) == 20 and len(pending) == 2, "Wrong mixed counts")
     check(all(r["product"] == "Vehicle loan or lease" and r["code"] == "missing_history"
               and "2022-02" in r["reason"] for r in pending), "Missing source not identified")
@@ -131,9 +139,9 @@ def handoff(address, panel, tasks, outdir):
     check({r["month"] for r in pending} == {"2023-01", "2023-02"}, "Wrong months awaiting review")
     check(not keys(main) & keys(pending), "Pending cells included in ranking")
     tasks.append(task("mixed_handoff", "mixed", "142/20/2", f'{len(result["rows"])}/{len(main)}/{len(pending)}'))
-    restored, revised = workflow(address, panel, period)
+    restored, revised = workflow(address, panel, period, roster)
     check_export(restored, revised)
-    check(not pending_rows(address, panel, period, restored), "Pending data survived correction")
+    check(not pending_rows(address, panel, period, restored, roster), "Pending data survived correction")
     check(restored["input_sha256"] != result["input_sha256"], "Missing change of input")
     check(keys(revised) - keys(main) == keys(pending), "Correction did not restore missing entries")
     check(keys(main) - keys(revised) == {("Checking or savings account", "2023-03"),
@@ -246,12 +254,12 @@ def task(name, kind, expected, observed):
     return dict(case=name, category=kind, expected=expected, observed=observed, passed=expected == observed)
 
 
-def benchmark(address, panel, split, reference, timings):
+def benchmark(address, panel, split, reference, timings, roster):
     period = PERIODS[split]
     samples = []
     for repeat in range(1, REPEATS + 1):
         start = time.perf_counter_ns()
-        result = workflow(address, panel, period)
+        result = workflow(address, panel, period, roster)
         elapsed = (time.perf_counter_ns() - start) / 1e6
         check(result == reference, f"Repeated response changed: {split} run {repeat}")
         samples.append(elapsed)
@@ -260,7 +268,7 @@ def benchmark(address, panel, split, reference, timings):
     # A separate, untimed request pair avoids adding tracing overhead to latencies.
     tracemalloc.start()
     try:
-        measured = workflow(address, panel, period)
+        measured = workflow(address, panel, period, roster)
         peak = tracemalloc.get_traced_memory()[1]
     finally:
         tracemalloc.stop()
@@ -276,15 +284,16 @@ def run_evaluation(outdir: Path):
     check(not any(outdir.iterdir()), "Use a new or empty evaluation directory")
     panel_path = frozen_file(2, "panel.csv")
     panel = panel_path.read_bytes()
+    roster = sorted({row["product"] for row in frozen_rows(2, "panel.csv")})
     tasks, groups, timings = [], [], []
     comparison, latency = {}, {}
     with local_service() as address:
         for split, period in PERIODS.items():
-            reference = workflow(address, panel, period)
+            reference = workflow(address, panel, period, roster)
             comparison[split], runs = compare(split, *reference)
             groups.extend(runs)
             tasks.append(task(split, "valid", f"export={period[2]}", f"export={len(reference[1])}"))
-            latency[split] = benchmark(address, panel, split, reference, timings)
+            latency[split] = benchmark(address, panel, split, reference, timings, roster)
         sample_checks(address, tasks)
         handoff(address, panel, tasks, outdir)
     checks = {}
@@ -296,7 +305,7 @@ def run_evaluation(outdir: Path):
     metrics = dict(
         python=platform.python_version(), platform=platform.platform(), panel_sha256=digest(panel_path),
         config_sha256=digest(ROOT / "configs/phase4.json"), checks=checks, comparison=comparison,
-        latency=latency, timing_scope="Loopback HTTP analyze + export including JSON/CSV parsing, warm, serial; nearest rank",
+        latency=latency, timing_scope="Loopback HTTP analyze + export including JSON/CSV parsing, six expected labels, warm, validation then test, serial, nearest rank",
         memory_scope="One separate workflow per split, Python traced allocations in client + server, not process RSS",
     )
     write_csv(outdir / "tasks.csv", tasks)

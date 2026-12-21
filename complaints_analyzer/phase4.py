@@ -42,7 +42,15 @@ def _calendar(start: str, end: str, budget: int) -> list[str]:
     return months(f"{first // 12:04d}-{first % 12 + 1:02d}", end)
 
 
-def _read_panel(data: bytes) -> dict[str, dict[str, int | None]]:
+def _validate_product(product, line):
+    if (not isinstance(product, str) or not product or product != product.strip()
+            or len(product) > 120 or not product.isprintable()):
+        raise ValueError(f"{line}产品名须为 1 至 120 个可见字符，首尾不能有空格。")
+    if product.startswith(("=", "+", "-", "@")):
+        raise ValueError(f"{line}产品名不能以电子表格公式符号开头。")
+
+
+def _read_panel(data: bytes) -> tuple[dict[str, dict[str, int | None]], str]:
     """Absent keys indicate gaps. An explicit incomplete row is stored as None."""
     if not isinstance(data, bytes) or not data:
         raise ValueError("请选择包含产品月计数的非空 CSV 文件。")
@@ -63,6 +71,7 @@ def _read_panel(data: bytes) -> dict[str, dict[str, int | None]]:
             raise ValueError("CSV 表头缺少必填列，请提供 month、product、count。")
         if fields - REQUIRED - OPTIONAL:
             raise ValueError("含额外列，仅接受 month、product、count 及可选的 split、complete。")
+        declaration = "declared" if "complete" in fields else "undeclared"
         for index, values in enumerate(reader, 1):
             if index > CONFIG["max_records"]:
                 raise ValueError(f"CSV 最多允许 {CONFIG['max_records']} 条记录。")
@@ -72,13 +81,11 @@ def _read_panel(data: bytes) -> dict[str, dict[str, int | None]]:
             row = dict(zip(header, values))
             product, month = row["product"], row["month"]
             _ordinal(month, line + "的 month ")
-            if not product or product != product.strip() or len(product) > 120 or not product.isprintable():
-                raise ValueError(f"{line}产品名须为 1 至 120 个可见字符，首尾不能有空格。")
-            if product.startswith(("=", "+", "-", "@")):
-                raise ValueError(f"{line}产品名不能以电子表格公式符号开头。")
+            _validate_product(product, line)
             if not re.fullmatch(r"[0-9]{1,9}", row["count"]):
                 raise ValueError(f"{line}的 count 须为不超过 9 位的非负整数。")
-            complete = row.get("complete", "1")
+            # Only a column absent from the entire header permits compatibility mode.
+            complete = row["complete"] if declaration == "declared" else "1"
             if complete not in {"0", "1"}:
                 raise ValueError(f"{line}的 complete 只能填 0（未完结）或 1（完整）。")
             series = panel.setdefault(product, {})
@@ -91,7 +98,24 @@ def _read_panel(data: bytes) -> dict[str, dict[str, int | None]]:
         raise ValueError(f"第 {reader.line_num} 行 CSV 格式错误，请检查引号和字段长度。") from exc
     if not panel:
         raise ValueError("CSV 只有表头，请添加产品月记录。")
-    return panel
+    return panel, declaration
+
+
+def _coverage(panel, expected):
+    observed = sorted(panel)
+    if expected is None:
+        return dict(status="unchecked", missing=[], unexpected=[], expected=[], observed=observed)
+    if not isinstance(expected, list) or not 1 <= len(expected) <= CONFIG["max_products"]:
+        raise ValueError("预期清单须包含 1 至 100 个产品原名。")
+    for pos, product in enumerate(expected, 1):
+        _validate_product(product, f"预期清单第 {pos} 项")
+    if len(set(expected)) != len(expected):
+        raise ValueError("预期产品清单有重复项。")
+    missing = sorted(set(expected) - set(observed))
+    unexpected = sorted(set(observed) - set(expected))
+    status = "mismatch" if missing or unexpected else "matched"
+    return dict(status=status, missing=missing, unexpected=unexpected,
+                expected=sorted(expected), observed=observed)
 
 
 def _abstention(series, first_month, month, past):
@@ -126,12 +150,18 @@ def _group_selected(ranked, calendar, products):
     return groups
 
 
-def analyze_csv(data: bytes, start: str, end: str, budget: int) -> dict:
+def analyze_csv(data: bytes, start: str, end: str, budget: int, expected=None) -> dict:
     """Rank over the inclusive interval, using strictly prior months for scores."""
     calendar = _calendar(start, end, budget)
-    panel = _read_panel(data)
-    products = sorted(panel)
+    panel, declaration = _read_panel(data)
+    coverage = _coverage(panel, expected)
+    products = coverage["observed"]
     rows, skipped = [], []
+    # The scope is a cross-check. It never filters or fabricates observations.
+    for product in coverage["missing"]:
+        for month in calendar[WINDOW:]:
+            skipped.append(dict(product=product, month=month, code="missing_product",
+                                reason="整份表中缺少该预期产品，请向提供者核对清单及源表。"))
     for product in products:
         series = panel[product]
         first_month = min(series)
@@ -155,6 +185,10 @@ def analyze_csv(data: bytes, start: str, end: str, budget: int) -> dict:
     result = list(ranked.values())
     summary = dict(scored=len(result), selected=sum(r["selected"] for r in result),
                    groups=groups, skipped=len(skipped), products=len(products))
+    fingerprint = hashlib.sha256(data).hexdigest()
+    scope = [fingerprint, start, end, budget, CONFIG["model_version"], coverage["expected"]]
+    scope_bytes = json.dumps(scope, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     return dict(start=start, end=end, budget=budget, summary=summary, rows=result,
-                skipped=skipped, input_sha256=hashlib.sha256(data).hexdigest(),
+                skipped=skipped, input_sha256=fingerprint, completeness=declaration,
+                coverage=coverage, scope_sha256=hashlib.sha256(scope_bytes).hexdigest(),
                 model_version=CONFIG["model_version"])

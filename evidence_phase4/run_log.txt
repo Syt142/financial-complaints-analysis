@@ -1,4 +1,4 @@
-PHASE 4 | 2026-12-21T00:08:58.931892+00:00
+PHASE 4 | 2026-12-21T05:08:33.553457+00:00
 Python 3.14.5 | Windows | PYCHARM_HOSTED=1
 python -m unittest discover -s tests -v
 test_cli_end_to_end (test_analyzer.AnalyzerTests.test_cli_end_to_end) ... ok
@@ -59,6 +59,14 @@ test_rejects_excess_data_before_expanding_calendar (test_phase4.Phase4Tests.test
 test_rejects_invalid_calendar_and_budget (test_phase4.Phase4Tests.test_rejects_invalid_calendar_and_budget) ... ok
 test_rejects_invalid_csv_without_echoing_untrusted_fields (test_phase4.Phase4Tests.test_rejects_invalid_csv_without_echoing_untrusted_fields) ... ok
 test_rejects_malformed_or_oversize_count (test_phase4.Phase4Tests.test_rejects_malformed_or_oversize_count) ... ok
+test_all_six_omissions_and_output_isolation (test_phase4_coverage.CoverageStudyTests.test_all_six_omissions_and_output_isolation) ... ok
+test_cross_endpoint_validation_rejects_inconsistent_exports (test_phase4_coverage.CoverageStudyTests.test_cross_endpoint_validation_rejects_inconsistent_exports) ... ok
+test_frozen_reference_rejects_changed_score_rank_selection_or_group (test_phase4_coverage.CoverageStudyTests.test_frozen_reference_rejects_changed_score_rank_selection_or_group) ... ok
+test_all_eight_prior_results_preserve_their_entire_original_payload (test_phase4_declarations.DeclarationTests.test_all_eight_prior_results_preserve_their_entire_original_payload) ... ok
+test_invalid_expectations_never_silently_disable_check (test_phase4_declarations.DeclarationTests.test_invalid_expectations_never_silently_disable_check) ... ok
+test_order_independent_non_filtering_check_and_scope_identity (test_phase4_declarations.DeclarationTests.test_order_independent_non_filtering_check_and_scope_identity) ... ok
+test_split_is_metadata_and_does_not_discard_preceding_history (test_phase4_declarations.DeclarationTests.test_split_is_metadata_and_does_not_discard_preceding_history) ... ok
+test_unexpected_label_with_comma_preserved_in_both_lists (test_phase4_declarations.DeclarationTests.test_unexpected_label_with_comma_preserved_in_both_lists) ... ok
 test_dropped_download_row_prevents_publication (test_phase4_eval.SystemEvaluationTests.test_dropped_download_row_prevents_publication) ... ok
 test_group_audit_detects_link_across_missing_month (test_phase4_eval.SystemEvaluationTests.test_group_audit_detects_link_across_missing_month) ... ok
 test_changed_scope_rejected_even_with_identical_row_count (test_phase4_handoff.HandoffTests.test_changed_scope_rejected_even_with_identical_row_count) ... ok
@@ -78,11 +86,11 @@ test_oracle_catches_changed_unselected_score (test_phase4_scale.ScaleStudyTests.
 test_row_limit_rejected_on_all_routes_and_reason_matters (test_phase4_scale.ScaleStudyTests.test_row_limit_rejected_on_all_routes_and_reason_matters) ... ok
 
 ----------------------------------------------------------------------
-Ran 75 tests in 1.754s
+Ran 83 tests in 2.416s
 
 OK
 Exit code: 0
-python scripts/evaluate_phase4.py --outdir results/phase4-run-dsm29_ff/artifacts
+python scripts/evaluate_phase4.py --outdir results/phase4-run-gr_tewzz/artifacts
 {
   "python": "3.14.5",
   "platform": "Windows-11-10.0.22621-SP0",
@@ -133,28 +141,28 @@ python scripts/evaluate_phase4.py --outdir results/phase4-run-dsm29_ff/artifacts
   "latency": {
     "validation": {
       "repeats": 30,
-      "p50_ms": 7.0425,
-      "p95_ms": 36.882,
-      "peak_kib": 800.60546875
+      "p50_ms": 6.7514,
+      "p95_ms": 17.7902,
+      "peak_kib": 837.3203125
     },
     "test": {
       "repeats": 30,
-      "p50_ms": 15.6926,
-      "p95_ms": 31.8609,
-      "peak_kib": 645.4609375
+      "p50_ms": 5.7207,
+      "p95_ms": 16.405,
+      "peak_kib": 649.671875
     }
   },
-  "timing_scope": "Loopback HTTP analyze + export including JSON/CSV parsing, warm, serial; nearest rank",
+  "timing_scope": "Loopback HTTP analyze + export including JSON/CSV parsing, six expected labels, warm, validation then test, serial, nearest rank",
   "memory_scope": "One separate workflow per split, Python traced allocations in client + server, not process RSS"
 }
 Exit code: 0
-python scripts/phase4_gap_study.py results/phase4-run-dsm29_ff/artifacts/gaps.csv
+python scripts/phase4_gap_study.py results/phase4-run-gr_tewzz/artifacts/gaps.csv
 Gap study: 72 removals, 468 affected windows.
 guarded_replacements total 67 runs affected 50
 zero_replacements total 19 runs affected 19
 zero_changed_scores total 253 runs affected 59
 Exit code: 0
-python scripts/phase4_independent.py --outdir results/phase4-run-dsm29_ff/artifacts
+python scripts/phase4_independent.py --outdir results/phase4-run-gr_tewzz/artifacts
 {
   "validation": {
     "matches": 144,
@@ -183,12 +191,26 @@ python scripts/phase4_independent.py --outdir results/phase4-run-dsm29_ff/artifa
   }
 }
 Exit code: 0
-python scripts/phase4_scale.py --outdir results/phase4-run-dsm29_ff/artifacts
-Scale 624: 200/200 P95_ms=33.4382 target_met=True
-Scale 5000: 200/200 P95_ms=94.7892 target_met=True
-Scale 10000: 200/200 P95_ms=121.5155 target_met=True
-Scale 30000: 200/200 P95_ms=214.8955 target_met=True
-Scale 50000: 200/200 P95_ms=299.48 target_met=True
+python scripts/phase4_coverage.py --outdir results/phase4-run-gr_tewzz/artifacts
+{
+  "baseline_sha256": "7127ac23bfbe9cd665bb74451ca33e8f55160c633b74668f49422bfd7c34b2f7",
+  "trials": 6,
+  "unchecked_detected": 0,
+  "checked_detected": 6,
+  "declared_ones_detected": 6,
+  "pending_product_months": 144,
+  "rankings_preserved": 6,
+  "shortlists_preserved": 6,
+  "matched_scored": 216,
+  "matched_selected": 30
+}
+Exit code: 0
+python scripts/phase4_scale.py --outdir results/phase4-run-gr_tewzz/artifacts
+Scale 624: 200/200 P95_ms=21.098 target_met=True
+Scale 5000: 200/200 P95_ms=75.4463 target_met=True
+Scale 10000: 200/200 P95_ms=102.7798 target_met=True
+Scale 30000: 200/200 P95_ms=199.8276 target_met=True
+Scale 50000: 200/200 P95_ms=292.8581 target_met=True
 Scale 50001: 400/400 P95_ms= target_met=
 Exit code: 0
-PHASE 4 COMPLETE | tests, HTTP, gaps, independent audit and size study completed
+PHASE 4 COMPLETE | tests, HTTP, gaps, independent audit, coverage and size study completed

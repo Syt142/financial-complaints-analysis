@@ -48,17 +48,17 @@
   "latency": {
     "validation": {
       "repeats": 30,
-      "p50_ms": 7.0425,
-      "p95_ms": 36.882,
-      "peak_kib": 800.60546875
+      "p50_ms": 6.7514,
+      "p95_ms": 17.7902,
+      "peak_kib": 837.3203125
     },
     "test": {
       "repeats": 30,
-      "p50_ms": 15.6926,
-      "p95_ms": 31.8609,
-      "peak_kib": 645.4609375
+      "p50_ms": 5.7207,
+      "p95_ms": 16.405,
+      "peak_kib": 649.671875
     }
   },
-  "timing_scope": "Loopback HTTP analyze + export including JSON/CSV parsing, warm, serial; nearest rank",
+  "timing_scope": "Loopback HTTP analyze + export including JSON/CSV parsing, six expected labels, warm, validation then test, serial, nearest rank",
   "memory_scope": "One separate workflow per split, Python traced allocations in client + server, not process RSS"
 }

@@ -20,7 +20,7 @@ h1,h2 { line-height: 1.3; font-weight: 680; letter-spacing: .02em; }
 h1 { font-size: clamp(28px,2.55vw,40px); }
 h2 { font-size: clamp(21px,1.78vw,29px); }
 [hidden] { display: none !important; }
-button,input,select {
+button,input,select,textarea {
   font: inherit; color: inherit; background: white; min-width: 0; border-radius: 7px;
   border: 1px solid #c8d0da; min-height: 38px; padding: 7px 12px;
 }
@@ -54,7 +54,7 @@ button:not(:disabled):hover, select:hover { border-color: var(--brand); color: v
 .actions button,#run { padding: 9px 23px; font-size: clamp(15px,1.22vw,19px); }
 #import { color: var(--brand); border-color: var(--brand); }
 #import:hover { background: #f2faf7; }
-#filters { padding: 14px var(--pad); gap: clamp(13px,1.65vw,27px); margin-bottom: var(--gap); }
+#filters { padding: 12px var(--pad); gap: 10px clamp(13px,1.65vw,27px); margin-bottom: var(--gap); flex-wrap: wrap; }
 .filter { gap: 12px; white-space: nowrap; font-weight: 550; }
 .filter input,.filter select { font-weight: 400; padding: 6px 10px; }
 .filter + .filter::before { content: ""; width: 1px; height: 25px; background: var(--line); margin-right: 9px; }
@@ -62,8 +62,17 @@ button:not(:disabled):hover, select:hover { border-color: var(--brand); color: v
 #budget { width: 88px; }
 .dates input { width: clamp(140px,11.4vw,182px); }
 #run { margin-left: auto; min-width: 124px; padding-block: 7px; }
+.checks,#checks-result { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 12px; }
+.checks { flex-basis: 100%; grid-column: 1/-1; border-top: 1px solid var(--line); padding-top: 10px; }
+#scope { min-height: 34px; padding-block: 4px; }
+#checks-result { flex: 1 1 360px; min-width: 0; color: var(--muted); }
+#checks-result strong { color: var(--deep); background: var(--mint); font-size: .95rem; font-weight: 600; padding: 4px 10px; border-radius: 5px; }
+#checks-result .caution { color: #75450c; background: #fff4dc; }
+#differences { flex: 1 1 210px; overflow-wrap: anywhere; }
+#custom-list { flex-basis: 100%; color: var(--muted); }
+#expected { display: block; margin-top: 5px; width: 100%; resize: vertical; color: var(--ink); }
 #workspace { display: grid; grid-template-columns: minmax(0,.96fr) minmax(0,1.04fr); gap: var(--gap); align-items: start; }
-.queue,.detail { padding: var(--pad); height: max(525px,calc(100dvh - 119px - 12.3vw)); }
+.queue,.detail { padding: var(--pad); height: max(525px,calc(100dvh - 170px - 12.3vw)); }
 .queue { display: flex; flex-direction: column; }
 .tabs { gap: 10px; padding-block: 15px; flex-wrap: wrap; }
 .tabs button { padding: 5px 16px; min-height: 34px; background: #f8f9fb; font-weight: 500; }
@@ -118,7 +127,7 @@ tbody tr.active { background: var(--mint); color: #073831; }
 .review-pending #rank { background: #fff4dc; color: #75450c; }
 @media (min-width: 951px) {
   #workspace.review-pending { align-items: stretch; }
-  .review-pending .queue,.review-pending .detail { height: auto; max-height: max(410px,calc(100dvh - 208px - 12.3vw)); }
+  .review-pending .queue,.review-pending .detail { height: auto; max-height: max(410px,calc(100dvh - 259px - 12.3vw)); }
 }
 .sequence { gap: 16px; flex-wrap: wrap; margin-top: 16px; }
 .sequence span { font-weight: 550; }
@@ -157,6 +166,7 @@ a { color: var(--brand); text-underline-offset: 4px; }
   .filter input,.filter select { flex: 1; }
   #dataset,.dates input,#budget { width: auto; }
   .dates { order: 2; grid-column: 1/-1; }
+  .checks { order: 2; }
   #run { order: 3; grid-column: 1/-1; width: 100%; }
   #workspace { display: flex; flex-direction: column; }
   .queue,.detail { height: auto; width: 100%; }
@@ -184,6 +194,9 @@ a { color: var(--brand); text-underline-offset: 4px; }
   #handoff { flex-direction: column; align-items: stretch; }
   #filters { grid-template-columns: minmax(0,1fr) 110px; gap: 10px; }
   .filter { gap: 6px; min-width: 0; }
+  .checks .filter { flex-basis: 100%; }
+  #checks-result { gap: 6px; }
+  #checks-result strong { padding: 4px 7px; }
   .filter input,.filter select { padding: 5px 3px; font-size: 13px; }
   .dates input { width: 0; }
   .dash { display: none; }

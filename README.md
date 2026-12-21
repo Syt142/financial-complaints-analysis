@@ -4,9 +4,9 @@
 
 ## 阶段四 · 投诉复核台
 
-[阶段四论文（PDF）](docs/phase4_report/85263225孙永滔_85263224束琪遇_phase4_report.pdf) · [可编辑稿与配图](docs/phase4_report/报告4_可编辑稿.md) · [修订版提交](https://github.com/Syt142/financial-complaints-analysis/tree/phase-4-submission-v2) · [初版存档](https://github.com/Syt142/financial-complaints-analysis/tree/phase-4-submission)
+[阶段四论文（PDF）](docs/phase4_report/85263225孙永滔_85263224束琪遇_phase4_report.pdf) · [可编辑稿与配图](docs/phase4_report/报告4_可编辑稿.md) · [阶段四正式提交](https://github.com/Syt142/financial-complaints-analysis/tree/phase-4-submission)
 
-本次修订在[规模实验方案](https://github.com/Syt142/financial-complaints-analysis/tree/cd00adca695827ed310800b7bbefdbccbb1d09c5)确定后实测。论文内代码和数据链接指向[系统与实测记录](https://github.com/Syt142/financial-complaints-analysis/tree/d42378a90fbe05fc92203049ba1a2143ce8e0e5b)，完整版标签另含本次修订的论文及生成脚本。
+正式标签同时包含系统、实测记录和报告。论文另标出代码与实验记录的固定提交，方便直接核查。两期评分与名单均对照[修订前的冻结结果](evidence_phase4/baseline)核查。[规模实验方案](configs/phase4_scale.json)在测量前确定。
 
 使用 Python 3.10 或以上版本。在 PyCharm 打开整个项目，选中 **阶段四：启动投诉复核台**，点击运行，浏览器会打开本机页面。也可以在项目根目录运行下列命令。应用和系统评估只使用标准库，压缩包内含演示所需的聚合数据。
 
@@ -17,22 +17,25 @@ python -m complaints_analyzer.phase4_server
 1. 默认载入 2023–2024 年验证期，首行是 2024 年 4 月债务催收。点击“连续归组”，从 4 月切到 2 月，查看 8,772 条的计算依据。导出保留 20 行月度明细。
 2. 选择“历史零波动”，查看 100 增至 130 的得分。把 [normal.csv](data/phase4/normal.csv) 另存一份，把末行改成 137，导入后应得到 37 分。上传沿用当前起止月与名额，本例均用 2024-01，名额 1。
 3. 选择“入选与待查并存”。去掉车辆贷款或租赁在 2022 年 2 月的一行后，142 个产品月可评分，仍有 20 条入选，另有 2 条待查。下载主名单及待核查表，检查两表的输入指纹、区间、名额和模型版本。补回该行的 741 条后重新导入，或直接上传[完整面板](evidence_phase2/panel.csv)。核对恢复的 144 个评分和原名单，待查应归零。
-4. 选择“产品月重复”查看错误行。用[重复样例](data/phase4/duplicate.csv)的副本上传，确认两项导出均停用，删除副本末行后以同名文件重传，核对下载分数 30。按 Ctrl+C 或 PyCharm 停止按钮关闭服务。
+4. 选择“产品月重复”查看错误行。用[重复样例](data/phase4/duplicate.csv)的副本上传，确认两项导出均停用，删除副本末行后以同名文件重传，核对下载分数 30。
+5. 选“整类产品缺失”，对同一份 [omitted.csv](data/phase4/omitted.csv) 分别用“参考六类”和“无清单”复核。应分别显示 24 和 0 条待查，两个结果均选出相同的 20 条。只有预先知道要收哪六类，才能指出漏传了车辆贷款。按 Ctrl+C 或 PyCharm 停止按钮关闭服务。
 
-**阶段四：系统测试与评估** 对应以下一键入口。它依次运行全项目 75 项回归测试（阶段四 31 项）、18 个 HTTP 场景、两期各 30 轮计时、72 个缺月对照、独立复算及分规模实验。成功结果写入 `results/phase4/`。实测时间随设备和系统负载变化。浏览器走查单独运行，不与上述测试累加。
+旧表没有 `complete` 整列时会提示“完整性未声明”，请核实月结状态后再使用。若有该列，每行只能填 0 或 1，空白会报错。[产品覆盖与月度完整性对照](docs/phase4_coverage.md)可核对这两个问题的区别。
+
+**阶段四：系统测试与评估** 对应以下一键入口。它依次运行全项目 83 项回归测试（阶段四 39 项）、18 个 HTTP 场景、两期各 30 轮计时、72 个缺月对照、独立复算、整类缺失与完整性对照及分规模实验。成功结果写入 `results/phase4/`。实测时间随设备和系统负载变化。浏览器走查单独运行，不与上述测试累加。
 
 ```text
 python scripts/run_phase4.py
 python scripts/verify_phase4.py results/phase4
 ```
 
-直接核查提交版记录可用 `python scripts/verify_phase4.py`，会从逐轮记录重算分位数，并核对缺月对照、交接清单和配置指纹。命令不会启动新实验。
+直接核查提交版记录可用 `python scripts/verify_phase4.py`，会从逐轮记录重算分位数，并核对 5 份冻结结果、缺月对照、整类缺失、完整性声明、交接清单和配置指纹。命令不会启动新实验。
 
 [接口、边界和复现说明](docs/phase4_protocol.md) · [运行日志](evidence_phase4/run_log.txt) · [逐项验收](evidence_phase4/tasks.csv) · [缺月对照](evidence_phase4/gaps.csv) · [运行配置](configs/phase4.json)
 
 [独立复算方法](docs/phase4_independent.md) · [交叉统计](evidence_phase4/gap_cross.csv) · [逐项对照](evidence_phase4/artifact_tasks.csv) · [规模实验方案](configs/phase4_scale.json) · [规模结果](evidence_phase4/scale.csv) · [浏览器记录](evidence_phase4/browser.json)
 
-可选的 12 项浏览器走查需 Node.js、可加载的 Playwright 和 Edge，执行 `python scripts/run_phase4_browser.py`。重建论文可在装有 `requirements-report.txt` 依赖的 Windows Python 环境执行 `python scripts/build_phase4_report.py --output-dir results/phase4_paper`。默认读取已入库的实测记录和浏览器截图，使用 Windows 字体 SimSun、SimHei 和 Consolas。
+可选的 18 项浏览器走查需 Node.js、可加载的 Playwright 和 Edge，执行 `python scripts/run_phase4_browser.py`。重建论文可在装有 `requirements-report.txt` 依赖的 Windows Python 环境执行 `python scripts/build_phase4_report.py --output-dir results/phase4_paper`。默认读取已入库的实测记录和浏览器截图，使用 Windows 字体 SimSun、SimHei 和 Consolas。
 
 ## 阶段三 · 三种方法的比较与模型选择
 

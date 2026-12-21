@@ -20,14 +20,22 @@ function csvRows(csv) {
   });
 }
 
-function checkBatch(rows, buffer, scored, skipped) {
+function checkBatch(rows, buffer, scored, skipped, {completeness = "undeclared", coverage = "matched",
+                                                   missing = [], extra = []} = {}) {
+  assert(rows.length > 0);
+  assert.match(rows[0].scope_sha256, /^[0-9a-f]{64}$/);
   const expected = {
     input_sha256: digest(buffer), review_start: "2023-01", review_end: "2024-12",
     budget: "20", scored: String(scored), selected: "20", skipped: String(skipped),
-    model_version: "mad12-v1",
+    model_version: "mad12-v1", scope_sha256: rows[0].scope_sha256, completeness,
+    completeness_note: completeness === "declared" ? "已提供完整性标记" : "完整性未声明",
+    coverage_status: coverage,
+    coverage_note: {unchecked: "产品覆盖未核对", matched: "产品清单一致", mismatch: "产品清单不一致"}[coverage],
   };
   for (const row of rows) {
     for (const [key, value] of Object.entries(expected)) assert.equal(row[key], value, key);
+    assert.deepEqual(JSON.parse(row.missing_products), missing);
+    assert.deepEqual(JSON.parse(row.unexpected_products), extra);
   }
 }
 
@@ -72,6 +80,8 @@ async function walkthrough(browser, baseURL, out) {
   assert.match(await page.title(), /投诉复核台/);
   await match("monthly", "20");
   await match("count", "12,912");
+  await match("declaration", "完整性未声明");
+  await match("coverage", "产品清单一致");
   assert.equal(await at("records").locator("tr").count(), 20);
   assert.equal(await at("chart").locator("circle").count(), 13);
   assert.equal(await at("months").locator("button").count(), 6);
@@ -101,6 +111,8 @@ async function walkthrough(browser, baseURL, out) {
   await match("grouped", "6");
   cases.push("Holdout: 10 selected months and 6 groups");
   await change("missing");
+  assert.equal(await at("scope").inputValue(), "none");
+  await match("coverage", "产品覆盖未核对");
   await match("reason", "2023-06");
   assert(await at("export").isDisabled());
   assert(await at("pending").isEnabled());
@@ -152,8 +164,10 @@ async function walkthrough(browser, baseURL, out) {
   await at("skipped").click();
   await match("reason", "2022-02");
   await match("batch", digest(mixed).slice(0, 12));
+  await match("batch", "滚动 MAD · 12 个月");
   assert.equal(await at("records").locator("tr").count(), 2);
   const deferred = await download("pending");
+  await match("batch", deferred[0].scope_sha256.slice(0, 12));
   assert.equal(selected.length, 20);
   assert.equal(deferred.length, 2);
   checkBatch([...selected, ...deferred], mixed, 142, 2);
@@ -187,10 +201,96 @@ async function walkthrough(browser, baseURL, out) {
   assert(await at("handoff").isHidden());
   assert.deepEqual(await download("export"), original);
   cases.push("Parameter edit disables both exports; same-name corrected upload restores all original rows and clears pending state");
+  const scores = rows => rows.map(r => [r.product, r.month, r.score, r.rank]);
+  const flagged = panel.toString("utf8").trimEnd().split(/\r?\n/).map((line, i) => line + (i ? ",1" : ",complete"));
+  assert.equal(flagged.length, 625);
+  const allComplete = Buffer.from(flagged.join("\n"));
+  await upload("flags.csv", allComplete);
+  await match("declaration", "已提供完整性标记");
+  const declared = await download("export");
+  checkBatch(declared, allComplete, 144, 0, {completeness: "declared"});
+  assert.deepEqual(scores(declared), scores(original));
+  cases.push("Complete flags declared for all 624 rows: same 20 selections and scores as undeclared legacy data");
+  for (const bad of ["", "2"]) {
+    await upload("flags.csv", Buffer.from(flagged.join("\n").slice(0, -1) + bad), 400);
+    await match("message", "第 625 行的 complete");
+    assert(await at("checks-result").isHidden());
+    assert(await at("export").isDisabled());
+    assert(await at("pending").isDisabled());
+  }
+  cases.push("Blank and illegal complete values identify line 625, clear stale indicators and block both exports");
+  const vehicle = "Vehicle loan or lease";
+  const omitted = await fs.readFile(path.join(__dirname, "../data/phase4/omitted.csv"));
+  const kept = csvRows(omitted.toString("utf8"));
+  const source = csvRows(panel.toString("utf8"));
+  assert.deepEqual(kept, source.filter(r => r.product !== vehicle));
+  assert.equal(source.length - kept.length, 104);
+  await change("omitted");
+  assert.equal(await at("scope").inputValue(), "reference");
+  await match("summary", "120 个产品月已评分");
+  await match("coverage", "产品清单不一致");
+  await match("differences", vehicle);
+  await match("handoff-title", "20 条入选，24 个产品月待核查");
+  await at("skipped").click();
+  await match("records", "整类产品缺失");
+  const controls = await at("filters").boundingBox();
+  const handoff = await at("handoff").boundingBox();
+  await page.screenshot({path: path.join(out, "omitted.png"), clip: {
+    x: controls.x, y: controls.y, width: controls.width, height: handoff.y + handoff.height - controls.y,
+  }});
+  const active = await download("export");
+  const absent = await download("pending");
+  assert.equal(active.length, 20);
+  assert.equal(absent.length, 24);
+  checkBatch([...active, ...absent], omitted, 120, 24, {coverage: "mismatch", missing: [vehicle]});
+  assert(absent.every(r => r.code === "missing_product" && r.product === vehicle));
+  const months = Array.from({length: 24}, (_, i) => new Date(Date.UTC(2023, i, 1)).toISOString().slice(0, 7));
+  assert.deepEqual(absent.map(r => r.month).sort(), months);
+  cases.push("Six expected products: removing all 104 vehicle rows yields 120 scored, 20 selected and 24 distinct pending months with shared scope");
+  await at("scope").selectOption("none");
+  assert(await at("export").isDisabled());
+  assert(await at("pending").isDisabled());
+  assert(await at("checks-result").isHidden());
+  await analyze(() => at("run").click());
+  await match("coverage", "产品覆盖未核对");
+  await match("skipped", "待核查 0");
+  assert(await at("pending").isDisabled());
+  const unchecked = await download("export");
+  checkBatch(unchecked, omitted, 120, 0, {coverage: "unchecked"});
+  assert.deepEqual(scores(unchecked), scores(active));
+  assert.notEqual(unchecked[0].scope_sha256, active[0].scope_sha256);
+  cases.push("Same file without a list: coverage unchecked, zero pending, same 20 selections but different scope fingerprint");
+  const names = [...new Set(kept.map(r => r.product))];
+  assert.equal(names.length, 5);
+  assert(names.some(name => name.includes(",")));
+  await at("scope").selectOption("custom");
+  await at("expected").fill([...names, vehicle].join("\n"));
+  await analyze(() => at("run").click());
+  assert.deepEqual(await download("pending"), absent);
+  await at("expected").fill(names.join("\n"));
+  assert(await at("export").isDisabled());
+  assert(await at("pending").isDisabled());
+  await analyze(() => at("run").click());
+  await match("coverage", "产品清单一致");
+  await match("skipped", "待核查 0");
+  const custom = await download("export");
+  checkBatch(custom, omitted, 120, 0);
+  assert.notEqual(custom[0].scope_sha256, unchecked[0].scope_sha256);
+  await at("expected").fill(names.filter(name => name !== "Mortgage").join("\n"));
+  await upload("omitted.csv", omitted);
+  await match("differences", "额外 房贷（Mortgage）");
+  checkBatch(await download("export"), omitted, 120, 0, {coverage: "mismatch", extra: ["Mortgage"]});
+  cases.push("Custom list preserves commas, invalidates exports on edits, matches all five names and reports extra Mortgage after upload");
   await at("help").click();
   assert(await at("manual").isVisible());
   await page.keyboard.press("Escape");
   await page.setViewportSize({width: 390, height: 844});
+  await change("omitted");
+  await match("differences", vehicle);
+  await match("skipped", "待核查 24");
+  assert(await at("pending").isVisible());
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  cases.push("Mobile omitted product: missing name and 24 pending months remain visible without page overflow");
   await change("mixed");
   await at("skipped").click();
   await match("reason", "2022-02");

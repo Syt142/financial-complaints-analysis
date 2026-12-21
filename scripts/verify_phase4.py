@@ -32,8 +32,14 @@ def verify(folder):
                 and values[28] == float(summary["p95_ms"]), "Quantile mismatch")
 
     log = (folder / "run_log.txt").read_text(encoding="utf-8")
-    require(re.search(r"Ran 75 tests in ", log) and "PHASE 4 COMPLETE" in log
-            and log.count("Exit code: 0") == 5, "Incomplete run")
+    count = re.search(r"Ran (\d+) tests in ", log)
+    passed = re.findall(r"^test_.*? \.\.\. ok$", log, flags=re.M)
+    require(count and int(count[1]) == len(passed) >= 83 and len(set(passed)) == len(passed)
+            and "PHASE 4 COMPLETE" in log and log.count("Exit code: 0") == 6, "Incomplete run")
+    baseline = ROOT / "evidence_phase4/baseline"
+    for name in ("independent_scores", "groups", "tasks", "gaps", "comparison"):
+        f = name + ".csv"
+        require((folder / f).read_bytes() == (baseline / f).read_bytes(), f"Frozen result changed: {f}")
     tasks, metrics = read("tasks"), load("metrics")
     require(len({r["case"] for r in tasks}) == len(tasks) == 18 and
             all(r["expected"] == r["observed"] and r["passed"] == "True" for r in tasks), "Task failure")
@@ -59,6 +65,34 @@ def verify(folder):
                 and r["skipped"] == "2" for r in selected + pending), "Mixed input")
     require(all(r["input_sha256"] == metrics["panel_sha256"] and r["skipped"] == "0" for r in fixed),
             "Missing recovery")
+    for batch in (selected + pending, fixed):
+        require(len({r["scope_sha256"] for r in batch}) == 1 and
+                all(r["coverage_status"] == "matched" and r["completeness"] == "undeclared"
+                    and r["completeness_note"] == "完整性未声明" for r in batch), "Handoff status")
+    require(selected[0]["scope_sha256"] != fixed[0]["scope_sha256"], "Stale scope")
+    trials, summary = read("coverage"), load("coverage")
+    original = Counter(r["product"] for r in read("independent_scores")
+                       if r["split"] == "validation" and r["selected"] == "True")
+    require(len(trials) == len(original) == 6 and {r["omitted_product"] for r in trials} == set(original),
+            "Missing product trials")
+    require(summary["baseline_sha256"] == sha256((baseline / "independent_scores.csv").read_bytes()).hexdigest()
+            and [summary[k] for k in ("trials", "unchecked_detected", "checked_detected", "declared_ones_detected",
+                 "pending_product_months", "rankings_preserved", "shortlists_preserved", "matched_scored", "matched_selected")]
+            == [6, 0, 6, 6, 144, 6, 6, 216, 30], "Coverage summary")
+    for r in trials:
+        require([int(r[k]) for k in ("removed_rows", "remaining_rows", "scored", "selected",
+                 "unchecked_missing", "checked_missing", "unchecked_pending", "checked_pending",
+                 "original_top20_exits")] == [104, 520, 120, 20, 0, 1, 0, 24, original[r["omitted_product"]]]
+                and all(r[k] == "True" for k in ("same_rankings", "same_selected", "declared_ones_detected")),
+                "Coverage trial")
+    flags = read("completeness")
+    require([[r[k] for k in ("case", "http_status", "scored", "selected", "pending", "matches_frozen",
+                               "same_main", "error_line")] for r in flags] == [
+        ["validation", "200", "144", "20", "0", "144", "20", ""],
+        ["test", "200", "72", "10", "0", "72", "10", ""],
+        ["explicit_zero", "200", "132", "20", "12", "", "", ""],
+        ["blank", "400", "", "", "", "", "", "3"], ["illegal", "400", "", "", "", "", "", "3"]
+    ], "Completeness cases")
     spec = load("scale_protocol")
     require(spec["recovery_after_rejection"] and
             spec["plan_sha256"] == sha256((ROOT / "configs/phase4_scale.json").read_bytes()).hexdigest()
@@ -76,9 +110,9 @@ def verify(folder):
             and int(scale[-1]["bytes"]) < 2**21, "Boundary rejection")
     if (folder / "browser.json").is_file():
         browser = load("browser")
-        require(not browser["faults"] and len(browser["cases"]) == 12, "Browser walkthrough")
-        print("Edge: 12 recorded checks, no reported faults")
-    print("Verified: 75 tests, 18 scenarios, 216 comparisons, 72 paired gaps, 20+2 handoff, 150 timings.")
+        require(not browser["faults"] and len(set(browser["cases"])) == len(browser["cases"]) == 18, "Browser walkthrough")
+        print("Edge: 18 recorded checks, no reported faults")
+    print(f"Verified: {len(passed)} tests, 18 scenarios, 216 comparisons, 72 paired gaps, 6 product omissions, 5 declaration checks, 20+2 handoff, 150 timings.")
 
 
 if __name__ == "__main__":

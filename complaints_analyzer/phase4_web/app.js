@@ -13,6 +13,7 @@ const products = new Map([
 ]);
 const label = name => products.get(name) || name;
 const reasonLabels = {
+  missing_product: "整类产品缺失",
   missing_month: "缺少当月记录", incomplete_month: "当月未完结",
   insufficient_history: "历史不足", missing_history: "历史缺月",
   incomplete_history: "历史月未完结",
@@ -40,12 +41,41 @@ function populateOptions() {
   const defaults = {
     validation: ["2023-01", "2024-12", 20],
     mixed: ["2023-01", "2024-12", 20],
+    omitted: ["2023-01", "2024-12", 20],
     test: ["2025-01", "2025-12", 10],
   };
   const [start, end, budget] = defaults[key] || ["2024-01", "2024-01", 1];
   $("start").value = start;
   $("end").value = end;
   $("budget").value = budget;
+  $("scope").value = defaults[key] ? "reference" : "none";
+  $("custom-list").hidden = true;
+}
+
+function expectedProducts() {
+  if ($("scope").value === "none") return null;
+  if ($("scope").value === "reference") return [...products.keys()];
+  const names = $("expected").value.split(/\r?\n/).filter(name => name.trim());
+  if (!names.length) throw new Error("请逐行填写预期产品的原名，或选择“无清单”。");
+  return names;
+}
+
+function showChecks({ completeness, coverage }) {
+  const declared = completeness === "declared";
+  $("declaration").textContent = declared ? "已提供完整性标记" : "完整性未声明";
+  $("declaration").classList.toggle("caution", !declared);
+  const { status, observed, expected, missing, unexpected } = coverage;
+  const titles = { matched: "产品清单一致", mismatch: "产品清单不一致", unchecked: "产品覆盖未核对" };
+  $("coverage").textContent = titles[status];
+  $("coverage").classList.toggle("caution", status !== "matched");
+  const rawLabel = name => products.has(name) ? label(name) + "（" + name + "）" : name;
+  const details = [];
+  if (status === "unchecked") details.push("仅分析表内 " + observed.length + " 类，无法判断整类缺失");
+  else if (status === "matched") details.push("已核对 " + expected.length + " 类产品");
+  if (missing.length) details.push("缺少 " + missing.map(rawLabel).join("、"));
+  if (unexpected.length) details.push("额外 " + unexpected.map(rawLabel).join("、"));
+  $("differences").textContent = details.join("　·　");
+  $("checks-result").hidden = false;
 }
 
 function invalidate(note) {
@@ -57,6 +87,7 @@ function invalidate(note) {
   $("export").removeAttribute("aria-describedby");
   $("pending").disabled = true;
   $("handoff").hidden = true;
+  $("checks-result").hidden = true;
   $("workspace").classList.remove("review-pending");
   $("run").disabled = false;
   $("message").hidden = true;
@@ -69,7 +100,7 @@ function invalidate(note) {
   $("months").replaceChildren();
   $("values").replaceChildren();
   for (const id of ["product", "rank", "subtitle", "reason", "count", "baseline", "scale", "formula", "explanation",
-                    "batch", "handoff-title", "handoff-note"]) {
+                    "batch", "handoff-title", "handoff-note", "declaration", "coverage", "differences"]) {
     $(id).textContent = "";
   }
   $("placeholder").hidden = false;
@@ -117,6 +148,9 @@ async function analyze() {
   const { signal } = controller;
   $("run").disabled = true;
   try {
+    const expected = expectedProducts();
+    if (expected) params.set("expected", JSON.stringify(expected));
+    if (params.toString().length > 60000) throw new Error("预期产品清单过长，请缩短清单后重新分析。");
     const body = await readSource(signal);
     const response = await request("analyze", body, params, signal);
     const report = await response.json();
@@ -132,10 +166,11 @@ async function analyze() {
     }
     current = { body, params, report, selected, groups };
     const { summary, start, end } = report;
+    showChecks(report);
     const range = start === end ? start : start + " — " + end;
     $("summary").replaceChildren(
       element("span", range.replaceAll("-", ".")),
-      element("span", summary.products + " 类产品"),
+      element("span", "表内 " + report.coverage.observed.length + " 类产品"),
       element("span", summary.scored + " 个产品月已评分"),
     );
     $("export").disabled = !selected.length;
@@ -177,9 +212,9 @@ async function exportRows(action) {
     if (signal.aborted) return;
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    const { start, end, budget, input_sha256 } = snapshot.report;
+    const { start, end, budget, input_sha256, scope_sha256 } = snapshot.report;
     const prefix = pending ? "待核查表" : "复核名单";
-    link.download = [prefix, start, end, budget, input_sha256.slice(0, 12)].join("_") + ".csv";
+    link.download = [prefix, start, end, budget, input_sha256.slice(0, 12), scope_sha256.slice(0, 12)].join("_") + ".csv";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     if (!pending && snapshot.report.skipped.length) {
@@ -345,8 +380,9 @@ function showDetail(row, tr) {
   $("detail").scrollTop = 0;
   if (row.reason) {
     $("reason").textContent = row.reason;
-    const { model_version, input_sha256 } = current.report;
-    $("batch").textContent = "模型版本 " + model_version + "　·　输入指纹前 12 位 " + input_sha256.slice(0, 12);
+    const { input_sha256, scope_sha256 } = current.report;
+    $("batch").textContent = "滚动 MAD · 12 个月　输入指纹 " + input_sha256.slice(0, 12) +
+      "　范围指纹 " + scope_sha256.slice(0, 12);
     return;
   }
   for (const key of ["count", "baseline", "scale"]) $(key).textContent = format(row[key]);
@@ -384,9 +420,14 @@ $("filters").addEventListener("submit", event => {
   event.preventDefault();
   analyze();
 });
-for (const id of ["start", "end", "budget"]) {
+for (const id of ["start", "end", "budget", "expected"]) {
   $(id).addEventListener("input", () => invalidate("参数已修改，请重新分析。"));
 }
+$("scope").addEventListener("change", () => {
+  $("custom-list").hidden = $("scope").value !== "custom";
+  invalidate("产品范围已修改，请重新分析。");
+  if (!$("custom-list").hidden) $("expected").focus();
+});
 $("dataset").addEventListener("change", () => {
   populateOptions();
   analyze();
