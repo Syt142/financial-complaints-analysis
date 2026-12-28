@@ -113,9 +113,14 @@ class Paper:
         d.line(L,H-49,L+35,H-49)
         d.drawCentredString(W/2,33,str(self.page))
 
-    def p(self,s,size=S,lead=LINE,indent=True,before=0,after=6,bold=False,color=INK,center=False,prefix=""):
-        style=ParagraphStyle("text",fontName="Hei" if bold else "Song",fontSize=size,leading=lead,
-                             wordWrap="CJK",firstLineIndent=(size*2 if indent else 0),rightIndent=0 if center else 8,
+    def p(self,s,size=S,lead=LINE,indent=True,before=0,after=6,bold=False,color=INK,center=False,prefix="",font="Song"):
+        # Keep the same type sizes and single leading. Only adjust spacing around blocks.
+        if self.page in (2, 3, 4, 6):
+            cap = {2: 5.3, 3: 4.25, 4: 5.4, 6: 2.85}[self.page]
+            before = min(before, cap)
+            after = min(after, cap)
+        style=ParagraphStyle("text",fontName="Hei" if bold else font,fontSize=size,leading=lead,
+                             wordWrap="CJK",firstLineIndent=(size*2 if indent else 0),rightIndent=0 if center or font!="Song" else 8,
                              alignment=1 if center else 0,textColor=color)
         item=Paragraph(s,style)
         self.y-=item.wrap(B,1000)[1]+before
@@ -151,7 +156,7 @@ class Paper:
         tab.setStyle(TableStyle(fmt))
         self.y-=tab.wrap(B,1200)[1]
         tab.drawOn(self.doc,L,self.y)
-        self.y-=7
+        self.y-=3 if self.page==6 else 7
         self.md.append("\n".join("| "+" | ".join(map(str,row))+" |" for row in [headers,["---"]*len(headers),*data]))
 
     def fig(self,n,title,d):
@@ -217,7 +222,7 @@ def flow():
         ("逐条读取","16,545,376条投诉","UTC收件月及原名"),
         ("建立面板","6类 × 104个月","共624个产品月"),
         ("判断能否评分","当月与前12个月","逐月核对可用性"),
-        ("分开交接","可评项按分数排序","待查项追溯源月")]):
+        ("分开交接","可评项按得分排序","待查项追溯源月")]):
         x=i*(block+13)
         box(d,x,22,block,59,PALE if i==3 else LIGHT)
         txt(d,x+block/2,66,a,11,T,"middle",True)
@@ -398,6 +403,46 @@ def check_report_claims(scores, hits, cases, cost):
     return rerun
 
 
+def verify_subgroups_and_rounds(gaps, cases):
+    """Compare the two 72-row records and match residual inputs to recorded single gaps."""
+    def keyed(records):
+        keyed_counts = {(r["product"], r["gap"]): int(r["zero_changed_scores"])
+                        for r in records}
+        assert len(records) == len(keyed_counts) == 72
+        return keyed_counts
+
+    observed = keyed(gaps)
+    assert observed == keyed(rows(ROOT/"evidence_phase4/independent_gaps.csv"))
+    by_product = {}
+    for product in {key[0] for key in observed}:
+        changes = [observed[product, f"2022-{month:02}"] for month in range(1, 13)]
+        by_product[product] = (sum(n > 0 for n in changes), sum(changes))
+    assert by_product == {
+        "Debt collection": (11, 56), "Vehicle loan or lease": (11, 54),
+        "Checking or savings account": (11, 53), "Mortgage": (11, 44),
+        "Money transfer, virtual currency, or money service": (9, 25),
+        "Student loan": (6, 21),
+    }
+    assert sum(n > 0 for n in observed.values()) == 59 and sum(observed.values()) == 253
+
+    # Count a request per round. No second human exchange was timed or observed.
+    quarter = [r for r in cases if r["horizon"] == "3"]
+    singles = {(r["year"], r["product"], r["deleted"]): r
+               for r in quarter if r["gaps"] == "1"}
+    extra = [r for r in quarter if r["first_exact"] == "0" and r["map_exact"] == "1"]
+    assert len(extra) == 540
+    matched = set()
+    for case in extra:
+        assert case["first_hits"] == "1" and case["map_hits"] == "2"
+        assert case["first_left"] == "3" and case["map_left"] == "0"
+        remaining, = set(case["deleted"].split("|")) - set(case["disclosed"].split("|"))
+        key = case["year"], case["product"], remaining
+        single = singles[key]
+        assert single["disclosed"] == remaining and single["first_left"] == "0"
+        matched.add(key)
+    assert len(matched) == 108
+
+
 def article(a):
     verify(E)
     p,h,n,t,f=a.p,a.h,a.note,a.table,a.fig
@@ -452,6 +497,7 @@ def article(a):
     assert [ranking[r["product"],r["month"]] for r in changed[-2:]]==[21,22]
     assert [r["rank"] for r in changed[-2:]]==["19","20"]
     gaps=rows(phase4/"gaps.csv")
+    verify_subgroups_and_rounds(gaps, cases)
     assert [sum(int(r[k]) for r in gaps) for k in
             ["abstained","original_top_affected","zero_changed_scores"]]==[468,67,253]
     omission=rows(phase4/"coverage.csv")
@@ -489,7 +535,7 @@ def article(a):
         ["二","一个复核名额对应什么？","6类产品覆盖104个月，形成624个产品月。","我确定按产品月排序、验证期取前20项，要求从原始记录说明构建过程。"],
         ["三","怎样公平选择模型？","验证期200次模拟中，三种方法命中94、37、60次。","我确认三种方法共用注入位置和名额，要求核查选型依据与仓库版本。"],
         ["四","名单相同能否说明结果相同？","72轮中误填零累计改变253项次得分。","我要求分别核对名次和得分，再检查缺月、整类漏传和月结声明。"],
-        ["五","接手者能否一次找到待补月份？","季度双缺月共792例，首次列全净增540例。","我要求逐案核算单补效果，并区分缺口数、恢复的评分数和新增收益。"]
+        ["五","接手者能否一次找到待补月份？","季度双缺月共792例，首次列全净增540例。","我要求逐案核算单补效果，并区分缺口数、恢复评分的项次和新增收益。"]
     ],[35,93,146,203],4.3,centers=(0,),accent=(5,))
     n("表1说明，验收一份名单还需要追查原始数据、排序规则和未评分的原因。")
     h("1.1　个人贡献与共同成果的界限",True)
@@ -511,7 +557,7 @@ def article(a):
     p("我用零波动样例检验评分规则。以此前12个月的中位数为基准，用中位数绝对偏差（MAD）的1.4826倍衡量波动，尺度最低取1。若历史每月均为100条，当月升至130条，代码1算得30分。另一个测试改写未来月份的计数，检查过去得分是否随之变化。")
     a.code(1,"增长得分的计算与零波动保护","complaints_analyzer/phase2.py",83,88)
     h("2.3　阶段三　把选型和事后解释分开",True)
-    p("表2以四档增幅中最小的25%比较三种方法。各方法共用面板、种子和注入位置，每次仅增加一个产品月的计数。若该位置入选则记为命中。验证期取前20名，2025年保留期取前10名。")
+    p("异常检测方法的适用性取决于数据特点和异常定义[5]。表2以四档增幅中最小的25%比较三种方法。各方法共用面板、种子和注入位置，每次仅增加一个产品月的计数。若该位置入选则记为命中。验证期取前20名，2025年保留期取前10名。")
     t("表2　同一时期各方法的配对检出结果",["比较方法","验证期命中","保留期命中","复核得分所需信息"],
       [[name,str(hits["validation",k])+"/200",str(hits["test",k])+"/200",reason] for k,name,reason in [
           ("mad","滚动MAD","近12个月的计数与波动"),
@@ -528,21 +574,21 @@ def article(a):
     h("3.1　阶段四　检验一份看起来正常的名单",True)
     p("完整输入下，验证期144项与保留期72项合计216项，独立复算的名次完全一致。59项得分有浮点尾差，最大绝对差约为1.14e-13，均通过相对、绝对容差各为1e-12的检验。我再从原表中只删一行，检查名单会怎样变化。")
     p("回到开头的例子。2022年2月，车辆贷款或租赁有741条投诉。删去这一行，2023年1月和2月因历史不足转入待查，3月的历史从上年3月开始，仍能评分。原排名第21和第22的产品月顺次升至第19、第20位。只检查名单长度就发现不了这次替换。")
-    p("我把缺行与确实没有投诉分开处理。填零等于对缺失的原因作出假设[3]。将六类产品与2022年的12个月交叉组合，每轮从完整表中删一行。表3对照了误填零与保留原值两种结果。")
+    p("我把缺行与确实没有投诉分开处理。填零等于对缺失的原因作出假设[3][6]。将六类产品与2022年的12个月交叉组合，每轮从完整表中删一行。表3对照了误填零与保留原值两种结果。")
     t("表3　单月缺失被误填为零时，名单和得分的变化",
       ["入选成员","得分","轮数","改变的得分（项次）","验收含义"],[
        ["不变","不变","13","0","两项检查均未发现差异"],
        ["不变","变化","40","150","单看名单会漏掉改分"],
        ["变化","变化","19","103","复核对象随之改变"],
        ["合计","—","72","253","每个产品月按轮次累计"]],[80,68,48,121,160],3.3,(1,2,3),(2,))
-    p("表3中，名单不变的53轮里有40轮发生改分。若保留缺口并暂缓评分，72轮累计有468项次待查，其中67项次原本会入选。我的取舍是把受影响的月份单独列出，交接时同时给出主名单和待查表。这样做的代价是接手者需要再查多个窗口。")
+    p("表3中，名单不变的53轮里有40轮发生改分。各产品均测12轮。按改分项次计，债务催收最多（11轮56项次），助学贷款最少（6轮21项次）。其余为车贷11轮54项次、支票或储蓄账户11轮53项次、房贷11轮44项次、汇款等9轮25项次。若保留缺口并暂缓评分，72轮累计有468项次待查，其中67项次原本会入选。我的取舍是把受影响的月份单独列出，交接时同时给出主名单和待查表。这样做的代价是接手者需要再查多个窗口。")
     h("3.2　从缺行检查到缺口解释",True)
     p("零待查也不能证明输入完整。每轮移除一个产品的全部104行，若不提供应有产品清单，六轮均显示零待查。提供六类清单后，每轮均指出缺失的产品及24个待查月。因此我把产品范围和月结状态列为使用名单前的两项检查。")
     p("我把待补的月份称为源月，并要求按源月汇总阶段四的逐月提示。程序先沿用原评分，没有待查项就直接返回。对每个待查的评分月份（目标月），再查当月及此前12个月。代码2将受影响的目标记入各源月的列表。若某目标只缺这一行，程序还会标明，补回该行即可恢复该目标的评分。")
     a.code(2,"按源月记录受影响目标以及单补即可恢复的目标","complaints_analyzer/phase5.py",32,38)
     f(2,"缺口与评分窗口的关系。两处缺口同时影响三个目标，单补任一行都无法恢复评分",dependency(example))
     p("图2中，车辆贷款或租赁漏传了2022年5月与9月，应补两行，受阻的是次年第一季度三次评分，关联表则有六行。若把每条关联当成一项补录任务，就会把同一行数据重复索取三次。")
-    n("复算 "+src("phase4_independent.py","scripts/phase4_independent.py#L115-L130")+"　填零 "+src("gap_cross.csv","evidence_phase4/gap_cross.csv")+"　缺类 "+src("coverage.csv","evidence_phase4/coverage.csv")+"　界面 "+ev("impact.png"))
+    n("复算 "+src("phase4_independent.py","scripts/phase4_independent.py#L115-L130")+"　"+src("gap_cross.csv","evidence_phase4/gap_cross.csv")+"　"+src("gaps.csv","evidence_phase4/gaps.csv")+"　缺类 "+src("coverage.csv","evidence_phase4/coverage.csv")+"　界面 "+ev("impact.png"))
 
     a.start("季度双缺月的受控比较")
     h("4　阶段五的创新扩展与受控评估")
@@ -554,7 +600,7 @@ def article(a):
       [[name,primary[k+"_exact"]+"/792",f"{int(primary[k+'_hits']):,}/1,584",primary[k+"_extra"],last]
        for name,k,last in [("原提示","first","1,620"),("缺口分析","map","0"),("月历差集","calendar","未另行补录")]],
       [84,103,108,73,109],3.4,centers=(1,2,3,4),accent=(2,))
-    p("表4中，扩展比原提示多列全540例，首次列全率提高68.18个百分点。12组均由21/66升至66/66。月历也能找全，关联表多提供了什么？")
+    p("表4中，扩展比原提示多列全540例，首次列全率提高68.18个百分点。12组均由21/66升至66/66。新增列全的540例中，扩展首次就列明两个缺口，按每轮只补所列原行推算，每例比原提示少一轮补录往返，未折算人工用时。月历也能找全，关联表多提供了什么？")
     h("4.2　逐案补算唯一阻塞的价值",True)
     p("只有先补较晚月才可能恢复部分评分。每个待查目标受一处或两处阻塞，故唯一阻塞目标数等于待查数的两倍减去关联数。单补早月或晚月共1,584种，涉及144份不同输入，复算与提示相符。")
     f(3,"格内为单补较晚月恢复的目标数。只有较早缺月在1月或2月时才有恢复机会",triangle(repairs))
@@ -594,13 +640,15 @@ def article(a):
         ["4","月历也能找全缺行，为什么还要关联表？","用图4对照两种补法，定位可先恢复的评分。"],
         ["5","能单补恢复的，是多找出缺口的那批吗？","逐案匹配。252例与新增540例没有交集。"],
         ["6","六类投诉一起翻倍，系统会提醒吗？","TV不变，建议把总量与构成分开监控。"]
-    ],[35,218,224],3.5,centers=(0,),accent=(5,))
-    p("表5第5问让我区分“多找到一个缺口”和“多恢复一次评分”。我把前两阶段最容易误解的问题也列入表6，让读者可以从排名反查输入。")
-    t("表6　前两阶段的研究问题与处理",["阶段与问题","我的处理","核对位置及边界"],[
+    ],[35,218,224],1.35,centers=(0,),accent=(5,))
+    p("表5第5问区分了列全缺口和恢复评分。表6汇总了五个阶段的处理与核对依据。")
+    t("表6　五个阶段的问题、我的处理与核对位置",["阶段与问题","我的处理","核对位置及边界"],[
         ["一　研究对象与输出","我确定按产品月排序并规定复核名额。","第1、2节。名次只表示复核次序。"],
-        ["二　产品月如何构建","我要求按收件月和产品原名核对计数。","图1。只保留连续的六类产品。"]
-    ],[120,191,166],3.9)
-    n("两处修订使我能把每个复核名额追溯到一个产品、一个月份和一项原始计数。")
+        ["二　产品月如何构建","我要求按收件月和产品原名核对计数。","图1。只保留连续的六类产品。"],
+        ["三　模型如何公平选择","我确认三种方法共用注入位置和复核名额，按预设规则选型。","第2.3节。结论仅限模拟增长。"],
+        ["四　名单相同能否说明结果相同","我要求分别核对得分变化和入选成员变化，检查缺月与整类漏传。","第3节。完整输入下复算一致，名次相同，得分在容差内。"],
+        ["五　待补月份能否一次列全","我要求用月历差集作对照，并逐案核算单补恢复的252例与372项次。","第4节。结论以已知产品清单和历史范围为前提。"]
+    ],[118,193,166],1.45)
     h("6.2　结论、局限与个人反思",True)
     p("<b>增长检出。</b>对25%模拟增长，滚动MAD在验证期和保留期分别命中94/200和96/200次。验证期增幅提高到100%时，命中190/200次。面对小幅增长，我不能把未入选当成没有问题。缺少真实异常标签，模拟检出率也不能解释为真实风险识别准确率。")
     p("<b>缺失数据。</b>216项复算名次一致、得分在容差内，只能说明完整输入下的实现可靠。72轮删行中，误填零改变253项次得分，保留缺口则有67项次原入选记录转入待查。我选择同时交付待查原因。上游若已把缺行写成合法的零，程序仍无法识别。")
@@ -608,14 +656,18 @@ def article(a):
     p("这项研究改变了我验收名单的方式。20个名额始终排满，原排第4、第11的两个产品月却因缺行失去了评分资格。新增列全的540例中，单补一行也都无效。我据此把验收范围从入选名单扩展到每个待查月的缺失原因和恢复条件。")
     h("6.3　最终验收与结论",True)
     p("在本机的独立目录中复跑提交包后，3,312例结果与原记录逐项一致。99项测试、21项审计和30项浏览器检查全部通过。图2的车贷案例中，单补2022年5月或9月均无效。两行补齐后，2023年第一季度的三个目标月均恢复评分。能否入选仍由得分和复核名额决定。")
+    p("<b>个人收获。</b>我的判断标准从“程序能跑通”变成了“名单可验收”。我学会了把疑问变成具体的测试条件。例如，为核查程序是否借用了未来信息，测试改动了未来月份的计数，过去的得分保持不变。我负责界定问题、设定验收标准和限定结论，生成式AI负责实现与复算。")
     h("参考文献",True)
+    reference_font = "Reference" if "Reference" in pdfmetrics.getRegisteredFontNames() else "Times-Roman"
     for s in [
         '[1] CFPB. '+link("Consumer Complaint Database","https://www.consumerfinance.gov/data-research/consumer-complaints/")+' [DB/OL]. [2026-12-28].',
         '[2] Liu F T, Ting K M, Zhou Z H. '+link("Isolation Forest","https://doi.org/10.1109/ICDM.2008.17")+' [C]//ICDM. IEEE, 2008, 413–422.',
         '[3] Rubin D B. '+link("Inference and Missing Data","https://doi.org/10.1093/biomet/63.3.581")+' [J]. Biometrika, 1976, 63(3), 581–592.',
-        '[4] Amershi S, et al. '+link("Guidelines for Human-AI Interaction","https://doi.org/10.1145/3290605.3300233")+' [C]//CHI. ACM, 2019, 1–13.'
+        '[4] Amershi S, et al. '+link("Guidelines for Human-AI Interaction","https://doi.org/10.1145/3290605.3300233")+' [C]//CHI. ACM, 2019, 1–13.',
+        '[5] Chandola V, Banerjee A, Kumar V. '+link("Anomaly Detection: A Survey","https://doi.org/10.1145/1541880.1541882")+' [J]. ACM Comput. Surv., 2009, 41(3), 15.',
+        '[6] Little R J A, Rubin D B. '+link("Statistical Analysis with Missing Data","https://doi.org/10.1002/9781119482260")+' [M]. 3rd ed. Wiley, 2019.'
     ]:
-        p(s,indent=False,after=2.5,color=GRAY)
+        p(s,indent=False,after=1.0,color=GRAY,font=reference_font)
 
 
 if __name__=="__main__":
@@ -626,6 +678,8 @@ if __name__=="__main__":
     for name,filename in [("Song","simsun.ttc"),("Hei","simhei.ttf"),("Mono","consola.ttf")]:
         pdfmetrics.registerFont(TTFont(name,str(args.fonts/filename)))
     pdfmetrics.registerFontFamily("Song",normal="Song",bold="Hei")
+    if (args.fonts/"times.ttf").is_file():
+        pdfmetrics.registerFont(TTFont("Reference",str(args.fonts/"times.ttf")))
     paper=Paper(args.output_dir)
     article(paper)
     paper.finish()

@@ -30,7 +30,7 @@
 			<polygon points="366.7067 51, 362.7067 54, 362.7067 48" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
 			<rect x="367.70669291338584" y="22" width="109.56889763779532" height="59" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,95%,94%); fill-rule: evenodd;"/>
 			<text x="400.4911417322835" y="66" style="font-family: SimHei, sans-serif; font-size: 11px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,132) scale(1,-1)">分开交接</text>
-			<text x="380.4911417322835" y="49" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,98) scale(1,-1)">可评项按分数排序</text>
+			<text x="380.4911417322835" y="49" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,98) scale(1,-1)">可评项按得分排序</text>
 			<text x="385.7411417322835" y="33" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,66) scale(1,-1)">待查项追溯源月</text>
 			<text x="75.88779527559058" y="5" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,10) scale(1,-1)">示例　2024年6月车辆贷款或租赁的946条投诉，汇总成月表中的一行。</text>
 		</g>
