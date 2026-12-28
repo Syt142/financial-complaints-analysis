@@ -120,6 +120,41 @@ tbody tr.active { background: var(--mint); color: #073831; }
 #handoff-note { margin-top: 2px; }
 #pending { flex: none; color: #75450c; border-color: #c88d36; background: #fffdf7; padding-inline: 17px; }
 #pending:hover { border-color: #885417; background: #fff0cd; }
+.analysis-option { margin-left: auto; display: flex; gap: 9px; align-items: center; cursor: pointer; font-weight: 550; }
+#explain {
+  appearance: none; width: 36px; height: 21px; min-height: 0; border: 0; border-radius: 12px;
+  margin: 0; padding: 3px; background: #707e8d; cursor: pointer;
+}
+#explain:checked { background: var(--brand); }
+#explain::before { content: ""; display: block; width: 15px; height: 15px; border-radius: 50%; background: white; }
+#explain:checked::before { transform: translateX(15px); }
+@media (forced-colors: active) {
+  #explain { appearance: auto; }
+  #explain::before { display: none; }
+}
+#impact-view { overflow-wrap: anywhere; margin-bottom: var(--gap); font-size: 1.04rem; }
+.impact-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 13px var(--pad); }
+.impact-head h2 { font-size: 1.3rem; }
+#impact-summary { color: var(--deep); font-weight: 550; }
+#impact { margin-left: auto; min-height: 34px; padding: 5px 16px; color: var(--deep); border-color: #74b1a6; }
+#impact:hover { background: #effbf7; }
+.impact-row {
+  padding: 10px var(--pad); display: grid;
+  grid-template-columns: 1.05fr 1fr 1.75fr 1.3fr; gap: 16px; align-items: center;
+}
+.impact-header { padding-block: 7px; color: #445666; background: #f3f6f8; font-size: .96rem; font-weight: 550; }
+#impact-rows, #unresolved-list { max-height: 32vh; overflow-y: auto; scrollbar-width: thin; }
+#impact-rows:focus-visible { outline-offset: -3px; }
+.impact-row dt { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+dl.impact-row { border-bottom: 1px solid var(--line); }
+.impact-row dd { word-break: keep-all; text-wrap: pretty; }
+.impact-row dd span { color: #75450c; background: #fff4dc; padding: 2px 7px; margin-left: 8px; font-size: .93rem; border-radius: 4px; }
+.restorable, #target-gaps { color: var(--deep); font-weight: 600; }
+#impact-note, #unresolved { padding: 10px var(--pad) 13px; color: #455563; }
+#unresolved { border-top: 1px solid var(--line); }
+#unresolved summary { font-weight: 600; color: #764806; }
+#unresolved-list p { margin-top: 8px; }
+#target-gaps { overflow-wrap: anywhere; }
 #follow-up { margin-top: 17px; }
 #follow-up h3 { font-size: 1.03rem; }
 #follow-up p { margin-top: 6px; line-height: 1.65; }
@@ -162,6 +197,7 @@ a { color: var(--brand); text-underline-offset: 4px; }
   .sequence { gap: 8px; }
 }
 @media (max-width: 950px) {
+  .impact-row { grid-template-columns: 1fr 140px 1.3fr 1.25fr; gap: 10px; }
   #filters { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
   .filter input,.filter select { flex: 1; }
   #dataset,.dates input,#budget { width: auto; }
@@ -173,6 +209,19 @@ a { color: var(--brand); text-underline-offset: 4px; }
   .table-scroll { max-height: 42vh; }
   #back { display: block; font-size: .95rem; color: var(--deep); }
   #chart { height: 210px; }
+}
+@media (max-width: 720px) {
+  .analysis-option { order: 1; margin: 0; }
+  #checks-result, #custom-list { flex-basis: 100%; order: 2; }
+  .impact-head { gap: 8px; }
+  #impact-summary { order: 1; flex-basis: 100%; }
+  #impact-rows { max-height: 45vh; }
+  .impact-row { display: grid; grid-template-columns: 1fr; gap: 5px; border-top: 1px solid var(--line); }
+  .impact-header { display: none; }
+  dl.impact-row + dl.impact-row { border-top: 0; }
+  .impact-row div { display: grid; grid-template-columns: 39% 1fr; gap: 8px; }
+  .impact-row dt { position: static; clip-path: none; width: auto; height: auto; overflow: visible; color: var(--muted); }
+  .impact-row dd { word-break: normal; }
 }
 @media (max-width: 630px) {
   :root { --pad: 14px; --gap: 10px; font-size: 13px; }
@@ -194,7 +243,7 @@ a { color: var(--brand); text-underline-offset: 4px; }
   #handoff { flex-direction: column; align-items: stretch; }
   #filters { grid-template-columns: minmax(0,1fr) 110px; gap: 10px; }
   .filter { gap: 6px; min-width: 0; }
-  .checks .filter { flex-basis: 100%; }
+  .checks .filter { flex: 1 1 163px; }
   #checks-result { gap: 6px; }
   #checks-result strong { padding: 4px 7px; }
   .filter input,.filter select { padding: 5px 3px; font-size: 13px; }

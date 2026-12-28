@@ -40,6 +40,7 @@ function populateOptions() {
   if (key === "upload") return;
   const defaults = {
     validation: ["2023-01", "2024-12", 20],
+    double: ["2023-01", "2023-03", 5],
     mixed: ["2023-01", "2024-12", 20],
     omitted: ["2023-01", "2024-12", 20],
     test: ["2025-01", "2025-12", 10],
@@ -78,6 +79,50 @@ function showChecks({ completeness, coverage }) {
   $("checks-result").hidden = false;
 }
 
+const gapType = code => code === "incomplete" ? "未完结" : "缺失";
+
+function impactRow(source) {
+  const row = document.createElement("dl");
+  row.className = "impact-row";
+  const headers = $("impact-grid").querySelectorAll(".impact-header span");
+  const values = [label(source.product), source.month, source.targets.join("、"),
+                  source.alone.length ? source.alone.join("、") : "无"];
+  values.forEach((value, index) => {
+    const cell = document.createElement("div");
+    const content = element("dd", value);
+    if (index === 0) content.title = source.product;
+    if (index === 1) content.append(element("span", gapType(source.code)));
+    if (index === 3 && source.alone.length) content.className = "restorable";
+    cell.append(element("dt", headers[index].textContent), content);
+    row.append(cell);
+  });
+  return row;
+}
+
+function showImpact(impact) {
+  const { sources, affected, links, unresolved } = impact;
+  $("impact-summary").textContent = sources.length
+    ? sources.length + " 处缺口　·　影响 " + affected + " 个产品月（已去重）"
+    : "当前没有可定位的缺口";
+  $("impact-grid").hidden = !sources.length;
+  $("impact-rows").replaceChildren(...sources.map(impactRow));
+  $("impact-rows").scrollTop = 0;
+  const alone = sources.reduce((total, source) => total + source.alone.length, 0);
+  const shared = affected - alone;
+  $("impact-note").hidden = !sources.length;
+  $("impact-note").textContent = shared
+    ? "共有 " + links + " 条关联。" + shared + " 个产品月受多处缺口影响，须补齐各自所缺的全部月份才能评分。"
+    : "补正对应月份后可恢复评分，是否入选仍取决于得分和复核名额。";
+  $("unresolved").hidden = !unresolved.length;
+  $("unresolved").open = false;
+  $("unresolved-count").textContent = unresolved.length + " 个产品月无法定位，请人工核实产品范围和历史起点";
+  $("unresolved-list").replaceChildren(...unresolved.map(row =>
+    element("p", [label(row.product), row.month, reasonLabels[row.code] || row.code].join("　"))));
+  $("unresolved-list").scrollTop = 0;
+  $("impact").disabled = false;
+  $("impact-view").hidden = false;
+}
+
 function invalidate(note) {
   controller?.abort();
   current = null;
@@ -87,6 +132,10 @@ function invalidate(note) {
   $("export").removeAttribute("aria-describedby");
   $("pending").disabled = true;
   $("handoff").hidden = true;
+  $("impact-view").hidden = true;
+  $("impact").disabled = true;
+  $("impact-rows").replaceChildren();
+  $("unresolved-list").replaceChildren();
   $("checks-result").hidden = true;
   $("workspace").classList.remove("review-pending");
   $("run").disabled = false;
@@ -100,7 +149,8 @@ function invalidate(note) {
   $("months").replaceChildren();
   $("values").replaceChildren();
   for (const id of ["product", "rank", "subtitle", "reason", "count", "baseline", "scale", "formula", "explanation",
-                    "batch", "handoff-title", "handoff-note", "declaration", "coverage", "differences"]) {
+                    "batch", "handoff-title", "handoff-note", "declaration", "coverage", "differences",
+                    "target-gaps", "impact-note", "impact-summary", "unresolved-count"]) {
     $(id).textContent = "";
   }
   $("placeholder").hidden = false;
@@ -150,9 +200,11 @@ async function analyze() {
   try {
     const expected = expectedProducts();
     if (expected) params.set("expected", JSON.stringify(expected));
-    if (params.toString().length > 60000) throw new Error("预期产品清单过长，请缩短清单后重新分析。");
+    const analysisParams = new URLSearchParams(params);
+    if ($("explain").checked) analysisParams.set("explain", "1");
+    if (analysisParams.toString().length > 60000) throw new Error("预期产品清单过长，请缩短清单后重新分析。");
     const body = await readSource(signal);
-    const response = await request("analyze", body, params, signal);
+    const response = await request("analyze", body, analysisParams, signal);
     const report = await response.json();
     if (signal.aborted) return;
     const selected = report.rows.filter(r => r.selected);
@@ -182,6 +234,7 @@ async function analyze() {
         ? "复核名单不含待核查明细。交接时请一并导出待核查表，补正后重新分析。"
         : "请导出待核查表，核实数据并补正后重新分析。";
       $("export").setAttribute("aria-describedby", "handoff-note");
+      if (report.impact) showImpact(report.impact);
     }
     $("monthly").textContent = "按月 " + selected.length;
     $("grouped").textContent = "连续归组 " + groups.size;
@@ -200,8 +253,9 @@ async function analyze() {
 
 async function exportRows(action) {
   const snapshot = current;
-  const pending = action === "pending";
+  const pending = action !== "export";
   if (!snapshot || !(pending ? snapshot.report.skipped : snapshot.selected).length) return;
+  if (action === "impact" && !snapshot.report.impact) return;
   const { signal } = controller;
   const button = $(action);
   button.disabled = true;
@@ -213,7 +267,7 @@ async function exportRows(action) {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     const { start, end, budget, input_sha256, scope_sha256 } = snapshot.report;
-    const prefix = pending ? "待核查表" : "复核名单";
+    const prefix = {pending: "待核查表", impact: "缺口关联表", export: "复核名单"}[action];
     link.download = [prefix, start, end, budget, input_sha256.slice(0, 12), scope_sha256.slice(0, 12)].join("_") + ".csv";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
@@ -379,8 +433,13 @@ function showDetail(row, tr) {
   $("evidence").hidden = Boolean(row.reason);
   $("detail").scrollTop = 0;
   if (row.reason) {
-    $("reason").textContent = row.reason;
-    const { input_sha256, scope_sha256 } = current.report;
+    const { input_sha256, scope_sha256, impact } = current.report;
+    const sources = impact?.sources.filter(s => s.product === row.product && s.targets.includes(row.month));
+    $("reason").textContent = (sources?.length > 1 ? "首个原因　" : "") + row.reason;
+    $("target-gaps").hidden = !impact;
+    $("target-gaps").textContent = sources?.length
+      ? "需核实的月份　" + sources.map(s => s.month + "（" + gapType(s.code) + "）").join("、")
+      : "无法确定全部待补月份，请核实原始产品范围和历史起点。";
     $("batch").textContent = "滚动 MAD · 12 个月　输入指纹 " + input_sha256.slice(0, 12) +
       "　范围指纹 " + scope_sha256.slice(0, 12);
     return;
@@ -432,6 +491,10 @@ $("dataset").addEventListener("change", () => {
   populateOptions();
   analyze();
 });
+$("explain").addEventListener("change", () => {
+  if ($("filters").reportValidity()) analyze();
+  else invalidate("请补全复核参数后重新分析。");
+});
 $("import").addEventListener("click", () => $("file").click());
 $("file").addEventListener("change", event => {
   const file = event.target.files[0];
@@ -443,7 +506,7 @@ $("file").addEventListener("change", event => {
   $("dataset").value = "upload";
   analyze();
 });
-for (const action of ["export", "pending"]) $(action).addEventListener("click", () => exportRows(action));
+for (const action of ["export", "pending", "impact"]) $(action).addEventListener("click", () => exportRows(action));
 $("help").addEventListener("click", () => $("manual").showModal());
 $("back").addEventListener("click", () => $("workspace").scrollIntoView());
 for (const id of Object.keys(columns)) $(id).addEventListener("click", () => showList(id));

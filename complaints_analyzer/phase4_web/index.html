@@ -38,6 +38,7 @@
           <option value="validation">验证期样例</option>
           <option value="test">保留期样例</option>
           <optgroup label="构造案例">
+            <option value="double">同一产品双缺月</option>
             <option value="mixed">入选与待查并存</option>
             <option value="omitted">整类产品缺失</option>
             <option value="normal">历史零波动</option>
@@ -71,6 +72,10 @@
           <strong id="coverage"></strong>
           <span id="differences"></span>
         </div>
+        <label class="analysis-option" title="开启后分析所有可定位的缺月，关闭后仅列首个待查原因。切换会重新分析。">
+          <input id="explain" type="checkbox" role="switch" checked>
+          缺口分析
+        </label>
         <label id="custom-list" hidden>每行填写一个产品原名，保留名称中的逗号
           <textarea id="expected" rows="3" spellcheck="false" placeholder="Debt collection&#10;Vehicle loan or lease"></textarea>
         </label>
@@ -88,6 +93,28 @@
         </svg>导出待核查表
       </button>
     </aside>
+    <section id="impact-view" class="surface" aria-labelledby="impact-title" hidden>
+      <div class="impact-head">
+        <h2 id="impact-title">缺口分析</h2>
+        <p id="impact-summary" role="status"></p>
+        <button id="impact" type="button" disabled>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+          </svg>导出关联表
+        </button>
+      </div>
+      <div id="impact-grid" hidden>
+        <div class="impact-row impact-header" aria-hidden="true">
+          <span>产品</span><span>待补月份</span><span>受影响的复核月</span><span>仅补此月可恢复评分</span>
+        </div>
+        <div id="impact-rows" tabindex="0" aria-label="按待补月份列出的影响范围" role="region"></div>
+      </div>
+      <p id="impact-note"></p>
+      <details id="unresolved" hidden>
+        <summary id="unresolved-count"></summary>
+        <div id="unresolved-list"></div>
+      </details>
+    </section>
     <div id="workspace">
       <section class="surface queue" aria-label="复核名单">
         <h2>复核名单</h2>
@@ -116,6 +143,7 @@
           <p id="reason" hidden></p>
           <div id="follow-up" hidden>
             <h3>补查与交接</h3>
+            <p id="target-gaps" hidden></p>
             <p>核实原始月表，补正后重新导入。按产品和月份核对处理结果，再导出新名单。</p>
             <p id="batch"></p>
           </div>
@@ -151,6 +179,10 @@
     <div class="examples"><a href="/samples/normal.csv" download>下载示例 CSV</a><a href="/samples/panel.csv" download>下载六类产品月表</a></div>
     <h3>核对产品范围</h3>
     <p>“参考六类”按示例月表中的六个原名核对。“自定义清单”支持每行一个产品原名。若某项在整份文件中缺失，区间内每个月均列入待核查。文件中多出的产品仍参与分析。选择“无清单”时仅分析文件中出现的产品，无法判断是否缺少整类产品。</p>
+    <h3>缺口分析</h3>
+    <p>关闭后，待核查表仅列每个产品月遇到的首个原因。开启后，系统额外核对复核当月及之前 12 个月，列出能定位的缺失或未完结月份。切换开关会按当前参数重新计算。</p>
+    <p>试选“同一产品双缺月”。两处缺口同时影响三个复核月，单独补回任一处都不能恢复评分。先向上游核实，再补回真实计数或月结状态。“可恢复评分”不保证入选。</p>
+    <p>导出关联表时，一处缺口与一个复核月的关系占一行。<code>sole_blocker</code> 为 1 表示只需补回这一处，为 0 表示还有其他缺口。无法定位时待补月份与此标志均留空，需人工核实产品范围和历史起点。</p>
     <h3>复核与导出</h3>
     <p>选择不超过 36 个月的复核区间和 1 至 100 个名额，点“重新分析”。导入文件沿用当前设置。每个产品需提供起始月之前连续 12 个月的记录。新标签独立累计历史；缺月、未完结或历史不足的记录请在“待核查”中查看原因。</p>
     <p>同一产品按历史中位数计算偏差。波动尺度取 1 与 1.4826 × MAD 中的较大值，MAD 为历史计数与中位数之差的绝对值的中位数。正向偏差除以波动尺度得到得分，持平或下降计 0 分。</p>

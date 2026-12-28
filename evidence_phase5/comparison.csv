@@ -1,0 +1,6 @@
+gaps,horizon,trials,pending,links,scored,same_output,first_exact,first_hits,first_extra,map_exact,map_hits,map_extra,calendar_exact,calendar_hits,calendar_extra,map_wins,first_wins,first_left,map_left
+1,3,144,396,396,2196,144,144,144,0,144,144,0,144,144,0,0,0,0,0
+2,1,792,792,1584,3960,792,0,792,0,792,1584,0,792,1584,0,792,0,,
+2,3,792,2364,4356,11892,792,252,1044,0,792,1584,0,792,1584,0,540,0,1620,0
+2,6,792,4512,7524,24000,792,540,1332,0,792,1584,0,792,1584,0,252,0,,
+2,12,792,6864,10296,50160,792,792,1584,0,792,1584,0,792,1584,0,0,0,,

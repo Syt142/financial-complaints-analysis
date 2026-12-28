@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>缺口定位试做 · 投诉复核台</title>
+<style>
+/* WORKBENCH */
+body { max-width: 1000px; }
+main { margin: var(--gap) 0; }
+main section { padding: var(--pad); }
+h1 { font-size: clamp(23px, 2.3vw, 30px); }
+h2 { font-size: 17px; margin-bottom: 6px; }
+p { line-height: 1.75; color: #394a59; }
+.step { margin: 16px 0; border-left: 3px solid var(--brand); padding: 8px 16px; background: #f4faf9; }
+.strip { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+.strip button { padding: 9px 20px; }
+.dim, #progress { color: var(--muted); }
+#product span { color: var(--muted); font-size: .68em; margin-left: 14px; white-space: nowrap; font-weight: 500; }
+#inputs { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+#inputs button { display: flex; justify-content: space-between; gap: 3px; flex-wrap: wrap;
+  padding: 9px; font-size: clamp(13px,1.15vw,15px); }
+#inputs strong { font-size: 1rem; }
+#inputs [aria-pressed=true] { background: var(--mint); color: var(--deep);
+  box-shadow: inset 0 0 0 1px var(--deep); border-color: var(--deep); }
+#inputs [aria-pressed=true] strong::before { content: "✓ "; }
+#hints { margin: 13px 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+#hints > div { background: #f3f6f8; padding: 12px 15px; border-radius: 7px; }
+#hints p { font-size: .94rem; }
+#hints .extended { background: #edf8f5; }
+#hints b { color: var(--deep); }
+#chosen { margin-right: auto; }
+#score { margin-block: 18px; }
+#score th, #score td { text-align: center; }
+@media (max-width: 790px) {
+  #product span { display: block; margin: 3px 0 0; }
+  #inputs { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  #hints { grid-template-columns: 1fr; }
+  #inputs button { flex-direction: column; padding: 5px; }
+  #chosen { flex-basis: 100%; }
+  .strip button { flex: 1; }
+}
+</style>
+</head>
+<body>
+<header class="surface masthead">
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>投诉复核台</div>
+  <span id="progress" role="status">离线试做 · 8 题</span>
+</header>
+<main class="surface">
+  <section id="intro">
+    <h1>哪些月份需要回查？</h1>
+    <div class="step">
+      <h2>请找出所有引起待查的源月份</h2>
+      <p>每题查看一种产品的 15 个月。最后 3 个月是复核目标，每个目标都依赖当月及此前 12 个月。</p>
+      <p>在月历中选中所有缺行或未完结的月份。一个源月可能影响多个目标，只选一次。再次点击即可取消。</p>
+    </div>
+    <p>试题来自汇总表的模拟改动。按安排选择序列，每题从显示到提交计时，可在题间休息。提交后不能返回，全部完成后再查看结果。</p>
+    <p class="dim">试做自愿，随时可关闭。答案、用时和切出页面标记仅在本页暂存，不收集姓名，不联网。完成后可自行决定是否下载和提供记录。</p>
+    <div class="strip">
+      <button data-sequence="A">选择序列 A</button>
+      <button data-sequence="B">选择序列 B</button>
+    </div>
+  </section>
+  <section id="pause" hidden>
+    <h1 id="ready"></h1>
+    <p class="dim">点击开始后计时。请独立作答，保持页面在前台。</p>
+    <div class="strip"><button id="start" class="primary">开始本题</button></div>
+  </section>
+  <section id="question" hidden>
+    <h1 id="product" tabindex="-1"></h1>
+    <div id="hints"><div><h2>逐月待查原因</h2><div id="messages"></div></div>
+      <div id="extension" class="extended" hidden><h2>缺口分析</h2><div id="extended"></div></div>
+    </div>
+    <h2>选择所有需要回查的源月份</h2>
+    <p class="dim">月历显示投诉条数。“缺行”表示没有记录，“未结”表示当月尚未完结。</p>
+    <div id="inputs"></div>
+    <div class="strip">
+      <span id="chosen" role="status">已选 0 个月</span>
+      <button id="skip">无法判断，留空</button>
+      <button id="save" class="primary" disabled>提交本题</button>
+    </div>
+  </section>
+  <section id="done" hidden>
+    <h1>试做完成</h1>
+    <table id="score"><thead><tr><th>条件</th><th>漏查月</th><th>错报月</th><th>全对题</th><th>用时中位数</th></tr></thead>
+      <tbody id="scores"></tbody></table>
+    <p id="exclusion"></p>
+    <p class="dim">以上仅是本次个人试做，无法代表其他人的表现。若决定保留记录，请在关闭页面前下载并移至私有目录，无需上传到项目仓库。</p>
+    <div class="strip"><button id="download" class="primary">下载本次记录</button></div>
+  </section>
+</main>
+<noscript>需要启用浏览器脚本才能试做。</noscript>
+<script>
+"use strict";
+const bank = /* CASES */;
+const $ = id => document.getElementById(id);
+let sequence, started, interrupted;
+const answers = [], selected = new Set();
+function show(id) {
+  document.querySelectorAll("main > section").forEach(el => el.hidden = el.id !== id);
+  window.scrollTo(0, 0);
+}
+function prepare() {
+  const progress = "第 " + (answers.length + 1) + " / " + bank.cases.length + " 题";
+  $("progress").textContent = "序列 " + sequence + " · " + progress;
+  $("ready").textContent = answers.length ? "已记录上一题，准备下一题" : "准备开始";
+  show("pause");
+  $("start").focus();
+}
+document.querySelectorAll("[data-sequence]").forEach(button => {
+  button.onclick = () => { sequence = button.dataset.sequence; prepare(); };
+});
+function hint(node, date, text) {
+  const p = document.createElement("p");
+  const key = document.createElement("b");
+  key.textContent = date;
+  p.append(key, "　" + text);
+  node.append(p);
+}
+function selection() {
+  $("chosen").textContent = "已选 " + selected.size + " 个月";
+  $("save").disabled = !selected.size;
+  $("skip").disabled = !!selected.size;
+}
+$("start").onclick = () => {
+  const i = answers.length, task = bank.cases[i];
+  const extended = bank.orders[sequence][i] === "1";
+  const period = document.createElement("span");
+  period.textContent = task.pending[0].month + " 至 " + task.pending[2].month;
+  $("product").replaceChildren(task.label, period);
+  $("messages").replaceChildren();
+  task.pending.forEach(row => hint($("messages"), row.month, row.reason));
+  $("extension").hidden = !extended;
+  $("extended").replaceChildren();
+  if (extended) task.sources.forEach(src => hint($("extended"), src.month,
+    (src.code === "missing" ? "缺行" : "未结") + "，影响 " + src.targets.join("、")));
+  selected.clear();
+  selection();
+  $("inputs").replaceChildren();
+  task.calendar.forEach(row => {
+    const button = document.createElement("button");
+    button.dataset.month = row.month;
+    const value = document.createElement("strong");
+    value.textContent = row.count === null ? "缺行" : row.count + (row.complete ? "" : " 未结");
+    button.append(row.month, value);
+    button.setAttribute("aria-pressed", "false");
+    button.onclick = () => {
+      if (selected.has(row.month)) selected.delete(row.month);
+      else selected.add(row.month);
+      button.setAttribute("aria-pressed", String(selected.has(row.month)));
+      selection();
+    };
+    $("inputs").append(button);
+  });
+  show("question");
+  $("product").focus({preventScroll:true});
+  interrupted = document.hidden || !document.hasFocus();
+  started = performance.now();
+};
+window.addEventListener("blur", () => interrupted = true);
+document.addEventListener("visibilitychange", () => { if (document.hidden) interrupted = true; });
+function save() {
+  if ($("question").hidden) return;
+  answers.push({trial: answers.length + 1, selected: Array.from(selected).sort(),
+    elapsed_ms: Math.round(performance.now() - started), interrupted});
+  if (answers.length === bank.cases.length) finish();
+  else prepare();
+}
+$("skip").onclick = save;
+$("save").onclick = save;
+function finish() {
+  for (const code of ["0", "1"]) {
+    let missed = 0, extra = 0, correct = 0;
+    const times = [];
+    answers.forEach((row, i) => {
+      if (bank.orders[sequence][i] !== code) return;
+      const truth = bank.cases[i].answer;
+      missed += truth.filter(m => !row.selected.includes(m)).length;
+      extra += row.selected.filter(m => !truth.includes(m)).length;
+      if (truth.join() === row.selected.join()) correct++;
+      if (!row.interrupted) times.push(row.elapsed_ms);
+    });
+    times.sort((a,b) => a-b);
+    const n = times.length;
+    const typical = n ? ((times[Math.floor((n-1)/2)] + times[Math.floor(n/2)]) / 2000).toFixed(2) + " 秒" : "无可用计时";
+    const tr = $("scores").insertRow();
+    for (const val of [code === "0" ? "原提示" : "缺口分析", missed, extra, correct + "/4", typical])
+      tr.insertCell().textContent = val;
+  }
+  const lost = answers.filter(r => r.interrupted).length;
+  $("progress").textContent = "序列 " + sequence + " · 已完成";
+  $("exclusion").textContent = "有 " + lost + " 题界面失焦或切到后台，用时不纳入中位数，作答仍计入。留空题按漏查计。";
+  show("done");
+}
+$("download").onclick = () => {
+  const payload = JSON.stringify({digest:bank.digest, sequence, answers}, null, 2);
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([payload], {type:"application/json"}));
+  link.download = "pilot-" + sequence + ".json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+};
+</script>
+</body>
+</html>

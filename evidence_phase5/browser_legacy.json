@@ -1,0 +1,28 @@
+{
+  "browser": "159.0.4402.78",
+  "viewports": [
+    "1360x850",
+    "390x844"
+  ],
+  "cases": [
+    "Validation: 20 rows, 13 points, six adjacent months",
+    "Grouped: 10 groups, February detail, export retains 20 months",
+    "Changed budget invalidates prior output and returns 5",
+    "Holdout: 10 selected months and 6 groups",
+    "Gap identifies 2023-06, selection export disabled and one pending row downloaded",
+    "Rename and incomplete months abstain",
+    "Duplicate upload rejected; remove final row, re-upload under same name and download one row scoring 30",
+    "Fresh uploaded CSV changes last count to 137 and score to 37",
+    "Mixed upload: 142 scored, 20 selected and 2 pending; both files share scope and hash, two replacements verified",
+    "Parameter edit disables both exports; same-name corrected upload restores all original rows and clears pending state",
+    "Complete flags declared for all 624 rows: same 20 selections and scores as undeclared legacy data",
+    "Blank and illegal complete values identify line 625, clear stale indicators and block both exports",
+    "Six expected products: removing all 104 vehicle rows yields 120 scored, 20 selected and 24 distinct pending months with shared scope",
+    "Same file without a list: coverage unchecked, zero pending, same 20 selections but different scope fingerprint",
+    "Custom list preserves commas, invalidates exports on edits, matches all five names and reports extra Mortgage after upload",
+    "Mobile omitted product: missing name and 24 pending months remain visible without page overflow",
+    "Mobile mixed case shows the pending action and missing month without page overflow",
+    "Help opens, mobile detail has no page overflow"
+  ],
+  "faults": []
+}

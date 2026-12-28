@@ -1,6 +1,27 @@
 # 金融产品月度投诉量的异常增长识别研究
 
-本项目按同一论文逐阶段累积。阶段一汇总投诉，阶段二建立产品月基线，阶段三比较模型，阶段四把选定的滚动 MAD 接入本地投诉复核台。
+## 阶段五 · 孙永滔个人报告与复核工具
+
+我在前四阶段的共同项目上研究一个问题。同一产品的历史同时漏掉两个月，接手者能否仅凭第一次收到的提示，把需补的月份一次找全？
+
+- [正式提交](https://github.com/Syt142/financial-complaints-analysis/tree/phase-5-submission) · [实验设计与逐案复现](docs/phase5_study.md) · [审计、漂移与恢复](docs/phase5_operations.md) · [答辩前可选试做](docs/phase5_pilot.md)
+- [原始聚合面板](evidence_phase2/panel.csv) · [逐案结果](evidence_phase5/cases.csv) · [比较汇总](evidence_phase5/comparison.csv) · [21项审计](evidence_phase5/audit.csv) · [逐季回放](evidence_phase5/monitor.csv) · [正式运行日志](evidence_phase5/run_log.txt)
+
+使用 Python 3.10 或以上版本。主体只需标准库。PyCharm 打开整个项目，选“阶段五：启动投诉复核台”或“阶段五：受控实验与审计”。也可在项目根目录执行以下命令。
+
+```text
+python -m complaints_analyzer.phase4_server
+```
+
+选择“同一产品双缺月”，切换“缺口分析”，查看2022年5月和9月如何同时影响次年第一季度。先核对三张下载表，再上传完整面板复算。关闭开关可查看原有首个原因。结束服务用 Ctrl+C。下列命令分别核验提交记录、重新运行完整实验、检查新记录。
+
+```text
+python scripts/verify_phase5.py
+python scripts/run_phase5.py
+python scripts/verify_phase5.py results/phase5
+```
+
+两种条件使用同一份输入。792个季度双缺月案例中，旧提示找全252个，扩展与直接核对月历均找全792个。额外输出说明单独补回某月可恢复哪些评分。不同复核跨度的增益不同。结果只衡量程序披露能力，未进行真人效果试验。此前阶段的共同成果与历史记录保留在下方。
 
 ## 阶段四 · 投诉复核台
 

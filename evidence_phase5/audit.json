@@ -1,0 +1,30 @@
+{
+  "monitor": {
+    "first_review": "2024Q2",
+    "quarters": 12,
+    "reference_counts": {
+      "Checking or savings account": 37582,
+      "Debt collection": 59439,
+      "Money transfer, virtual currency, or money service": 13534,
+      "Mortgage": 23278,
+      "Student loan": 7952,
+      "Vehicle loan or lease": 8641
+    },
+    "reference_year": 2022,
+    "replay_actions": {
+      "normal": 4,
+      "review": 7,
+      "watch": 1
+    },
+    "replay_assumption": "complete=1 is simulated; no live decisions or retraining",
+    "sensitivity": {
+      "0.08": "2024Q2",
+      "0.15": "2024Q3",
+      "0.20": "2025Q1"
+    },
+    "threshold": 0.1
+  },
+  "panel_sha256": "276f062efe9961cba10b2779bd256ab4e7bd41dd67132f277909d1e1357b6e8b",
+  "passed": 21,
+  "total": 21
+}

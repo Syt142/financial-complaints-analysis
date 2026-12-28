@@ -1,0 +1,22 @@
+case,expected,observed,passed
+clean,0/0/0/0,0/0/0/0,True
+upstream_zero_indistinguishable,0/0/0/0,0/0/0/0,True
+missing_history,1/2/2/0,1/2/2/0,True
+incomplete_current,1/3/3/0,1/3/3/0,True
+overlap,2/3/5/0,2/3/5/0,True
+types,missing/incomplete,missing/incomplete,True
+single_repair,"[[], ['2023-03']]","[[], ['2023-03']]",True
+input_order,True,True,True
+future_change,True,True,True
+short_history,0/0/0/1,0/0/0/1,True
+absent_with_roster,0/0/0/3,0/0/0/3,True
+absent_no_roster,unchecked/0,unchecked/0,True
+unexpected_retained,True,True,True
+budget_scope,True,True,True
+dense_13,13/3/36/0,13/3/36/0,True
+duplicate_key,True,True,True
+blank_flag,True,True,True
+formula_label,True,True,True
+unexpected_field,True,True,True
+feature_off,True,True,True
+recovery,True,True,True

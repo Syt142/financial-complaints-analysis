@@ -1,0 +1,134 @@
+PHASE 5 | 2026-12-28T07:17:30.722185+00:00
+Python 3.14.5 | Windows | PYCHARM_HOSTED=1
+python -m unittest discover -s tests -v
+test_cli_end_to_end (test_analyzer.AnalyzerTests.test_cli_end_to_end) ... ok
+test_cli_rejects_overwriting_input (test_analyzer.AnalyzerTests.test_cli_rejects_overwriting_input) ... ok
+test_duplicate_header_fails (test_analyzer.AnalyzerTests.test_duplicate_header_fails) ... ok
+test_duplicate_numeric_id_across_progress_batches (test_analyzer.AnalyzerTests.test_duplicate_numeric_id_across_progress_batches) ... ok
+test_empty_file_and_header_only_are_distinguished (test_analyzer.AnalyzerTests.test_empty_file_and_header_only_are_distinguished) ... ok
+test_empty_value_is_not_literal_na_or_zero (test_analyzer.AnalyzerTests.test_empty_value_is_not_literal_na_or_zero) ... ok
+test_export_privacy_input_integrity_and_checksums (test_analyzer.AnalyzerTests.test_export_privacy_input_integrity_and_checksums) ... ok
+test_invalid_date_is_reported_and_not_dropped (test_analyzer.AnalyzerTests.test_invalid_date_is_reported_and_not_dropped) ... ok
+test_limit_is_labeled_and_exact_eof_is_complete (test_analyzer.AnalyzerTests.test_limit_is_labeled_and_exact_eof_is_complete) ... ok
+test_manual_counts_and_reconciliation (test_analyzer.AnalyzerTests.test_manual_counts_and_reconciliation) ... ok
+test_missing_invalid_and_zero_ids (test_analyzer.AnalyzerTests.test_missing_invalid_and_zero_ids) ... ok
+test_missing_required_column_fails (test_analyzer.AnalyzerTests.test_missing_required_column_fails) ... ok
+test_negative_forwarding_and_same_day_order (test_analyzer.AnalyzerTests.test_negative_forwarding_and_same_day_order) ... ok
+test_quoted_comma_and_multiline_are_one_record (test_analyzer.AnalyzerTests.test_quoted_comma_and_multiline_are_one_record) ... ok
+test_reordered_header_is_supported (test_analyzer.AnalyzerTests.test_reordered_header_is_supported) ... ok
+test_short_record_fails_instead_of_silent_fill (test_analyzer.AnalyzerTests.test_short_record_fails_instead_of_silent_fill) ... ok
+test_timezone_uses_utc_year (test_analyzer.AnalyzerTests.test_timezone_uses_utc_year) ... ok
+test_tracker_cap_is_explicit (test_analyzer.AnalyzerTests.test_tracker_cap_is_explicit) ... ok
+test_unclosed_quoted_record_fails (test_analyzer.AnalyzerTests.test_unclosed_quoted_record_fails) ... ok
+test_unknown_timeliness_is_not_in_rate_denominator (test_analyzer.AnalyzerTests.test_unknown_timeliness_is_not_in_rate_denominator) ... ok
+test_bad_aggregate_rejected (test_phase2.Phase2Tests.test_bad_aggregate_rejected) ... ok
+test_current_month_excluded_from_baseline (test_phase2.Phase2Tests.test_current_month_excluded_from_baseline) ... ok
+test_first_scored_month_and_window (test_phase2.Phase2Tests.test_first_scored_month_and_window) ... ok
+test_future_change_cannot_change_past (test_phase2.Phase2Tests.test_future_change_cannot_change_past) ... ok
+test_hand_calculation_constant_history (test_phase2.Phase2Tests.test_hand_calculation_constant_history) ... ok
+test_injection_pairing_reproducibility_and_no_mutation (test_phase2.Phase2Tests.test_injection_pairing_reproducibility_and_no_mutation) ... ok
+test_invalid_dates_and_reverse_range (test_phase2.Phase2Tests.test_invalid_dates_and_reverse_range) ... ok
+test_missing_month_fails_no_zero_fill (test_phase2.Phase2Tests.test_missing_month_fails_no_zero_fill) ... ok
+test_phase_two_does_not_score_test_period (test_phase2.Phase2Tests.test_phase_two_does_not_score_test_period) ... ok
+test_temporal_boundary_configuration_validation (test_phase2.Phase2Tests.test_temporal_boundary_configuration_validation) ... ok
+test_ties_are_deterministic_and_nonpositive_excluded (test_phase2.Phase2Tests.test_ties_are_deterministic_and_nonpositive_excluded) ... ok
+test_zero_counts_are_distinct_from_missing (test_phase2.Phase2Tests.test_zero_counts_are_distinct_from_missing) ... ok
+test_degenerate_forest_uses_terminal_correction_and_upward_gate (test_phase3_models.Phase3ModelTests.test_degenerate_forest_uses_terminal_correction_and_upward_gate) ... ok
+test_future_edit_cannot_change_earlier_scores_or_fitted_forest (test_phase3_models.Phase3ModelTests.test_future_edit_cannot_change_earlier_scores_or_fitted_forest) ... ok
+test_mad_reproduces_phase_two (test_phase3_models.Phase3ModelTests.test_mad_reproduces_phase_two) ... ok
+test_missing_history_and_development_scoring_are_rejected (test_phase3_models.Phase3ModelTests.test_missing_history_and_development_scoring_are_rejected) ... ok
+test_seasonal_reference_is_twelve_months_ago_and_handles_zero (test_phase3_models.Phase3ModelTests.test_seasonal_reference_is_twelve_months_ago_and_handles_zero) ... ok
+test_sensitivity_changes_only_mad_and_cache_is_optional (test_phase3_models.Phase3ModelTests.test_sensitivity_changes_only_mad_and_cache_is_optional) ... ok
+test_single_injection_matches_full_scenario_including_later_windows (test_phase3_models.Phase3ModelTests.test_single_injection_matches_full_scenario_including_later_windows) ... ok
+test_two_training_points_split_and_depth_limit_correction (test_phase3_models.Phase3ModelTests.test_two_training_points_split_and_depth_limit_correction) ... ok
+test_decision_uses_validation_only_and_includes_three_point_boundary (test_phase3_protocol.PhaseThreeProtocolTests.test_decision_uses_validation_only_and_includes_three_point_boundary) ... ok
+test_position_plan_has_no_within_seed_duplicates (test_phase3_protocol.PhaseThreeProtocolTests.test_position_plan_has_no_within_seed_duplicates) ... ok
+test_rescue_only_counts_new_candidates (test_phase3_protocol.PhaseThreeProtocolTests.test_rescue_only_counts_new_candidates) ... ok
+test_ties_and_direction_are_consistent_with_phase_two (test_phase3_protocol.PhaseThreeProtocolTests.test_ties_and_direction_are_consistent_with_phase_two) ... ok
+test_absent_target_and_gap_block_only_affected_windows (test_phase4.Phase4Tests.test_absent_target_and_gap_block_only_affected_windows) ... ok
+test_all_216_scores_ranks_and_decisions_match_frozen_results (test_phase4.Phase4Tests.test_all_216_scores_ranks_and_decisions_match_frozen_results) ... ok
+test_bom_quoted_label_reordered_columns_and_zero_mad (test_phase4.Phase4Tests.test_bom_quoted_label_reordered_columns_and_zero_mad) ... ok
+test_budget_tie_break_and_identical_months_for_different_products (test_phase4.Phase4Tests.test_budget_tie_break_and_identical_months_for_different_products) ... ok
+test_config_matches_frozen_model_and_scale (test_phase4.Phase4Tests.test_config_matches_frozen_model_and_scale) ... ok
+test_consecutive_selections_group_without_promoting_rank_four (test_phase4.Phase4Tests.test_consecutive_selections_group_without_promoting_rank_four) ... ok
+test_downward_or_equal_months_do_not_fill_budget (test_phase4.Phase4Tests.test_downward_or_equal_months_do_not_fill_budget) ... ok
+test_future_edit_cannot_change_prior_score_or_history (test_phase4.Phase4Tests.test_future_edit_cannot_change_prior_score_or_history) ... ok
+test_new_label_cannot_borrow_old_history (test_phase4.Phase4Tests.test_new_label_cannot_borrow_old_history) ... ok
+test_partial_month_blocks_current_and_subsequent_history (test_phase4.Phase4Tests.test_partial_month_blocks_current_and_subsequent_history) ... ok
+test_rejects_excess_data_before_expanding_calendar (test_phase4.Phase4Tests.test_rejects_excess_data_before_expanding_calendar) ... ok
+test_rejects_invalid_calendar_and_budget (test_phase4.Phase4Tests.test_rejects_invalid_calendar_and_budget) ... ok
+test_rejects_invalid_csv_without_echoing_untrusted_fields (test_phase4.Phase4Tests.test_rejects_invalid_csv_without_echoing_untrusted_fields) ... ok
+test_rejects_malformed_or_oversize_count (test_phase4.Phase4Tests.test_rejects_malformed_or_oversize_count) ... ok
+test_all_six_omissions_and_output_isolation (test_phase4_coverage.CoverageStudyTests.test_all_six_omissions_and_output_isolation) ... ok
+test_cross_endpoint_validation_rejects_inconsistent_exports (test_phase4_coverage.CoverageStudyTests.test_cross_endpoint_validation_rejects_inconsistent_exports) ... ok
+test_frozen_reference_rejects_changed_score_rank_selection_or_group (test_phase4_coverage.CoverageStudyTests.test_frozen_reference_rejects_changed_score_rank_selection_or_group) ... ok
+test_all_eight_prior_results_preserve_their_entire_original_payload (test_phase4_declarations.DeclarationTests.test_all_eight_prior_results_preserve_their_entire_original_payload) ... ok
+test_invalid_expectations_never_silently_disable_check (test_phase4_declarations.DeclarationTests.test_invalid_expectations_never_silently_disable_check) ... ok
+test_order_independent_non_filtering_check_and_scope_identity (test_phase4_declarations.DeclarationTests.test_order_independent_non_filtering_check_and_scope_identity) ... ok
+test_split_is_metadata_and_does_not_discard_preceding_history (test_phase4_declarations.DeclarationTests.test_split_is_metadata_and_does_not_discard_preceding_history) ... ok
+test_unexpected_label_with_comma_preserved_in_both_lists (test_phase4_declarations.DeclarationTests.test_unexpected_label_with_comma_preserved_in_both_lists) ... ok
+test_dropped_download_row_prevents_publication (test_phase4_eval.SystemEvaluationTests.test_dropped_download_row_prevents_publication) ... ok
+test_group_audit_detects_link_across_missing_month (test_phase4_eval.SystemEvaluationTests.test_group_audit_detects_link_across_missing_month) ... ok
+test_changed_scope_rejected_even_with_identical_row_count (test_phase4_handoff.HandoffTests.test_changed_scope_rejected_even_with_identical_row_count) ... ok
+test_header_only_with_no_pending_data (test_phase4_handoff.HandoffTests.test_header_only_with_no_pending_data) ... ok
+test_one_missing_pending_row_is_detected (test_phase4_handoff.HandoffTests.test_one_missing_pending_row_is_detected) ... ok
+test_same_input_different_budget_cannot_be_joined (test_phase4_handoff.HandoffTests.test_same_input_different_budget_cannot_be_joined) ... ok
+test_cross_table_distinguishes_trials_and_affected_scores (test_phase4_independent.IndependentAuditTests.test_cross_table_distinguishes_trials_and_affected_scores) ... ok
+test_direct_lookup_rejects_bad_values_and_unpaired_cohorts (test_phase4_independent.IndependentAuditTests.test_direct_lookup_rejects_bad_values_and_unpaired_cohorts) ... ok
+test_groups_use_calendar_order_not_rank_and_reset_at_gap (test_phase4_independent.IndependentAuditTests.test_groups_use_calendar_order_not_rank_and_reset_at_gap) ... ok
+test_rational_median_mad_floor_and_direction (test_phase4_independent.IndependentAuditTests.test_rational_median_mad_floor_and_direction) ... ok
+test_tie_and_local_missing_history (test_phase4_independent.IndependentAuditTests.test_tie_and_local_missing_history) ... ok
+test_wrong_scale_is_detected_even_when_the_same_month_is_selected (test_phase4_independent.IndependentAuditTests.test_wrong_scale_is_detected_even_when_the_same_month_is_selected) ... ok
+test_balanced_order_and_changed_response_detection (test_phase4_scale.ScaleStudyTests.test_balanced_order_and_changed_response_detection) ... ok
+test_larger_fixtures_only_prepend_old_months (test_phase4_scale.ScaleStudyTests.test_larger_fixtures_only_prepend_old_months) ... ok
+test_nearest_ranks_and_preservation_of_target_misses (test_phase4_scale.ScaleStudyTests.test_nearest_ranks_and_preservation_of_target_misses) ... ok
+test_oracle_catches_changed_unselected_score (test_phase4_scale.ScaleStudyTests.test_oracle_catches_changed_unselected_score) ... ok
+test_row_limit_rejected_on_all_routes_and_reason_matters (test_phase4_scale.ScaleStudyTests.test_row_limit_rejected_on_all_routes_and_reason_matters) ... ok
+test_expiry_exposes_second_cause_without_extension (test_phase5.ImpactTests.test_expiry_exposes_second_cause_without_extension) ... ok
+test_explicit_zero_vs_unreported_are_distinct (test_phase5.ImpactTests.test_explicit_zero_vs_unreported_are_distinct) ... ok
+test_fixture_and_fair_baseline (test_phase5.ImpactTests.test_fixture_and_fair_baseline) ... ok
+test_map_audit_rejects_missing_link_duplicate_and_false_sole (test_phase5.ImpactTests.test_map_audit_rejects_missing_link_duplicate_and_false_sole) ... ok
+test_reject_malformed_feature_switch (test_phase5.ImpactTests.test_reject_malformed_feature_switch) ... ok
+test_sole_blocker_predicts_actual_release (test_phase5.ImpactTests.test_sole_blocker_predicts_actual_release) ... ok
+test_unknown_prefix_not_backfilled_and_csv_preserves_scope (test_phase5.ImpactTests.test_unknown_prefix_not_backfilled_and_csv_preserves_scope) ... ok
+test_frozen_replay_and_drills_preserve_sibling_outputs (test_phase5_audit.ImpactAuditTests.test_frozen_replay_and_drills_preserve_sibling_outputs) ... ok
+test_no_raw_label_or_extra_field_echoed_in_event_log (test_phase5_audit.ImpactAuditTests.test_no_raw_label_or_extra_field_echoed_in_event_log) ... ok
+test_streak_cannot_cross_a_pause_or_missing_quarter (test_phase5_audit.ImpactAuditTests.test_streak_cannot_cross_a_pause_or_missing_quarter) ... ok
+test_tampered_export_or_batch_fails_before_publication (test_phase5_audit.ImpactAuditTests.test_tampered_export_or_batch_fails_before_publication) ... ok
+test_threshold_inclusive_exact_and_counterexample (test_phase5_audit.ImpactAuditTests.test_threshold_inclusive_exact_and_counterexample) ... ok
+test_balance_and_distinct_equivalent_pairs (test_phase5_pilot.PilotTests.test_balance_and_distinct_equivalent_pairs) ... ok
+test_invalid_sessions_are_not_accepted (test_phase5_pilot.PilotTests.test_invalid_sessions_are_not_accepted) ... ok
+test_omissions_false_positives_and_excluded_times (test_phase5_pilot.PilotTests.test_omissions_false_positives_and_excluded_times) ... ok
+test_template_is_self_contained_and_questions_are_reproducible (test_phase5_pilot.PilotTests.test_template_is_self_contained_and_questions_are_reproducible) ... ok
+
+----------------------------------------------------------------------
+Ran 99 tests in 3.111s
+
+OK
+Exit code: 0
+python scripts/verify_phase4.py
+Edge: 18 recorded checks, no reported faults
+Verified: 83 tests, 18 scenarios, 216 comparisons, 72 paired gaps, 6 product omissions, 5 declaration checks, 20+2 handoff, 150 timings.
+Exit code: 0
+python scripts/phase5_audit.py --outdir results/phase5-run-qgwdczku/artifacts
+HTTP audit 21/21, quarterly replay 12 periods, first review 2024Q2
+Exit code: 0
+python scripts/phase5_study.py --outdir results/phase5-run-qgwdczku/artifacts
+Checked 2023, Checking or savings account (276 cases)
+Checked 2023, Debt collection (552 cases)
+Checked 2023, Money transfer, virtual currency, or money service (828 cases)
+Checked 2023, Mortgage (1104 cases)
+Checked 2023, Student loan (1380 cases)
+Checked 2023, Vehicle loan or lease (1656 cases)
+Checked 2025, Checking or savings account (1932 cases)
+Checked 2025, Debt collection (2208 cases)
+Checked 2025, Money transfer, virtual currency, or money service (2484 cases)
+Checked 2025, Mortgage (2760 cases)
+Checked 2025, Student loan (3036 cases)
+Checked 2025, Vehicle loan or lease (3312 cases)
+{"delta_median_ms": 1.8004499999999999, "block_median_ms": [1.7761000000000002, 1.8204500000000001, 1.8753, 1.78945, 1.8113000000000001, 1.8471999999999997], "off_p50_ms": 2.9226, "off_p95_ms": 3.2337, "off_bytes": 6973, "on_p50_ms": 4.7062, "on_p95_ms": 5.0222, "on_bytes": 7315, "off_peak_kib": 523.177734375, "on_peak_kib": 538.1767578125, "plan_sha256": "a7604eaac8240ee8174ef117a7f65ba140983d2d681be51df4eba28f89bda687"}
+Exit code: 0
+python scripts/verify_phase5.py results/phase5-run-qgwdczku/artifacts --checking-run
+Verified: 3312 cases, 936 paired HTTP inputs and repairs, 60 timing pairs, 21 audits and 12 quarterly records.
+Exit code: 0
+PHASE 5 COMPLETE

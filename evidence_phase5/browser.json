@@ -1,0 +1,22 @@
+{
+  "browser": "159.0.4402.78",
+  "viewports": [
+    "1360x850",
+    "390x844"
+  ],
+  "cases": [
+    "Full panel: extension on, 20 selected, no false impact notice",
+    "Two missing months, three distinct targets and six links. Neither repair alone restores a score",
+    "All three downloads share input and scope hashes, six relationship rows match the removed months",
+    "Pending target detail names both blockers and preserves the first reported reason",
+    "Toggle off: original report fields and both original downloads unchanged, first reason only. Toggle on: same output",
+    "Same-name correction: after one repair all three targets still pending, after both all 18 are scored",
+    "Edited scope invalidates all exports, changes scope hash after rerun, duplicate clears stale impact",
+    "Explicit incomplete current month: correct code and target in download",
+    "Absent product: 24 unresolved targets without invented source dates",
+    "Renamed label with insufficient history: unresolved case kept apart from a known missing target",
+    "Narrow viewport: full double-gap explanation fits and relationship export matches desktop",
+    "Narrow viewport: unresolved details, help and keyboard dismissal work"
+  ],
+  "faults": []
+}

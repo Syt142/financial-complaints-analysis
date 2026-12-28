@@ -13,12 +13,14 @@ from urllib.parse import parse_qs, urlsplit
 
 from .phase2 import ROOT
 from .phase4 import MAX_BYTES, analyze_csv
+from .phase5 import analyze_with_impact, impact_csv
 
 WEB = Path(__file__).with_name("phase4_web")
 ASSETS = {
     "/": (WEB / "index.html", "text/html"),
     "/style.css": (WEB / "style.css", "text/css"),
     "/app.js": (WEB / "app.js", "text/javascript"),
+    "/samples/double.csv": (ROOT / "data/phase5/double.csv", "text/csv"),
     "/samples/panel.csv": (ROOT / "evidence_phase2/panel.csv", "text/csv"),
 }
 for sample in ("normal", "missing", "duplicate", "renamed", "incomplete", "mixed", "omitted"):
@@ -64,7 +66,14 @@ def pending_csv(result):
 
 
 def parse_options(query):
+    return request_options(query)[0]
+
+
+def request_options(query):
     options = parse_qs(query, keep_blank_values=True, max_num_fields=10, errors="strict")
+    flag = options.pop("explain", ["0"])
+    if flag not in (["0"], ["1"]):
+        raise ValueError("explain 须为 0 或 1，且只能出现一次。")
     raw = options.pop("expected", None)
     expected = None
     if raw is not None:
@@ -81,7 +90,7 @@ def parse_options(query):
     value = options["budget"][0]
     if not re.fullmatch(r"[0-9]{1,3}", value):
         raise ValueError("复核名额须为 1 至 100 的整数。")
-    return options["start"][0], options["end"][0], int(value), expected
+    return (options["start"][0], options["end"][0], int(value), expected), flag == ["1"]
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -139,7 +148,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.local_request():
             return
         target = urlsplit(self.path)
-        if target.path not in ("/api/analyze", "/api/export", "/api/pending"):
+        if target.path not in ("/api/analyze", "/api/export", "/api/pending", "/api/impact"):
             self.send_json(404, {"error": "找不到该接口。"})
             return
         started = time.perf_counter()
@@ -155,14 +164,17 @@ class Handler(BaseHTTPRequestHandler):
             length = int(size)
             if not 0 < length <= MAX_BYTES:
                 raise ValueError("文件应非空且大小不超过 2 MiB。")
-            options = parse_options(target.query)
+            options, explain = request_options(target.query)
             data = self.rfile.read(length)
             if len(data) != length:
                 raise ValueError("上传中断，请重新导入完整文件。")
-            result = analyze_csv(data, *options)
+            extended = target.path == "/api/impact" or (target.path == "/api/analyze" and explain)
+            result = (analyze_with_impact if extended else analyze_csv)(data, *options)
             status = 200
             if target.path == "/api/export":
                 self.send_bytes(200, export_csv(result), "text/csv", download="review.csv")
+            elif target.path == "/api/impact":
+                self.send_bytes(200, impact_csv(result), "text/csv", download="impact.csv")
             elif target.path == "/api/pending":
                 self.send_bytes(200, pending_csv(result), "text/csv", download="pending.csv")
             else:
