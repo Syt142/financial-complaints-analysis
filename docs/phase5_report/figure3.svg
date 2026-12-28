@@ -2,160 +2,184 @@
 <!DOCTYPE svg
   PUBLIC '-//W3C//DTD SVG 1.0//EN'
   'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
-<svg width="477.27559055118115" height="183" preserveAspectRatio="xMinYMin meet" viewBox="0 0 477 183" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="477.27559055118115" height="171" preserveAspectRatio="xMinYMin meet" viewBox="0 0 477 171" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
 	<title>图3</title>
-	<desc>双缺月位置与原提示的列全情况。每格对应一种位置，在六类产品、两个年份重复核对</desc>
+	<desc>格内为单补较晚月恢复的目标数。只有较早缺月在1月或2月时才有恢复机会</desc>
 	<clipPath id="clip">
-		<rect x="0" y="0" width="477.27559055118115" height="183"/>
+		<rect x="0" y="0" width="477.27559055118115" height="171"/>
 	</clipPath>
-	<g id="group" transform="scale(1,-1) translate(0,-183)" style="clip-path: url(#clip)">
+	<g id="group" transform="scale(1,-1) translate(0,-171)" style="clip-path: url(#clip)">
 		<g transform="">
-			<text x="0" y="170" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,340) scale(1,-1)">较早缺月</text>
-			<text x="79.5" y="170" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,340) scale(1,-1)">较晚缺月（上年月份）</text>
-			<text x="52.375" y="153" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,306) scale(1,-1)">2</text>
-			<text x="69.375" y="153" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,306) scale(1,-1)">3</text>
-			<text x="86.375" y="153" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,306) scale(1,-1)">4</text>
-			<text x="103.375" y="153" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,306) scale(1,-1)">5</text>
-			<text x="120.375" y="153" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,306) scale(1,-1)">6</text>
-			<text x="137.375" y="153" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,306) scale(1,-1)">7</text>
-			<text x="154.375" y="153" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,306) scale(1,-1)">8</text>
-			<text x="171.375" y="153" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,306) scale(1,-1)">9</text>
-			<text x="185.75" y="153" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,306) scale(1,-1)">10</text>
-			<text x="202.75" y="153" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,306) scale(1,-1)">11</text>
-			<text x="219.75" y="153" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,306) scale(1,-1)">12</text>
-			<text x="27.75" y="136.0" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,272) scale(1,-1)">1</text>
-			<rect x="47.5" y="134.3" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="64.5" y="134.3" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="81.5" y="134.3" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="98.5" y="134.3" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="115.5" y="134.3" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="132.5" y="134.3" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="149.5" y="134.3" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="166.5" y="134.3" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="183.5" y="134.3" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="200.5" y="134.3" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="217.5" y="134.3" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<text x="27.75" y="122.9" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,245) scale(1,-1)">2</text>
-			<rect x="64.5" y="121.2" width="15.0" height="11.399999999999991" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="81.5" y="121.2" width="15.0" height="11.399999999999991" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="98.5" y="121.2" width="15.0" height="11.399999999999991" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="115.5" y="121.2" width="15.0" height="11.399999999999991" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="132.5" y="121.2" width="15.0" height="11.399999999999991" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="149.5" y="121.2" width="15.0" height="11.399999999999991" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="166.5" y="121.2" width="15.0" height="11.399999999999991" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="183.5" y="121.2" width="15.0" height="11.399999999999991" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="200.5" y="121.2" width="15.0" height="11.399999999999991" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<rect x="217.5" y="121.2" width="15.0" height="11.399999999999991" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<text x="27.75" y="109.8" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,219) scale(1,-1)">3</text>
-			<rect x="81.5" y="108.1" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 86,113.8 L 92,113.8 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="98.5" y="108.1" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 103,113.8 L 109,113.8 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="115.5" y="108.1" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 120,113.8 L 126,113.8 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="132.5" y="108.1" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 137,113.8 L 143,113.8 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="149.5" y="108.1" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 154,113.8 L 160,113.8 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="166.5" y="108.1" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 171,113.8 L 177,113.8 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="183.5" y="108.1" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 188,113.8 L 194,113.8 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="200.5" y="108.1" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 205,113.8 L 211,113.8 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="217.5" y="108.1" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 222,113.8 L 228,113.8 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="27.75" y="96.7" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,193) scale(1,-1)">4</text>
-			<rect x="98.5" y="95.0" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 103,100.7 L 109,100.7 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="115.5" y="95.0" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 120,100.7 L 126,100.7 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="132.5" y="95.0" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 137,100.7 L 143,100.7 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="149.5" y="95.0" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 154,100.7 L 160,100.7 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="166.5" y="95.0" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 171,100.7 L 177,100.7 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="183.5" y="95.0" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 188,100.7 L 194,100.7 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="200.5" y="95.0" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 205,100.7 L 211,100.7 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="217.5" y="95.0" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 222,100.7 L 228,100.7 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="27.75" y="83.6" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,167) scale(1,-1)">5</text>
-			<rect x="115.5" y="81.89999999999999" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 120,87.6 L 126,87.6 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="132.5" y="81.89999999999999" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 137,87.6 L 143,87.6 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="149.5" y="81.89999999999999" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 154,87.6 L 160,87.6 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="166.5" y="81.89999999999999" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 171,87.6 L 177,87.6 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="183.5" y="81.89999999999999" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 188,87.6 L 194,87.6 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="200.5" y="81.89999999999999" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 205,87.6 L 211,87.6 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="217.5" y="81.89999999999999" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 222,87.6 L 228,87.6 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="27.75" y="70.5" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,141) scale(1,-1)">6</text>
-			<rect x="132.5" y="68.8" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 137,74.5 L 143,74.5 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="149.5" y="68.8" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 154,74.5 L 160,74.5 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="166.5" y="68.8" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 171,74.5 L 177,74.5 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="183.5" y="68.8" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 188,74.5 L 194,74.5 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="200.5" y="68.8" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 205,74.5 L 211,74.5 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="217.5" y="68.8" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 222,74.5 L 228,74.5 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="27.75" y="57.400000000000006" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,114) scale(1,-1)">7</text>
-			<rect x="149.5" y="55.7" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 154,61.4 L 160,61.4 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="166.5" y="55.7" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 171,61.4 L 177,61.4 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="183.5" y="55.7" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 188,61.4 L 194,61.4 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="200.5" y="55.7" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 205,61.4 L 211,61.4 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="217.5" y="55.7" width="15.0" height="11.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 222,61.4 L 228,61.4 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="27.75" y="44.3" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,88) scale(1,-1)">8</text>
-			<rect x="166.5" y="42.599999999999994" width="15.0" height="11.399999999999999" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 171,48.3 L 177,48.3 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="183.5" y="42.599999999999994" width="15.0" height="11.399999999999999" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 188,48.3 L 194,48.3 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="200.5" y="42.599999999999994" width="15.0" height="11.399999999999999" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 205,48.3 L 211,48.3 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="217.5" y="42.599999999999994" width="15.0" height="11.399999999999999" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 222,48.3 L 228,48.3 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="27.75" y="31.200000000000003" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,62) scale(1,-1)">9</text>
-			<rect x="183.5" y="29.500000000000004" width="15.0" height="11.400000000000002" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 188,35.2 L 194,35.2 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="200.5" y="29.500000000000004" width="15.0" height="11.400000000000002" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 205,35.2 L 211,35.2 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="217.5" y="29.500000000000004" width="15.0" height="11.400000000000002" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 222,35.2 L 228,35.2 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="22.5" y="18.10000000000001" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,36) scale(1,-1)">10</text>
-			<rect x="200.5" y="16.40000000000001" width="15.0" height="11.400000000000002" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 205,22.1 L 211,22.1 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<rect x="217.5" y="16.40000000000001" width="15.0" height="11.400000000000002" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 222,22.1 L 228,22.1 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="22.5" y="5.0" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,10) scale(1,-1)">11</text>
-			<rect x="217.5" y="3.3" width="15.0" height="11.399999999999999" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 222,9 L 228,9 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<path d="M 254,4 L 254,178 Z" style="stroke: rgb(72%,78%,79%); stroke-linecap: butt; stroke-width: 0.6;"/>
-			<text x="270" y="159" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,318) scale(1,-1)">每个产品、每个年份各有66种组合</text>
-			<rect x="270" y="129" width="11" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
-			<text x="288" y="131" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,262) scale(1,-1)">21种　原提示就能列全</text>
-			<text x="270" y="114" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,228) scale(1,-1)">1月有11种后续搭配，2月有10种。</text>
-			<rect x="270" y="77" width="11" height="10" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,87%,81%); fill-rule: evenodd;"/>
-			<path d="M 272,82 L 279,82 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
-			<text x="288" y="79" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(63%,27%,12%); stroke:none;" transform="translate(0,158) scale(1,-1)">45种　原提示漏掉较晚月</text>
-			<text x="270" y="62" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,124) scale(1,-1)">较早月份在3月或之后，两个缺口</text>
-			<text x="270" y="47" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,94) scale(1,-1)">在第一季度始终同时进入历史窗口。</text>
-			<text x="270" y="17" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,34) scale(1,-1)">新解释与月历差集均找全66种。</text>
+			<text x="0" y="156" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,312) scale(1,-1)">较早月</text>
+			<text x="93.75" y="156" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,312) scale(1,-1)">较晚月（上年月份）</text>
+			<text x="52.375" y="140" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">2</text>
+			<text x="69.375" y="140" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">3</text>
+			<text x="86.375" y="140" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">4</text>
+			<text x="103.375" y="140" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">5</text>
+			<text x="120.375" y="140" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">6</text>
+			<text x="137.375" y="140" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">7</text>
+			<text x="154.375" y="140" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">8</text>
+			<text x="171.375" y="140" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">9</text>
+			<text x="185.75" y="140" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">10</text>
+			<text x="202.75" y="140" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">11</text>
+			<text x="219.75" y="140" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">12</text>
+			<text x="26.75" y="123.2" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,246) scale(1,-1)">1</text>
+			<rect x="47.5" y="121.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(77%,90%,88%); fill-rule: evenodd;"/>
+			<text x="52.375" y="123.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,246) scale(1,-1)">1</text>
+			<rect x="64.5" y="121.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="69.375" y="123.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,246) scale(1,-1)">2</text>
+			<rect x="81.5" y="121.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="86.375" y="123.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,246) scale(1,-1)">2</text>
+			<rect x="98.5" y="121.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="103.375" y="123.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,246) scale(1,-1)">2</text>
+			<rect x="115.5" y="121.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="120.375" y="123.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,246) scale(1,-1)">2</text>
+			<rect x="132.5" y="121.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="137.375" y="123.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,246) scale(1,-1)">2</text>
+			<rect x="149.5" y="121.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="154.375" y="123.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,246) scale(1,-1)">2</text>
+			<rect x="166.5" y="121.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="171.375" y="123.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,246) scale(1,-1)">2</text>
+			<rect x="183.5" y="121.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="188.375" y="123.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,246) scale(1,-1)">2</text>
+			<rect x="200.5" y="121.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="205.375" y="123.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,246) scale(1,-1)">2</text>
+			<rect x="217.5" y="121.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="222.375" y="123.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,246) scale(1,-1)">2</text>
+			<text x="26.75" y="111.2" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,222) scale(1,-1)">2</text>
+			<rect x="64.5" y="109.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(77%,90%,88%); fill-rule: evenodd;"/>
+			<text x="69.375" y="111.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,222) scale(1,-1)">1</text>
+			<rect x="81.5" y="109.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(77%,90%,88%); fill-rule: evenodd;"/>
+			<text x="86.375" y="111.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,222) scale(1,-1)">1</text>
+			<rect x="98.5" y="109.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(77%,90%,88%); fill-rule: evenodd;"/>
+			<text x="103.375" y="111.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,222) scale(1,-1)">1</text>
+			<rect x="115.5" y="109.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(77%,90%,88%); fill-rule: evenodd;"/>
+			<text x="120.375" y="111.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,222) scale(1,-1)">1</text>
+			<rect x="132.5" y="109.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(77%,90%,88%); fill-rule: evenodd;"/>
+			<text x="137.375" y="111.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,222) scale(1,-1)">1</text>
+			<rect x="149.5" y="109.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(77%,90%,88%); fill-rule: evenodd;"/>
+			<text x="154.375" y="111.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,222) scale(1,-1)">1</text>
+			<rect x="166.5" y="109.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(77%,90%,88%); fill-rule: evenodd;"/>
+			<text x="171.375" y="111.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,222) scale(1,-1)">1</text>
+			<rect x="183.5" y="109.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(77%,90%,88%); fill-rule: evenodd;"/>
+			<text x="188.375" y="111.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,222) scale(1,-1)">1</text>
+			<rect x="200.5" y="109.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(77%,90%,88%); fill-rule: evenodd;"/>
+			<text x="205.375" y="111.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,222) scale(1,-1)">1</text>
+			<rect x="217.5" y="109.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(77%,90%,88%); fill-rule: evenodd;"/>
+			<text x="222.375" y="111.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,222) scale(1,-1)">1</text>
+			<text x="26.75" y="99.2" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,198) scale(1,-1)">3</text>
+			<rect x="81.5" y="97.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="86.375" y="99.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,198) scale(1,-1)">0</text>
+			<rect x="98.5" y="97.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="103.375" y="99.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,198) scale(1,-1)">0</text>
+			<rect x="115.5" y="97.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="120.375" y="99.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,198) scale(1,-1)">0</text>
+			<rect x="132.5" y="97.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="137.375" y="99.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,198) scale(1,-1)">0</text>
+			<rect x="149.5" y="97.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="154.375" y="99.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,198) scale(1,-1)">0</text>
+			<rect x="166.5" y="97.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="171.375" y="99.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,198) scale(1,-1)">0</text>
+			<rect x="183.5" y="97.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="188.375" y="99.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,198) scale(1,-1)">0</text>
+			<rect x="200.5" y="97.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="205.375" y="99.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,198) scale(1,-1)">0</text>
+			<rect x="217.5" y="97.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="222.375" y="99.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,198) scale(1,-1)">0</text>
+			<text x="26.75" y="87.2" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,174) scale(1,-1)">4</text>
+			<rect x="98.5" y="85.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="103.375" y="87.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,174) scale(1,-1)">0</text>
+			<rect x="115.5" y="85.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="120.375" y="87.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,174) scale(1,-1)">0</text>
+			<rect x="132.5" y="85.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="137.375" y="87.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,174) scale(1,-1)">0</text>
+			<rect x="149.5" y="85.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="154.375" y="87.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,174) scale(1,-1)">0</text>
+			<rect x="166.5" y="85.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="171.375" y="87.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,174) scale(1,-1)">0</text>
+			<rect x="183.5" y="85.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="188.375" y="87.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,174) scale(1,-1)">0</text>
+			<rect x="200.5" y="85.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="205.375" y="87.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,174) scale(1,-1)">0</text>
+			<rect x="217.5" y="85.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="222.375" y="87.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,174) scale(1,-1)">0</text>
+			<text x="26.75" y="75.2" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,150) scale(1,-1)">5</text>
+			<rect x="115.5" y="73.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="120.375" y="75.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,150) scale(1,-1)">0</text>
+			<rect x="132.5" y="73.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="137.375" y="75.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,150) scale(1,-1)">0</text>
+			<rect x="149.5" y="73.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="154.375" y="75.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,150) scale(1,-1)">0</text>
+			<rect x="166.5" y="73.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="171.375" y="75.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,150) scale(1,-1)">0</text>
+			<rect x="183.5" y="73.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="188.375" y="75.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,150) scale(1,-1)">0</text>
+			<rect x="200.5" y="73.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="205.375" y="75.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,150) scale(1,-1)">0</text>
+			<rect x="217.5" y="73.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="222.375" y="75.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,150) scale(1,-1)">0</text>
+			<text x="26.75" y="63.2" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,126) scale(1,-1)">6</text>
+			<rect x="132.5" y="61.6" width="15.0" height="10.999999999999993" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="137.375" y="63.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,126) scale(1,-1)">0</text>
+			<rect x="149.5" y="61.6" width="15.0" height="10.999999999999993" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="154.375" y="63.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,126) scale(1,-1)">0</text>
+			<rect x="166.5" y="61.6" width="15.0" height="10.999999999999993" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="171.375" y="63.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,126) scale(1,-1)">0</text>
+			<rect x="183.5" y="61.6" width="15.0" height="10.999999999999993" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="188.375" y="63.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,126) scale(1,-1)">0</text>
+			<rect x="200.5" y="61.6" width="15.0" height="10.999999999999993" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="205.375" y="63.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,126) scale(1,-1)">0</text>
+			<rect x="217.5" y="61.6" width="15.0" height="10.999999999999993" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="222.375" y="63.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,126) scale(1,-1)">0</text>
+			<text x="26.75" y="51.2" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,102) scale(1,-1)">7</text>
+			<rect x="149.5" y="49.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="154.375" y="51.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,102) scale(1,-1)">0</text>
+			<rect x="166.5" y="49.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="171.375" y="51.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,102) scale(1,-1)">0</text>
+			<rect x="183.5" y="49.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="188.375" y="51.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,102) scale(1,-1)">0</text>
+			<rect x="200.5" y="49.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="205.375" y="51.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,102) scale(1,-1)">0</text>
+			<rect x="217.5" y="49.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="222.375" y="51.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,102) scale(1,-1)">0</text>
+			<text x="26.75" y="39.2" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,78) scale(1,-1)">8</text>
+			<rect x="166.5" y="37.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="171.375" y="39.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,78) scale(1,-1)">0</text>
+			<rect x="183.5" y="37.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="188.375" y="39.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,78) scale(1,-1)">0</text>
+			<rect x="200.5" y="37.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="205.375" y="39.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,78) scale(1,-1)">0</text>
+			<rect x="217.5" y="37.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="222.375" y="39.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,78) scale(1,-1)">0</text>
+			<text x="26.75" y="27.2" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,54) scale(1,-1)">9</text>
+			<rect x="183.5" y="25.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="188.375" y="27.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,54) scale(1,-1)">0</text>
+			<rect x="200.5" y="25.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="205.375" y="27.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,54) scale(1,-1)">0</text>
+			<rect x="217.5" y="25.6" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="222.375" y="27.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,54) scale(1,-1)">0</text>
+			<text x="21.5" y="15.2" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,30) scale(1,-1)">10</text>
+			<rect x="200.5" y="13.6" width="15.0" height="11.000000000000002" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="205.375" y="15.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,30) scale(1,-1)">0</text>
+			<rect x="217.5" y="13.6" width="15.0" height="11.000000000000002" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="222.375" y="15.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,30) scale(1,-1)">0</text>
+			<text x="21.5" y="3.2" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,6) scale(1,-1)">11</text>
+			<rect x="217.5" y="1.5999999999999996" width="15.0" height="11.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="222.375" y="3.4" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,6) scale(1,-1)">0</text>
+			<path d="M 248,2 L 248,166 Z" style="stroke: rgb(72%,78%,79%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="263" y="154" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,308) scale(1,-1)">单补较晚缺月后，可恢复几项评分？</text>
+			<rect x="263" y="127" width="16" height="12" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="268.375" y="128.9" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,257) scale(1,-1)">0</text>
+			<text x="287" y="129" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,258) scale(1,-1)">45种组合 × 12组 ＝ 540例</text>
+			<rect x="263" y="102" width="16" height="12" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(77%,90%,88%); fill-rule: evenodd;"/>
+			<text x="268.375" y="103.9" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,207) scale(1,-1)">1</text>
+			<text x="287" y="104" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,208) scale(1,-1)">11种组合 × 12组 ＝ 132例</text>
+			<rect x="263" y="77" width="16" height="12" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="268.375" y="78.9" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,157) scale(1,-1)">2</text>
+			<text x="287" y="79" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,158) scale(1,-1)">10种组合 × 12组 ＝ 120例</text>
+			<text x="263" y="53" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,106) scale(1,-1)">每种组合对应6类产品、2个年份。</text>
+			<text x="263" y="34" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,68) scale(1,-1)">能恢复评分的有132＋120＝252例。</text>
+			<text x="263" y="15" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,30) scale(1,-1)">恢复量为132×1＋120×2＝372项次。</text>
 		</g>
 	</g>
 </svg>

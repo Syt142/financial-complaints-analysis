@@ -4,7 +4,7 @@
   'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
 <svg width="477.27559055118115" height="100" preserveAspectRatio="xMinYMin meet" viewBox="0 0 477 100" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
 	<title>图4</title>
-	<desc>两种缺口同时出现时的逐月判断。单独确认并补齐当年1月可先恢复3月</desc>
+	<desc>缺行与未结并存时，从同一份输入出发，只有先补齐当年1月才能恢复3月评分</desc>
 	<clipPath id="clip">
 		<rect x="0" y="0" width="477.27559055118115" height="100"/>
 	</clipPath>

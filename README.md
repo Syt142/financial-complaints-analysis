@@ -4,9 +4,9 @@
 
 [个人报告 PDF](docs/phase5_report/85263225孙永滔_phase5_report.pdf) · [可编辑稿与配图](docs/phase5_report/报告5_可编辑稿.md)
 
-我在前四阶段的共同项目上研究一个问题。同一产品的历史同时漏掉两个月，接手者能否仅凭第一次收到的提示，把需补的月份一次找全？
+本报告基于前四阶段的共同项目成果，回顾产品月构建、模型选择、系统验收与补数交接。阶段五检验同一产品的历史同时漏掉两个月时，第一次收到的提示能否列全缺口，以及先补哪一行可以恢复评分。
 
-- [正式提交](https://github.com/Syt142/financial-complaints-analysis/tree/phase-5-submission) · [实验设计与逐案复现](docs/phase5_study.md) · [审计、漂移与恢复](docs/phase5_operations.md) · [答辩前可选试做](docs/phase5_pilot.md)
+- [正式提交](https://github.com/Syt142/financial-complaints-analysis/tree/phase-5-submission) · [实验设计与逐案复现](docs/phase5_study.md) · [审计、漂移与恢复](docs/phase5_operations.md) · [单月补录复算明细](docs/phase5_report/single_repair.csv) · [界面原图](evidence_phase5/impact.png)
 - [原始聚合面板](evidence_phase2/panel.csv) · [逐案结果](evidence_phase5/cases.csv) · [比较汇总](evidence_phase5/comparison.csv) · [21项审计](evidence_phase5/audit.csv) · [逐季回放](evidence_phase5/monitor.csv) · [正式运行日志](evidence_phase5/run_log.txt)
 
 使用 Python 3.10 或以上版本。主体只需标准库。PyCharm 打开整个项目，选“阶段五：启动投诉复核台”或“阶段五：受控实验与审计”。也可在项目根目录执行以下命令。
@@ -23,7 +23,15 @@ python scripts/run_phase5.py
 python scripts/verify_phase5.py results/phase5
 ```
 
-两种条件使用同一份输入。792个季度双缺月案例中，旧提示找全252个，扩展与直接核对月历均找全792个。额外输出说明单独补回某月可恢复哪些评分。不同复核跨度的增益不同。结果只衡量程序披露能力，未进行真人效果试验。此前阶段的共同成果与历史记录保留在下方。
+两种条件使用同一份输入。792个季度双缺月案例中，旧提示找全252个，扩展与直接核对月历均找全792个。程序能给出补录前后的评分资格，不能据此推算实际节省的人工时间。
+
+### 单月补录复算
+
+在 PyCharm 选择“阶段五：单月补录复算”，或运行 `python scripts/phase5_single_repair.py`。该脚本仅需标准库，读取原始逐案数据，校验文件摘要并复算图3。输出为 `results/phase5_supplement/single_repair.csv`，与原实验记录分开。已提交的相同明细见 [single_repair.csv](docs/phase5_report/single_repair.csv)。
+
+每例分别补回较早、较晚的原始行。1,584种操作留下144份不同的单缺月输入，相同输入复用一次评分结果。脚本逐例核对恢复的目标集合、系统提示和独立月历推导。仅在本次每个待查目标有一或两处缺口的设计下，单项阻塞数等于待查目标数的两倍减去关联数。
+
+按仅补较晚月时能恢复的目标数分组，540例恢复0项、132例恢复1项、120例恢复2项。补较早月均不能提前恢复。合计372项次都落在旧提示已列全的252例里，不能算作相对旧提示多恢复的项次。补算未用于重新选择模型，也未修改原始实验和耗时记录。
 
 ### 复现论文排版（可选）
 
@@ -34,7 +42,7 @@ python -m pip install -r requirements-phase5-report.txt
 python scripts/build_phase5_report.py --output-dir results/phase5_report
 ```
 
-图 2 来自实际界面。图 1、3、4、5 使用矢量格式。正文中的方案和程序链接分别固定到 `7f72ff8` 和 `8eb6177`。完整手稿与上述文件一起保存在 `phase-5-submission`。若仅编辑 Markdown 稿，重新运行排版脚本不会读取这些改动。要复现修订后的版面，请同步修改脚本内的对应段落。
+六张表和五幅图在 PDF 中均可选取文字。图 2 按实际案例的依赖关系绘制，原界面见上方链接。原方案与实测链接分别固定到 `7f72ff8` 和 `8eb6177`。完整手稿、补算脚本和明细位于 `phase-5-submission`。若仅编辑 Markdown 稿，重新运行排版脚本不会读取这些改动。要复现修订后的版面，请同步修改脚本内的对应段落。
 
 ## 阶段四 · 投诉复核台
 

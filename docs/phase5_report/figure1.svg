@@ -4,7 +4,7 @@
   'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
 <svg width="477.27559055118115" height="83" preserveAspectRatio="xMinYMin meet" viewBox="0 0 477 83" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
 	<title>图1</title>
-	<desc>产品月的构建与分流。评分名单和待查记录分别交接</desc>
+	<desc>投诉聚合与复核分流。同一产品同月的投诉只形成一个候选项</desc>
 	<clipPath id="clip">
 		<rect x="0" y="0" width="477.27559055118115" height="83"/>
 	</clipPath>
