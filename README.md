@@ -35,12 +35,20 @@ python scripts/verify_phase5.py results/phase5
 
 ### 复现论文排版（可选）
 
-运行实验和阅读现有 PDF 均无需安装排版工具。若要重新生成论文，请在有宋体、黑体和 Consolas 的 Windows 环境中执行以下命令。脚本读取本次提交保留的实验记录，核对原始交叉表与全部 624 个产品月，再从源码提取两个片段，输出六页 PDF、Markdown 稿及配图。
+运行实验和阅读现有 PDF 均无需安装排版工具。重新生成论文时，请在有宋体、黑体和 Consolas 的 Windows 环境中执行以下命令。脚本从源码提取两个片段，输出六页 PDF、Markdown 稿及配图。
 
 ```text
 python -m pip install -r requirements-phase5-report.txt
 python scripts/build_phase5_report.py --output-dir results/phase5_report
 ```
+
+脚本在排版前核对交叉表与全部 624 个产品月。请按上方命令正常运行，保留 Python 断言。以下三处可从原始记录复查。
+
+| 报告位置 | 核对方法 |
+| --- | --- |
+| 表 2 与第 3.1 节 | [注入明细](evidence_phase3/trials.csv)按种子和试验编号配对，再按产品与月份去重。用[独立复算表](evidence_phase4/independent_scores.csv)的精确分数重排名次。浮点得分用相对与绝对容差各 `1e-12` 比较。 |
+| 表 4 与图 3 | [逐案记录](evidence_phase5/cases.csv)筛选双缺月、跨度三个月，按产品和年份分为 12 组。分别核对首次列全、首次补后待查和单补恢复，三者分母不同。 |
+| 图 5 和中断实验 | [季度回放](evidence_phase5/monitor.csv)中的 `replay` 是图 5 的序列。`interruption` 单独演练缺行和恢复。第三季输入恢复完整，连续计数重新开始，第四季才触发复评。 |
 
 六张表和五幅图在 PDF 中均可选取文字。图 2 按实际案例的依赖关系绘制，原界面见上方链接。原方案与实测链接分别固定到 `7f72ff8` 和 `8eb6177`。完整手稿、补算脚本和明细位于 `phase-5-submission`。若仅编辑 Markdown 稿，重新运行排版脚本不会读取这些改动。要复现修订后的版面，请同步修改脚本内的对应段落。
 
