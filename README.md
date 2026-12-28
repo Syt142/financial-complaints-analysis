@@ -25,6 +25,8 @@ python scripts/verify_phase5.py results/phase5
 
 两种条件使用同一份输入。792个季度双缺月案例中，旧提示找全252个，扩展与直接核对月历均找全792个。程序能给出补录前后的评分资格，不能据此推算实际节省的人工时间。
 
+[同机复跑与耗时比较](docs/phase5_acceptance/README.md)列出两轮开关对照的原始数据与计算方法。两轮的逐案结果相同，耗时有波动。报告第 4.3 节同时保留两次测量。
+
 ### 单月补录复算
 
 在 PyCharm 选择“阶段五：单月补录复算”，或运行 `python scripts/phase5_single_repair.py`。该脚本仅需标准库，读取原始逐案数据，校验文件摘要并复算图3。输出为 `results/phase5_supplement/single_repair.csv`，与原实验记录分开。已提交的相同明细见 [single_repair.csv](docs/phase5_report/single_repair.csv)。

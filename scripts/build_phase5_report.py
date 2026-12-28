@@ -22,6 +22,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph,Table,TableStyle
 from verify_phase5 import verify
 from phase5_single_repair import export as export_repairs
+from phase5_study import timing_stats
 
 ROOT=Path(__file__).resolve().parents[1]
 E=ROOT/"evidence_phase5"
@@ -369,6 +370,15 @@ def check_report_claims(scores, hits, cases, cost):
     blocks = cost["block_median_ms"]
     assert json.loads((ROOT/"configs/phase5.json").read_bytes())["timing"]["provisional_max_p95_ms"] == 1000
     assert len(blocks) == 6 and [round(f(blocks), 2) for f in (min, max)] == [1.78, 1.88]
+    rerun_dir = ROOT/"docs/phase5_acceptance"
+    rerun = json.loads((rerun_dir/"cost.json").read_bytes())
+    observed = rows(rerun_dir/"latency.csv")
+    assert rerun["plan_sha256"] == cost["plan_sha256"] and len(observed) == 60
+    assert all(int(r["pair"]) == i+1 and r["first"] == ("on" if i%2 else "off")
+               for i, r in enumerate(observed))
+    timings = [{k: float(r[k]) for k in ("on_ms", "off_ms", "on_bytes", "off_bytes")}
+               for r in observed]
+    assert all(rerun[k] == v for k, v in timing_stats(timings, 6).items())
     audits = {r["case"]: r for r in rows(E/"audit.csv")}
     assert all(audits[name]["passed"] == "True" for name in
                ("formula_label", "unexpected_field", "single_repair", "recovery"))
@@ -385,6 +395,7 @@ def check_report_claims(scores, hits, cases, cost):
     for r in sequence[2:]:
         clean = monitor["replay", r["period"]]
         assert r["status"] == "ready" and all(r[k] == clean[k] for k in ("total", "tv"))
+    return rerun
 
 
 def article(a):
@@ -457,7 +468,7 @@ def article(a):
     assert [hits["test",m] for m in ("mad","seasonal","iforest")]==[96,93,63]
     assert sum(int(r["count"]) for r in panel if r["month"][:4]=="2022")==150426
 
-    check_report_claims(check, hits, cases, cost)
+    rerun = check_report_claims(check, hits, cases, cost)
 
     a.start("研究问题与个人贡献")
     p(TITLE,19.4,25,False,after=4,bold=True,center=True,prefix="# ")
@@ -551,8 +562,8 @@ def article(a):
     p("能提前恢复的252例恰是原提示已列全的案例。新增列全的540例必须两行同补，按原提示补后每例仍有3项待查，合计1,620项次，按扩展补后为零。372项次不属于新增收益。月历加窗口规则也能推出补录顺序，关联表直接列出这一结果。")
     h("4.3　增益边界和运行成本",True)
     p("单缺月时两组均列全144例。双缺月复核1、6、12个月，原提示列全0、540、792例，扩展全部列全，全年优势消失。季度实验的936例经本机接口比较，其余2,376例直接调用评分核心。每组都枚举相同的66种双缺月组合，不能把792例当成独立样本推断现实缺月概率。")
-    p(f"本机622行输入交替测60对，含接口与解析、不含渲染，耗时增量中位数为{cost['delta_median_ms']:.2f}毫秒，每10对一组的中位数为1.78至1.88毫秒，P95从{cost['off_p95_ms']:.2f}升至{cost['on_p95_ms']:.2f}毫秒，低于预设的1秒上限，单次Python分配峰值从{cost['off_peak_kib']:.1f}升至{cost['on_peak_kib']:.1f} KiB。")
-    n("方案 "+src("phase5.json","configs/phase5.json")+"　逐案 "+ev("cases.csv")+"　补算 "+revised("single_repair.csv","docs/phase5_report/single_repair.csv")+"　汇总 "+ev("comparison.csv")+"　计时 "+ev("cost.json"))
+    p(f"同机以622行输入测两轮，每轮60对，接口耗时增量中位数分别为{cost['delta_median_ms']:.2f}和{rerun['delta_median_ms']:.2f}毫秒，开启后P95原测从{cost['off_p95_ms']:.2f}升至{cost['on_p95_ms']:.2f}毫秒，复跑从{rerun['off_p95_ms']:.2f}升至{rerun['on_p95_ms']:.2f}毫秒，均低于1秒试行上限，原测Python单次分配峰值从{cost['off_peak_kib']:.1f}升至{cost['on_peak_kib']:.1f} KiB。")
+    n("方案 "+src("phase5.json","configs/phase5.json")+"　"+ev("cases.csv")+"　"+revised("single_repair.csv","docs/phase5_report/single_repair.csv")+"　"+ev("comparison.csv")+"　"+ev("cost.json")+"　"+revised("复跑明细","docs/phase5_acceptance/README.md"))
 
 
     a.start("适用边界与运行取舍")
