@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="477.27559055118115" height="150" preserveAspectRatio="xMinYMin meet" viewBox="0 0 477 150" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>图5</title>
+	<desc>六类投诉构成相对2022年的变化。水平线表示关注阈值，实心橙点表示首次复评</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="477.27559055118115" height="150"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-150)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="12.0" y="23" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,46) scale(1,-1)">0.00</text>
+			<path d="M 40,27 L 467.275591,27 Z" style="stroke: rgb(72%,78%,79%); stroke-linecap: butt; stroke-width: 0.45;"/>
+			<text x="12.0" y="57.0" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,114) scale(1,-1)">0.10</text>
+			<path d="M 40,61 L 467.275591,61 Z" style="stroke: rgb(63%,27%,12%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="12.0" y="91.0" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,182) scale(1,-1)">0.20</text>
+			<path d="M 40,95 L 467.275591,95 Z" style="stroke: rgb(72%,78%,79%); stroke-linecap: butt; stroke-width: 0.45;"/>
+			<text x="12.0" y="125.0" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,250) scale(1,-1)">0.30</text>
+			<path d="M 40,129 L 467.275591,129 Z" style="stroke: rgb(72%,78%,79%); stroke-linecap: butt; stroke-width: 0.45;"/>
+			<path d="M 182.425197,25 L 182.425197,130 Z" style="stroke: rgb(72%,78%,79%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<path d="M 324.850394,25 L 324.850394,130 Z" style="stroke: rgb(72%,78%,79%); stroke-linecap: butt; stroke-width: 0.5;"/>
+			<circle cx="57.803149606299215" cy="52.982718399999996" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="42.053149606299215" y="12" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,24) scale(1,-1)">2023Q1</text>
+			<text x="44.678149606299215" y="66.9827184" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,133) scale(1,-1)">0.076</text>
+			<path d="M 57.80315,52.982718 L 93.409449,47.46288 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1.55;"/>
+			<circle cx="93.40944881889764" cy="47.4628796" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="88.15944881889764" y="12" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,24) scale(1,-1)">Q2</text>
+			<path d="M 93.409449,47.46288 L 129.015748,48.087269 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1.55;"/>
+			<circle cx="129.01574803149606" cy="48.0872692" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="123.76574803149606" y="12" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,24) scale(1,-1)">Q3</text>
+			<path d="M 129.015748,48.087269 L 164.622047,49.325039 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1.55;"/>
+			<circle cx="164.62204724409452" cy="49.325039200000006" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="159.37204724409452" y="12" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,24) scale(1,-1)">Q4</text>
+			<path d="M 164.622047,49.325039 L 200.228346,66.623121 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1.55;"/>
+			<circle cx="200.22834645669292" cy="66.6231206" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="184.47834645669292" y="12" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,24) scale(1,-1)">2024Q1</text>
+			<text x="187.10334645669292" y="76.6231206" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,153) scale(1,-1)">0.117</text>
+			<path d="M 200.228346,66.623121 L 235.834646,84.150478 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1.55;"/>
+			<circle cx="235.83464566929138" cy="84.1504776" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(63%,27%,12%); fill-rule: evenodd;"/>
+			<text x="230.58464566929138" y="12" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,24) scale(1,-1)">Q2</text>
+			<text x="193.08464566929138" y="99.1504776" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(63%,27%,12%); stroke:none;" transform="translate(0,198) scale(1,-1)">首次复评 0.168</text>
+			<path d="M 235.834646,84.150478 L 271.440945,91.936525 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1.55;"/>
+			<circle cx="271.4409448818898" cy="91.9365252" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="266.1909448818898" y="12" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,24) scale(1,-1)">Q3</text>
+			<path d="M 271.440945,91.936525 L 307.047244,99.324409 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1.55;"/>
+			<circle cx="307.04724409448824" cy="99.32440899999999" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="301.79724409448824" y="12" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,24) scale(1,-1)">Q4</text>
+			<path d="M 307.047244,99.324409 L 342.653543,116.399624 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1.55;"/>
+			<circle cx="342.65354330708664" cy="116.39962380000001" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="326.90354330708664" y="12" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,24) scale(1,-1)">2025Q1</text>
+			<text x="329.52854330708664" y="130.39962380000003" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,260) scale(1,-1)">0.263</text>
+			<path d="M 342.653543,116.399624 L 378.259843,102.623194 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1.55;"/>
+			<circle cx="378.2598425196851" cy="102.6231944" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="373.0098425196851" y="12" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,24) scale(1,-1)">Q2</text>
+			<path d="M 378.259843,102.623194 L 413.866142,110.948489 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1.55;"/>
+			<circle cx="413.8661417322835" cy="110.9484888" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="408.6161417322835" y="12" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,24) scale(1,-1)">Q3</text>
+			<path d="M 413.866142,110.948489 L 449.472441,107.180724 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1.55;"/>
+			<circle cx="449.47244094488195" cy="107.1807244" r="3" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<text x="444.22244094488195" y="12" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,24) scale(1,-1)">Q4</text>
+			<text x="436.34744094488195" y="117.1807244" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,234) scale(1,-1)">0.236</text>
+			<text x="5" y="139" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,278) scale(1,-1)">六类产品份额的总变差距离（TV）</text>
+			<text x="386.52559055118115" y="46" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(63%,27%,12%); stroke:none;" transform="translate(0,92) scale(1,-1)">预设关注线 0.10</text>
+		</g>
+	</g>
+</svg>

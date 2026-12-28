@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="477.27559055118115" height="100" preserveAspectRatio="xMinYMin meet" viewBox="0 0 477 100" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>图4</title>
+	<desc>两种缺口同时出现时的逐月判断。单独确认并补齐当年1月可先恢复3月</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="477.27559055118115" height="100"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-100)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="2" y="86" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,172) scale(1,-1)">待补数据与单项补正效果</text>
+			<text x="221.375" y="86" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,172) scale(1,-1)">2023年1月</text>
+			<text x="327.125" y="86" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,172) scale(1,-1)">2月</text>
+			<text x="417.125" y="86" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,172) scale(1,-1)">3月</text>
+			<text x="2" y="64" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,128) scale(1,-1)">上年2月缺行</text>
+			<rect x="202" y="60" width="86" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(98%,94%,91%); fill-rule: evenodd;"/>
+			<text x="234.5" y="64" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(63%,27%,12%); stroke:none;" transform="translate(0,128) scale(1,-1)">阻塞</text>
+			<rect x="292" y="60" width="86" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(98%,94%,91%); fill-rule: evenodd;"/>
+			<text x="324.5" y="64" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(63%,27%,12%); stroke:none;" transform="translate(0,128) scale(1,-1)">阻塞</text>
+			<rect x="382" y="60" width="86" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="398.75" y="64" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,128) scale(1,-1)">已移出窗口</text>
+			<text x="2" y="45" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,90) scale(1,-1)">当年1月尚未完结</text>
+			<rect x="202" y="41" width="86" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(98%,94%,91%); fill-rule: evenodd;"/>
+			<text x="234.5" y="45" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(63%,27%,12%); stroke:none;" transform="translate(0,90) scale(1,-1)">阻塞</text>
+			<rect x="292" y="41" width="86" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(98%,94%,91%); fill-rule: evenodd;"/>
+			<text x="324.5" y="45" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(63%,27%,12%); stroke:none;" transform="translate(0,90) scale(1,-1)">阻塞</text>
+			<rect x="382" y="41" width="86" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(98%,94%,91%); fill-rule: evenodd;"/>
+			<text x="414.5" y="45" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(63%,27%,12%); stroke:none;" transform="translate(0,90) scale(1,-1)">阻塞</text>
+			<path d="M 0,40 L 477.275591,40 Z" style="stroke: rgb(72%,78%,79%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="2" y="26" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,52) scale(1,-1)">仅补回上年2月</text>
+			<rect x="202" y="22" width="86" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="229.25" y="26" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,52) scale(1,-1)">仍待查</text>
+			<rect x="292" y="22" width="86" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="319.25" y="26" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,52) scale(1,-1)">仍待查</text>
+			<rect x="382" y="22" width="86" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="409.25" y="26" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,52) scale(1,-1)">仍待查</text>
+			<text x="2" y="7" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,14) scale(1,-1)">仅确认并补齐当年1月</text>
+			<rect x="202" y="3" width="86" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="229.25" y="7" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,14) scale(1,-1)">仍待查</text>
+			<rect x="292" y="3" width="86" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="319.25" y="7" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,14) scale(1,-1)">仍待查</text>
+			<rect x="382" y="3" width="86" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,95%,94%); fill-rule: evenodd;"/>
+			<text x="404.0" y="7" style="font-family: SimHei, sans-serif; font-size: 10.5px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,14) scale(1,-1)">恢复评分</text>
+		</g>
+	</g>
+</svg>

@@ -2,6 +2,8 @@
 
 ## 阶段五 · 孙永滔个人报告与复核工具
 
+[个人报告 PDF](docs/phase5_report/85263225孙永滔_phase5_report.pdf) · [可编辑稿与配图](docs/phase5_report/报告5_可编辑稿.md)
+
 我在前四阶段的共同项目上研究一个问题。同一产品的历史同时漏掉两个月，接手者能否仅凭第一次收到的提示，把需补的月份一次找全？
 
 - [正式提交](https://github.com/Syt142/financial-complaints-analysis/tree/phase-5-submission) · [实验设计与逐案复现](docs/phase5_study.md) · [审计、漂移与恢复](docs/phase5_operations.md) · [答辩前可选试做](docs/phase5_pilot.md)
@@ -22,6 +24,17 @@ python scripts/verify_phase5.py results/phase5
 ```
 
 两种条件使用同一份输入。792个季度双缺月案例中，旧提示找全252个，扩展与直接核对月历均找全792个。额外输出说明单独补回某月可恢复哪些评分。不同复核跨度的增益不同。结果只衡量程序披露能力，未进行真人效果试验。此前阶段的共同成果与历史记录保留在下方。
+
+### 复现论文排版（可选）
+
+运行实验和阅读现有 PDF 均无需安装排版工具。若要重新生成论文，请在有宋体、黑体和 Consolas 的 Windows 环境中执行以下命令。脚本读取本次提交保留的实验记录，核对原始交叉表与全部 624 个产品月，再从源码提取两个片段，输出六页 PDF、Markdown 稿及配图。
+
+```text
+python -m pip install -r requirements-phase5-report.txt
+python scripts/build_phase5_report.py --output-dir results/phase5_report
+```
+
+图 2 来自实际界面。图 1、3、4、5 使用矢量格式。正文中的方案和程序链接分别固定到 `7f72ff8` 和 `8eb6177`。完整手稿与上述文件一起保存在 `phase-5-submission`。若仅编辑 Markdown 稿，重新运行排版脚本不会读取这些改动。要复现修订后的版面，请同步修改脚本内的对应段落。
 
 ## 阶段四 · 投诉复核台
 
@@ -210,7 +223,9 @@ python scripts/build_report.py --output-dir reports
 
 真实输入全量运行的时间和内存见 `evidence/full_run.json`。当前验证主要面向这份文件和合成边界输入，不代表所有编码、CSV方言和恶意输入都已验证。
 
-## 后续阶段
+## 阶段一提出的后续设想（历史记录）
+
+以下是当时的设想。实际阶段五聚焦缺月解释，比较范围和结果见本文开头。
 
 阶段二：完善数据字典、历史分类断点、完整月份范围和评估设计。阶段三：在清洗后的月度聚合上比较规则基线、可解释统计方法与Isolation Forest等AI方法，标记需要人工复核的异常线索。阶段四：集成加载、分析、检测、报告与异常输入处理。阶段五：受控比较加入文本覆盖及分类变更提示前后，分析误报与样本选择偏差。
 

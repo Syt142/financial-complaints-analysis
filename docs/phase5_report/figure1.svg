@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="477.27559055118115" height="83" preserveAspectRatio="xMinYMin meet" viewBox="0 0 477 83" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>图1</title>
+	<desc>产品月的构建与分流。评分名单和待查记录分别交接</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="477.27559055118115" height="83"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-83)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0.0" y="22" width="109.56889763779529" height="59" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="32.784448818897644" y="66" style="font-family: SimHei, sans-serif; font-size: 11px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,132) scale(1,-1)">逐条读取</text>
+			<text x="12.784448818897644" y="49" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,98) scale(1,-1)">16,545,376条投诉</text>
+			<text x="15.409448818897644" y="33" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,66) scale(1,-1)">UTC收件月及原名</text>
+			<path d="M 110.568898,51 L 120.568898,51 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="121.5689 51, 117.5689 54, 117.5689 48" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<rect x="122.56889763779529" y="22" width="109.56889763779529" height="59" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="155.35334645669292" y="66" style="font-family: SimHei, sans-serif; font-size: 11px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,132) scale(1,-1)">建立面板</text>
+			<text x="140.60334645669292" y="49" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,98) scale(1,-1)">6类 × 104个月</text>
+			<text x="143.22834645669292" y="33" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,66) scale(1,-1)">共624个产品月</text>
+			<path d="M 233.137795,51 L 243.137795,51 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="244.1378 51, 240.1378 54, 240.1378 48" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<rect x="245.13779527559058" y="22" width="109.56889763779526" height="59" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,96%,96%); fill-rule: evenodd;"/>
+			<text x="266.92224409448824" y="66" style="font-family: SimHei, sans-serif; font-size: 11px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,132) scale(1,-1)">判断能否评分</text>
+			<text x="263.17224409448824" y="49" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,98) scale(1,-1)">当月与前12个月</text>
+			<text x="263.17224409448824" y="33" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,66) scale(1,-1)">逐月核对可用性</text>
+			<path d="M 355.706693,51 L 365.706693,51 Z" style="stroke: rgb(0%,38%,34%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="366.7067 51, 362.7067 54, 362.7067 48" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,38%,34%); fill-rule: evenodd;"/>
+			<rect x="367.70669291338584" y="22" width="109.56889763779532" height="59" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,95%,94%); fill-rule: evenodd;"/>
+			<text x="400.4911417322835" y="66" style="font-family: SimHei, sans-serif; font-size: 11px;fill: rgb(0%,38%,34%); stroke:none;" transform="translate(0,132) scale(1,-1)">分开交接</text>
+			<text x="380.4911417322835" y="49" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,98) scale(1,-1)">可评项按分数排序</text>
+			<text x="385.7411417322835" y="33" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(7%,16%,21%); stroke:none;" transform="translate(0,66) scale(1,-1)">待查项追溯源月</text>
+			<text x="75.88779527559058" y="5" style="font-family: SimSun, serif; font-size: 10.5px;fill: rgb(24%,33%,38%); stroke:none;" transform="translate(0,10) scale(1,-1)">示例　2024年6月车辆贷款或租赁的946条投诉，汇总成月表中的一行。</text>
+		</g>
+	</g>
+</svg>
