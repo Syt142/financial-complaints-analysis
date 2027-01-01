@@ -10,5 +10,7 @@ configs/** -text whitespace=cr-at-eol
 evidence_phase5/** -text whitespace=cr-at-eol
 data/phase5/** -text whitespace=cr-at-eol
 docs/phase5_report/single_repair.csv text eol=lf
+docs/phase5_report/window_proof.csv text eol=lf
+docs/phase5_report/rank_check.csv text eol=lf
 docs/phase5_acceptance/latency.csv -text whitespace=cr-at-eol
 docs/phase5_acceptance/cost.json -text

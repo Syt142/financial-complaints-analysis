@@ -4,7 +4,7 @@
   'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
 <svg width="477.27559055118115" height="171" preserveAspectRatio="xMinYMin meet" viewBox="0 0 477 171" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
 	<title>图3</title>
-	<desc>格内为单补较晚月恢复的目标数。只有较早缺月在1月或2月时才有恢复机会</desc>
+	<desc>第一季度单补较晚月恢复的评分项数。行是较早缺月，列是较晚缺月</desc>
 	<clipPath id="clip">
 		<rect x="0" y="0" width="477.27559055118115" height="171"/>
 	</clipPath>

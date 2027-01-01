@@ -25,7 +25,7 @@ python scripts/verify_phase5.py results/phase5
 
 两种条件使用同一份输入。792个季度双缺月案例中，旧提示找全252个，扩展与直接核对月历均找全792个。程序能给出补录前后的评分资格，不能据此推算实际节省的人工时间。
 
-[同机复跑与耗时比较](docs/phase5_acceptance/README.md)列出两轮开关对照的原始数据与计算方法。两轮的逐案结果相同，耗时有波动。报告第 4.3 节同时保留两次测量。
+[同机复跑与耗时比较](docs/phase5_acceptance/README.md)列出两轮开关对照的原始数据与计算方法。两轮的逐案结果相同，耗时有波动。报告第 5.3 节同时保留两次测量。
 
 ### 单月补录复算
 
@@ -35,9 +35,21 @@ python scripts/verify_phase5.py results/phase5
 
 按仅补较晚月时能恢复的目标数分组，540例恢复0项、132例恢复1项、120例恢复2项。补较早月均不能提前恢复。合计372项次都落在旧提示已列全的252例里，不能算作相对旧提示多恢复的项次。补算未用于重新选择模型，也未修改原始实验和耗时记录。
 
+### 第 3 节与第 4 节的独立核对
+
+以下两条命令只用 Python 标准库。默认输出位于 `results/phase5_supplement/`，不覆盖原始实验。
+
+```text
+python scripts/phase5_rank_check.py
+python scripts/phase5_window_proof.py
+```
+
+- [入选成员与名次核对](docs/phase5_report/rank_check.csv)按有理数重算了 72 轮误填零，并用月份和产品原名处理同分。前 20 名成员未变而得分改变的 40 轮中，19 轮内部次序改变，21 轮次序未变。第 3.1 节的例子对应 `Checking or savings account`、缺月 `2022-01`，该产品 2023 年 1 月由第 2 降至第 4。
+- [首次列全推导与实测对照](docs/phase5_report/window_proof.csv)中，H 表示从 1 月起复核的月数，历史窗口固定为 12 个月。仅删除上年两月 i < j 且其余记录完整时，原提示在 1 月报 i，到第 i+1 月才报 j。故仅当 i < H 时能列全。每个产品每年列全的组合数为 `N(H) = 66 - (13-H)(12-H)/2`。脚本用逐月日历枚举核对 H 为 1 至 12 的恒等式，只有 1、3、6、12 个月四档有系统实测，共 3,168 例，逐案无差异。季度 792 例还逐一核对了单补可恢复的目标集合与原提示的列全集合关系。
+
 ### 复现论文排版（可选）
 
-运行实验和阅读现有 PDF 均无需安装排版工具。重新生成论文时，请在有宋体、黑体和 Consolas 的 Windows 环境中执行以下命令。脚本从源码提取两个片段，输出六页 PDF、Markdown 稿及配图。
+运行实验和阅读现有 PDF 均无需安装排版工具。重新生成论文时，请在有宋体、黑体和 Consolas 的 Windows 环境中执行以下命令。脚本从源码提取两个片段，输出六页 PDF、Markdown 稿、配图及三份补算表。
 
 ```text
 python -m pip install -r requirements-phase5-report.txt

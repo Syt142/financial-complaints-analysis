@@ -1,0 +1,73 @@
+product,gap,zero_changed_scores,zero_replacements,reordered_only,rank_changes
+Mortgage,2022-01,1,0,0,
+Student loan,2022-01,0,0,0,
+Debt collection,2022-01,1,0,0,
+Checking or savings account,2022-01,1,0,1,2023-01 Checking or savings account: 2->4|2024-03 Debt collection: 3->2|2023-01 Vehicle loan or lease: 4->3
+Vehicle loan or lease,2022-01,1,0,1,2023-01 Vehicle loan or lease: 4->6|2023-10 Student loan: 5->4|2024-05 Debt collection: 6->5
+"Money transfer, virtual currency, or money service",2022-01,0,0,0,
+Mortgage,2022-02,2,0,0,
+Student loan,2022-02,0,0,0,
+Debt collection,2022-02,2,0,0,
+Checking or savings account,2022-02,2,0,1,2023-01 Checking or savings account: 2->4|2024-03 Debt collection: 3->2|2023-01 Vehicle loan or lease: 4->3
+Vehicle loan or lease,2022-02,2,1,0,"2023-01 Vehicle loan or lease: 4->6|2023-10 Student loan: 5->4|2024-05 Debt collection: 6->5|2024-06 Debt collection: 12->11|2024-01 Student loan: 13->12|2024-08 Money transfer, virtual currency, or money service: 14->13|2024-01 Debt collection: 15->14|2024-03 Money transfer, virtual currency, or money service: 16->15|2023-03 Debt collection: 17->16|2024-03 Vehicle loan or lease: 18->17|2023-01 Mortgage: 19->18|2023-12 Student loan: 20->19"
+"Money transfer, virtual currency, or money service",2022-02,0,0,0,
+Mortgage,2022-03,3,0,0,
+Student loan,2022-03,0,0,0,
+Debt collection,2022-03,3,0,1,"2024-03 Money transfer, virtual currency, or money service: 16->17|2023-03 Debt collection: 17->16"
+Checking or savings account,2022-03,3,0,1,2023-01 Checking or savings account: 2->3|2024-03 Debt collection: 3->2
+Vehicle loan or lease,2022-03,3,1,0,"2023-01 Vehicle loan or lease: 4->6|2023-10 Student loan: 5->4|2024-05 Debt collection: 6->5|2024-06 Debt collection: 12->11|2024-01 Student loan: 13->12|2024-08 Money transfer, virtual currency, or money service: 14->13|2024-01 Debt collection: 15->14|2024-03 Money transfer, virtual currency, or money service: 16->15|2023-03 Debt collection: 17->16|2024-03 Vehicle loan or lease: 18->17|2023-01 Mortgage: 19->18|2023-12 Student loan: 20->19"
+"Money transfer, virtual currency, or money service",2022-03,1,0,0,
+Mortgage,2022-04,3,0,0,
+Student loan,2022-04,0,0,0,
+Debt collection,2022-04,4,0,1,"2024-03 Money transfer, virtual currency, or money service: 16->17|2023-03 Debt collection: 17->16"
+Checking or savings account,2022-04,4,0,1,2023-01 Checking or savings account: 2->3|2024-03 Debt collection: 3->2
+Vehicle loan or lease,2022-04,4,1,0,"2023-01 Vehicle loan or lease: 4->6|2023-10 Student loan: 5->4|2024-05 Debt collection: 6->5|2024-06 Debt collection: 12->11|2024-01 Student loan: 13->12|2024-08 Money transfer, virtual currency, or money service: 14->13|2024-01 Debt collection: 15->14|2024-03 Money transfer, virtual currency, or money service: 16->15|2023-03 Debt collection: 17->16|2024-03 Vehicle loan or lease: 18->17|2023-01 Mortgage: 19->18|2023-12 Student loan: 20->19"
+"Money transfer, virtual currency, or money service",2022-04,1,0,0,
+Mortgage,2022-05,4,1,0,2023-12 Student loan: 20->19
+Student loan,2022-05,0,0,0,
+Debt collection,2022-05,5,1,0,2024-03 Vehicle loan or lease: 18->17|2023-01 Mortgage: 19->18|2023-12 Student loan: 20->19
+Checking or savings account,2022-05,1,0,0,
+Vehicle loan or lease,2022-05,3,0,0,
+"Money transfer, virtual currency, or money service",2022-05,1,0,0,
+Mortgage,2022-06,4,1,0,2023-12 Student loan: 20->19
+Student loan,2022-06,0,0,0,
+Debt collection,2022-06,6,1,0,2024-03 Vehicle loan or lease: 18->17|2023-01 Mortgage: 19->18|2023-12 Student loan: 20->19
+Checking or savings account,2022-06,0,0,0,
+Vehicle loan or lease,2022-06,0,0,0,
+"Money transfer, virtual currency, or money service",2022-06,0,0,0,
+Mortgage,2022-07,4,1,0,2023-12 Student loan: 20->19
+Student loan,2022-07,1,0,0,
+Debt collection,2022-07,6,1,0,2024-03 Vehicle loan or lease: 18->17|2023-01 Mortgage: 19->18|2023-12 Student loan: 20->19
+Checking or savings account,2022-07,6,0,1,2023-01 Checking or savings account: 2->4|2024-03 Debt collection: 3->2|2023-01 Vehicle loan or lease: 4->3
+Vehicle loan or lease,2022-07,1,0,0,
+"Money transfer, virtual currency, or money service",2022-07,2,0,0,
+Mortgage,2022-08,5,1,0,2023-12 Student loan: 20->19
+Student loan,2022-08,2,0,0,
+Debt collection,2022-08,8,0,1,"2024-03 Money transfer, virtual currency, or money service: 16->17|2023-03 Debt collection: 17->16"
+Checking or savings account,2022-08,8,0,1,2023-01 Checking or savings account: 2->3|2024-03 Debt collection: 3->2
+Vehicle loan or lease,2022-08,7,1,0,"2023-01 Vehicle loan or lease: 4->6|2023-10 Student loan: 5->4|2024-05 Debt collection: 6->5|2024-06 Debt collection: 12->11|2024-01 Student loan: 13->12|2024-08 Money transfer, virtual currency, or money service: 14->13|2024-01 Debt collection: 15->14|2024-03 Money transfer, virtual currency, or money service: 16->15|2023-03 Debt collection: 17->16|2024-03 Vehicle loan or lease: 18->17|2023-01 Mortgage: 19->18|2023-12 Student loan: 20->19"
+"Money transfer, virtual currency, or money service",2022-08,3,0,0,
+Mortgage,2022-09,5,1,0,2023-12 Student loan: 20->19
+Student loan,2022-09,3,0,1,"2024-12 Money transfer, virtual currency, or money service: 9->10|2023-09 Student loan: 10->9"
+Debt collection,2022-09,7,1,0,2024-03 Vehicle loan or lease: 18->17|2023-01 Mortgage: 19->18|2023-12 Student loan: 20->19
+Checking or savings account,2022-09,7,0,1,2023-01 Checking or savings account: 2->4|2024-03 Debt collection: 3->2|2023-01 Vehicle loan or lease: 4->3
+Vehicle loan or lease,2022-09,6,1,0,"2023-01 Vehicle loan or lease: 4->6|2023-10 Student loan: 5->4|2024-05 Debt collection: 6->5|2024-06 Debt collection: 12->11|2024-01 Student loan: 13->12|2024-08 Money transfer, virtual currency, or money service: 14->13|2024-01 Debt collection: 15->14|2024-03 Money transfer, virtual currency, or money service: 16->15|2023-03 Debt collection: 17->16|2024-03 Vehicle loan or lease: 18->17|2023-01 Mortgage: 19->18|2023-12 Student loan: 20->19"
+"Money transfer, virtual currency, or money service",2022-09,3,0,0,
+Mortgage,2022-10,5,1,0,2023-12 Student loan: 20->19
+Student loan,2022-10,4,0,1,"2024-12 Money transfer, virtual currency, or money service: 9->10|2023-09 Student loan: 10->9"
+Debt collection,2022-10,7,0,1,2023-03 Debt collection: 17->18|2024-03 Vehicle loan or lease: 18->17
+Checking or savings account,2022-10,7,0,1,2023-01 Checking or savings account: 2->4|2024-03 Debt collection: 3->2|2023-01 Vehicle loan or lease: 4->3
+Vehicle loan or lease,2022-10,7,1,0,"2023-01 Vehicle loan or lease: 4->6|2023-10 Student loan: 5->4|2024-05 Debt collection: 6->5|2024-06 Debt collection: 12->11|2024-01 Student loan: 13->12|2024-08 Money transfer, virtual currency, or money service: 14->13|2024-01 Debt collection: 15->14|2024-03 Money transfer, virtual currency, or money service: 16->15|2023-03 Debt collection: 17->16|2024-03 Vehicle loan or lease: 18->17|2023-01 Mortgage: 19->18|2023-12 Student loan: 20->19"
+"Money transfer, virtual currency, or money service",2022-10,3,0,0,
+Mortgage,2022-11,0,0,0,
+Student loan,2022-11,5,0,1,2023-10 Student loan: 5->6|2024-05 Debt collection: 6->5|2023-09 Student loan: 10->12|2023-02 Vehicle loan or lease: 11->10|2024-06 Debt collection: 12->11
+Debt collection,2022-11,0,0,0,
+Checking or savings account,2022-11,6,0,1,2023-01 Checking or savings account: 2->4|2024-03 Debt collection: 3->2|2023-01 Vehicle loan or lease: 4->3
+Vehicle loan or lease,2022-11,9,1,0,"2024-06 Debt collection: 12->11|2024-01 Student loan: 13->12|2024-08 Money transfer, virtual currency, or money service: 14->13|2024-01 Debt collection: 15->14|2024-03 Money transfer, virtual currency, or money service: 16->15|2023-03 Debt collection: 17->16|2024-03 Vehicle loan or lease: 18->17|2023-01 Mortgage: 19->18|2023-12 Student loan: 20->19"
+"Money transfer, virtual currency, or money service",2022-11,5,0,0,
+Mortgage,2022-12,8,1,0,2023-12 Student loan: 20->19
+Student loan,2022-12,6,1,0,"2023-10 Student loan: 5->7|2024-05 Debt collection: 6->5|2024-02 Debt collection: 7->6|2023-11 Student loan: 8->11|2024-12 Money transfer, virtual currency, or money service: 9->8|2023-09 Student loan: 10->12|2023-02 Vehicle loan or lease: 11->9|2024-06 Debt collection: 12->10"
+Debt collection,2022-12,7,0,1,2023-03 Debt collection: 17->18|2024-03 Vehicle loan or lease: 18->17
+Checking or savings account,2022-12,8,0,1,2023-01 Checking or savings account: 2->3|2024-03 Debt collection: 3->2
+Vehicle loan or lease,2022-12,11,0,0,
+"Money transfer, virtual currency, or money service",2022-12,6,0,0,
